@@ -10,7 +10,7 @@
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
     "linux": "scaffolded_unverified_linux_dependencies_missing",
-    "web": "build_verified_release_bundle",
+    "web": "build_verified_release_bundle_without_provider_playback",
     "android_tv": "deferred_pending_feasibility"
   },
   "features": {
@@ -21,16 +21,17 @@
     "flutter_architecture_decision": "complete",
     "flutter_project_bootstrap": "complete_scaffold_verified_web",
     "domain": "complete_initial_slice",
-    "provider_contract": "in_progress_contracts_only",
-    "m3u": "pending",
-    "xtream": "pending",
-    "mag_stalker": "pending",
-    "epg_xmltv": "pending",
-    "persistence": "pending",
-    "secure_credentials": "pending",
-    "playback": "pending",
+    "provider_contract": "in_progress_registry_factory_generation_guard",
+    "m3u": "in_progress_parser_source_mapper_tests",
+    "xtream": "in_progress_typed_adapter_synthetic_transport_tests",
+    "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
+    "epg_xmltv": "in_progress_bounded_local_parser_tests",
+    "persistence": "in_progress_transactional_contract_test_harness",
+    "secure_credentials": "in_progress_contract_volatile_test_store_safe_logging",
+    "playback": "in_progress_cross_platform_state_machine_contract",
+    "platform_playback": "pending_native_backend_evaluation",
     "responsive_ui": "pending",
-    "testing": "initial_suite_verified",
+    "testing": "provider_protocol_storage_security_playback_suite_verified",
     "ci_cd": "pending",
     "release": "pending"
   },
@@ -38,19 +39,40 @@
     "audit_verification": "complete",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_8_tests",
-    "web_release_build": "passed_non_empty_build_web",
+    "flutter_tests": "passed_30_tests",
+    "provider_protocol_tests": "passed",
+    "storage_tests": "passed",
+    "security_logging_canaries": "passed",
+    "playback_state_tests": "passed",
+    "web_release_build": "prior_passed_non_empty_build_web",
     "platform_builds": "pending_native_runners"
   },
   "security": {
     "legacy_audit_recorded": true,
     "flutter_url_validation_initial_slice": "tested",
-    "flutter_security_audit": "pending"
+    "provider_url_boundary": "tested_http_https_and_local_source_rules",
+    "credential_redaction": "domain_and_safe_logger_canaries_passed",
+    "secure_storage_plugin": "not_adopted_pending_platform_review",
+    "flutter_security_audit": "in_progress_contracts_and_canaries_only"
+  },
+  "dependencies": {
+    "flutter_riverpod": "3.4.2",
+    "xml": "7.0.1",
+    "dependency_evidence": "docs/DEPENDENCIES.md and docs/DEPENDENCY_RESEARCH_NOTES.md"
   },
   "release": {
     "workflows": "not_started",
     "artifacts": "web_bundle_only",
     "github_release": "not_started"
+  },
+  "team": {
+    "status": "governance_artifacts_created",
+    "roster": "docs/AI_AGENT_TEAM.md",
+    "task_board": "docs/AI_AGENT_TASK_BOARD.md",
+    "governance": "docs/AI_AGENT_GOVERNANCE.md",
+    "protected_core": "docs/PROTECTED_IPTV_CORE.md",
+    "decisions": "docs/AGENT_DECISIONS.md",
+    "handoffs": "docs/AGENT_HANDOFFS.md"
   },
   "blockers": [
     {
@@ -58,6 +80,27 @@
       "severity": "platform_verification_blocker",
       "evidence": "flutter doctor -v reports missing Android SDK, Chrome, and Linux desktop build dependencies in the current Linux sandbox.",
       "required_action": "Use the correct GitHub-hosted runner/toolchain for each native target and configure platform release credentials where required.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "AUTHORIZED_MAG_PRODUCTION_EVIDENCE",
+      "severity": "provider_compatibility_boundary",
+      "evidence": "The original repository documents deterministic MAG protocol laboratory evidence but no verified token-bearing production portal handshake.",
+      "required_action": "Do not claim production MAG compatibility without an authorized sanitized portal trace and platform playback validation.",
+      "automatable_after_prerequisite": false
+    },
+    {
+      "id": "PRODUCTION_PERSISTENCE_AND_SECURE_STORAGE_BACKENDS",
+      "severity": "implementation_pending",
+      "evidence": "Only explicit contracts and test harnesses exist; no cross-platform database or native secure-storage plugin is adopted in this milestone.",
+      "required_action": "Complete package/security/platform review, then implement and test native-backed adapters without moving secrets into ordinary persistence.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "PLATFORM_PLAYBACK_BACKENDS",
+      "severity": "implementation_pending",
+      "evidence": "The playback controller and state machine are implemented, but no native or Web playback engine is wired.",
+      "required_action": "Perform documented media-engine evaluation and implement platform backends behind the existing contract on correct runners.",
       "automatable_after_prerequisite": true
     }
   ]
