@@ -1,0 +1,13 @@
+# README Badge Research
+
+## Official GitHub Actions guidance
+
+GitHub documents workflow status badges as dynamic indicators of workflow success/failure. The workflow badge can be built as `https://github.com/OWNER/REPOSITORY/actions/workflows/WORKFLOW-FILE/badge.svg`, with optional branch/event parameters. Badges should be added only after the workflow exists so the displayed status is meaningful. Source: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+
+## Shields.io guidance
+
+Shields.io describes its service as providing concise, consistent, legible badges and dynamic badges for hundreds of services, including GitHub repository metrics. Static badges exist but are not appropriate for claims that should change with repository state. Source: https://shields.io/
+
+## Decision
+
+Use GitHub-native workflow badges only for workflows that are actually present, and use Shields.io GitHub endpoints only for repository metadata that the service dynamically reads. Do not add badges for CodeQL, releases, downloads, deployment, coverage, platform builds, or tests until the corresponding workflow/artifact exists. README badge strategy is documented in `docs/README_BADGES.md`.

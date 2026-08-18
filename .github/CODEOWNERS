@@ -1,0 +1,13 @@
+# Samo IPTV Player protected ownership
+# GitHub account owner is the required reviewer for control-plane and protected-core changes.
+
+/MIGRATION_STATUS.json @SamoTech
+/AI_TEAM_STATUS.json @SamoTech
+/README.md @SamoTech
+/docs/ @SamoTech
+/.github/workflows/ @SamoTech
+/lib/domain/ @SamoTech
+/lib/application/ @SamoTech
+/lib/infrastructure/ @SamoTech
+/lib/core/ @SamoTech
+/test/ @SamoTech

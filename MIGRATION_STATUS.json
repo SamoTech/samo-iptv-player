@@ -2,6 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
+  "last_verified_milestone": "phase3-provider-application-hls",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -10,10 +11,13 @@
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
     "linux": "scaffolded_unverified_linux_dependencies_missing",
-    "web": "build_verified_release_bundle_without_provider_playback",
-    "android_tv": "deferred_pending_feasibility"
+    "web": "release_bundle_verified_foundation_shell_only",
+    "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
   "features": {
+    "repository_baseline": "complete_phase3_baseline_recorded",
+    "documentation_governance": "complete_initial_controls_and_codeowners",
+    "dynamic_readme_badges": "complete_metadata_only_ci_release_badges_deferred",
     "repository_reconnaissance": "complete",
     "architecture_audit": "complete",
     "feature_parity_extraction": "complete",
@@ -22,8 +26,11 @@
     "flutter_project_bootstrap": "complete_scaffold_verified_web",
     "domain": "complete_initial_slice",
     "provider_contract": "in_progress_registry_factory_generation_guard",
+    "provider_application": "in_progress_riverpod_use_cases_and_controller_verified",
+    "catalog_application": "in_progress_riverpod_live_vod_series_epg_search_verified",
     "m3u": "in_progress_parser_source_mapper_tests",
-    "xtream": "in_progress_typed_adapter_synthetic_transport_tests",
+    "m3u8_hls": "in_progress_structured_master_media_parser_tests",
+    "xtream": "in_progress_typed_adapter_account_server_metadata_synthetic_tests",
     "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
     "epg_xmltv": "in_progress_bounded_local_parser_tests",
     "persistence": "in_progress_transactional_contract_test_harness",
@@ -31,20 +38,24 @@
     "playback": "in_progress_cross_platform_state_machine_contract",
     "platform_playback": "pending_native_backend_evaluation",
     "responsive_ui": "pending",
-    "testing": "provider_protocol_storage_security_playback_suite_verified",
+    "smart_import": "pending",
     "ci_cd": "pending",
     "release": "pending"
   },
   "tests": {
-    "audit_verification": "complete",
+    "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_30_tests",
+    "flutter_tests": "passed_38_tests",
+    "provider_application_tests": "passed",
+    "catalog_application_tests": "passed",
+    "hls_tests": "passed",
     "provider_protocol_tests": "passed",
     "storage_tests": "passed",
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed",
-    "web_release_build": "prior_passed_non_empty_build_web",
+    "web_release_build": "passed_non_empty_build_web",
+    "diff_check": "passed",
     "platform_builds": "pending_native_runners"
   },
   "security": {
@@ -52,27 +63,42 @@
     "flutter_url_validation_initial_slice": "tested",
     "provider_url_boundary": "tested_http_https_and_local_source_rules",
     "credential_redaction": "domain_and_safe_logger_canaries_passed",
+    "hls_credentials_and_scheme_boundary": "tested",
     "secure_storage_plugin": "not_adopted_pending_platform_review",
-    "flutter_security_audit": "in_progress_contracts_and_canaries_only"
+    "flutter_security_audit": "in_progress_contracts_and_canaries_only",
+    "codeql": "pending_workflow",
+    "secret_scanning": "pending_workflow"
   },
   "dependencies": {
     "flutter_riverpod": "3.4.2",
     "xml": "7.0.1",
-    "dependency_evidence": "docs/DEPENDENCIES.md and docs/DEPENDENCY_RESEARCH_NOTES.md"
+    "dependency_evidence": "docs/DEPENDENCIES.md and docs/DEPENDENCY_RESEARCH_NOTES.md",
+    "badge_research": "docs/evidence/badge-research.txt"
   },
   "release": {
     "workflows": "not_started",
     "artifacts": "web_bundle_only",
-    "github_release": "not_started"
+    "github_release": "not_started",
+    "signing": "not_verified"
   },
   "team": {
-    "status": "governance_artifacts_created",
+    "status": "governance_artifacts_and_document_protection_active",
     "roster": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
     "governance": "docs/AI_AGENT_GOVERNANCE.md",
     "protected_core": "docs/PROTECTED_IPTV_CORE.md",
     "decisions": "docs/AGENT_DECISIONS.md",
-    "handoffs": "docs/AGENT_HANDOFFS.md"
+    "handoffs": "docs/AGENT_HANDOFFS.md",
+    "document_governance": "docs/DOCUMENT_GOVERNANCE.md",
+    "document_ownership": "docs/DOCUMENT_OWNERSHIP.md",
+    "protected_documents": "docs/PROTECTED_DOCUMENTS.md",
+    "codeowners": ".github/CODEOWNERS"
+  },
+  "evidence": {
+    "baseline": "docs/evidence/phase-baseline.txt",
+    "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
+    "badge_research": "docs/evidence/badge-research.txt",
+    "manifest": "docs/evidence/EVIDENCE_MANIFEST.json"
   },
   "blockers": [
     {
@@ -83,25 +109,18 @@
       "automatable_after_prerequisite": true
     },
     {
+      "id": "PRODUCTION_BACKENDS_NOT_SELECTED",
+      "severity": "implementation_pending",
+      "evidence": "Only persistence/secure-storage contracts and a playback state machine exist; production database, native secure-storage, and media backends require separate compatibility and licensing decisions.",
+      "required_action": "Complete package/security/platform evaluation and implement adapters behind existing contracts.",
+      "automatable_after_prerequisite": true
+    },
+    {
       "id": "AUTHORIZED_MAG_PRODUCTION_EVIDENCE",
       "severity": "provider_compatibility_boundary",
       "evidence": "The original repository documents deterministic MAG protocol laboratory evidence but no verified token-bearing production portal handshake.",
       "required_action": "Do not claim production MAG compatibility without an authorized sanitized portal trace and platform playback validation.",
       "automatable_after_prerequisite": false
-    },
-    {
-      "id": "PRODUCTION_PERSISTENCE_AND_SECURE_STORAGE_BACKENDS",
-      "severity": "implementation_pending",
-      "evidence": "Only explicit contracts and test harnesses exist; no cross-platform database or native secure-storage plugin is adopted in this milestone.",
-      "required_action": "Complete package/security/platform review, then implement and test native-backed adapters without moving secrets into ordinary persistence.",
-      "automatable_after_prerequisite": true
-    },
-    {
-      "id": "PLATFORM_PLAYBACK_BACKENDS",
-      "severity": "implementation_pending",
-      "evidence": "The playback controller and state machine are implemented, but no native or Web playback engine is wired.",
-      "required_action": "Perform documented media-engine evaluation and implement platform backends behind the existing contract on correct runners.",
-      "automatable_after_prerequisite": true
     }
   ]
 }

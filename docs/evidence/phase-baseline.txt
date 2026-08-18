@@ -1,0 +1,438 @@
+## TIMESTAMP
+2026-08-18T23:26:50Z
+## HEAD
+ad87df42f7cdf07edecd93d7928aa9fb980f3c0a
+[33mad87df4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m docs: add migration milestone audit report
+## ORIGIN_MAIN
+ad87df42f7cdf07edecd93d7928aa9fb980f3c0a
+## SYNC
+synchronized=true
+## STATUS
+## [32mmain[m...[31morigin/main[m
+[31m??[m docs/evidence/phase-baseline.txt
+## DOCUMENTS
+### MIGRATION_STATUS.json
+{
+  "project": "SamoTech IPTV Player",
+  "migration": "python-to-flutter",
+  "status": "in_progress",
+  "flutter_version": "3.47.0",
+  "dart_version": "3.13.0",
+  "platforms": {
+    "android": "scaffolded_unverified_android_sdk_missing",
+    "ios": "scaffolded_unverified_requires_macos_runner",
+    "windows": "scaffolded_unverified_requires_windows_runner",
+    "macos": "scaffolded_unverified_requires_macos_runner",
+    "linux": "scaffolded_unverified_linux_dependencies_missing",
+    "web": "build_verified_release_bundle_without_provider_playback",
+    "android_tv": "deferred_pending_feasibility"
+  },
+  "features": {
+    "repository_reconnaissance": "complete",
+    "architecture_audit": "complete",
+    "feature_parity_extraction": "complete",
+    "dependency_platform_feasibility": "complete",
+    "flutter_architecture_decision": "complete",
+    "flutter_project_bootstrap": "complete_scaffold_verified_web",
+    "domain": "complete_initial_slice",
+    "provider_contract": "in_progress_registry_factory_generation_guard",
+    "m3u": "in_progress_parser_source_mapper_tests",
+    "xtream": "in_progress_typed_adapter_synthetic_transport_tests",
+    "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
+    "epg_xmltv": "in_progress_bounded_local_parser_tests",
+    "persistence": "in_progress_transactional_contract_test_harness",
+    "secure_credentials": "in_progress_contract_volatile_test_store_safe_logging",
+    "playback": "in_progress_cross_platform_state_machine_contract",
+    "platform_playback": "pending_native_backend_evaluation",
+    "responsive_ui": "pending",
+    "testing": "provider_protocol_storage_security_playback_suite_verified",
+    "ci_cd": "pending",
+    "release": "pending"
+  },
+  "tests": {
+    "audit_verification": "complete",
+    "flutter_format": "passed",
+    "flutter_analyze": "passed_no_issues",
+    "flutter_tests": "passed_30_tests",
+    "provider_protocol_tests": "passed",
+    "storage_tests": "passed",
+    "security_logging_canaries": "passed",
+    "playback_state_tests": "passed",
+    "web_release_build": "prior_passed_non_empty_build_web",
+    "platform_builds": "pending_native_runners"
+  },
+  "security": {
+    "legacy_audit_recorded": true,
+    "flutter_url_validation_initial_slice": "tested",
+    "provider_url_boundary": "tested_http_https_and_local_source_rules",
+    "credential_redaction": "domain_and_safe_logger_canaries_passed",
+    "secure_storage_plugin": "not_adopted_pending_platform_review",
+    "flutter_security_audit": "in_progress_contracts_and_canaries_only"
+  },
+  "dependencies": {
+    "flutter_riverpod": "3.4.2",
+    "xml": "7.0.1",
+    "dependency_evidence": "docs/DEPENDENCIES.md and docs/DEPENDENCY_RESEARCH_NOTES.md"
+  },
+  "release": {
+    "workflows": "not_started",
+    "artifacts": "web_bundle_only",
+    "github_release": "not_started"
+  },
+  "team": {
+    "status": "governance_artifacts_created",
+    "roster": "docs/AI_AGENT_TEAM.md",
+    "task_board": "docs/AI_AGENT_TASK_BOARD.md",
+    "governance": "docs/AI_AGENT_GOVERNANCE.md",
+    "protected_core": "docs/PROTECTED_IPTV_CORE.md",
+    "decisions": "docs/AGENT_DECISIONS.md",
+    "handoffs": "docs/AGENT_HANDOFFS.md"
+  },
+  "blockers": [
+    {
+      "id": "NATIVE_RUNNER_PREREQUISITES",
+      "severity": "platform_verification_blocker",
+      "evidence": "flutter doctor -v reports missing Android SDK, Chrome, and Linux desktop build dependencies in the current Linux sandbox.",
+      "required_action": "Use the correct GitHub-hosted runner/toolchain for each native target and configure platform release credentials where required.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "AUTHORIZED_MAG_PRODUCTION_EVIDENCE",
+      "severity": "provider_compatibility_boundary",
+      "evidence": "The original repository documents deterministic MAG protocol laboratory evidence but no verified token-bearing production portal handshake.",
+      "required_action": "Do not claim production MAG compatibility without an authorized sanitized portal trace and platform playback validation.",
+      "automatable_after_prerequisite": false
+    },
+    {
+      "id": "PRODUCTION_PERSISTENCE_AND_SECURE_STORAGE_BACKENDS",
+      "severity": "implementation_pending",
+      "evidence": "Only explicit contracts and test harnesses exist; no cross-platform database or native secure-storage plugin is adopted in this milestone.",
+      "required_action": "Complete package/security/platform review, then implement and test native-backed adapters without moving secrets into ordinary persistence.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "PLATFORM_PLAYBACK_BACKENDS",
+      "severity": "implementation_pending",
+      "evidence": "The playback controller and state machine are implemented, but no native or Web playback engine is wired.",
+      "required_action": "Perform documented media-engine evaluation and implement platform backends behind the existing contract on correct runners.",
+      "automatable_after_prerequisite": true
+    }
+  ]
+}
+### docs/FLUTTER_MIGRATION_TODO.md
+# Flutter Migration Todo List
+
+## Status convention
+
+Each task follows the required loop: **inspect → implement → verify → mark complete**. A task is marked `DONE` only when the repository contains the implementation or evidence and a verification command has passed. `BLOCKED` is reserved for an external prerequisite that cannot be solved through repository code or configuration. `IN PROGRESS` means work has started but the verification gate is not yet satisfied.
+
+## Dependency-ordered execution plan
+
+| ID | Specification step | Task | Depends on | Status | Verification evidence |
+|---:|---|---|---|---|---|
+| 1 | 1 | Repository reconnaissance: inspect history, branches, tags, manifests, source, tests, workflows, packaging, security, and release evidence. | — | DONE | Baseline captured from the original repository in the audit; new target repository was verified empty before implementation. |
+| 2 | 2 | Architecture audit: document current runtime boundaries, domain, application, infrastructure, presentation, provider, playback, persistence, security, CI/CD, release process, limitations, and risks. | 1 | DONE | `docs/FLUTTER_MIGRATION_AUDIT.md` |
+| 3 | 3 | Feature parity extraction: map existing executable behavior and evidence to planned Flutter behavior, platform, tests, and status. | 1, 2 | DONE | `docs/FLUTTER_FEATURE_PARITY_MATRIX.md` |
+| 4 | 4 | Dependency and platform feasibility analysis, including Flutter/Dart version control, playback strategy, native integrations, licensing, and runner constraints. | 1, 2 | DONE | `docs/DEPENDENCY_PLATFORM_FEASIBILITY.md`, `docs/PLATFORM_SUPPORT.md` |
+| 5 | 5 | Flutter architecture decision: choose one state-management approach and define dependency direction, modules, platform seams, and native playback abstraction. | 2, 3, 4 | DONE | `docs/FLUTTER_ARCHITECTURE_DECISION.md` |
+| 6 | 6 | Bootstrap a genuine multiplatform Flutter project with Android, iOS, Windows, macOS, Linux, and Web targets, and pin the toolchain. | 4, 5 | DONE | Flutter 3.47.0/Dart 3.13.0; generated six target directories; `flutter analyze`, `flutter test`, and `flutter build web --release` passed. Native target builds remain runner-dependent. |
+| 7 | 7 | Implement immutable, validated canonical domain models and typed failures. | 5, 6 | DONE | `lib/domain/models.dart`, `lib/core/failures.dart`; analyzer and 8-test suite passed. |
+| 8 | 8 | Implement capability-oriented provider contracts, registration, validation, sessions, health, and provider-scoped identities. | 7 | IN PROGRESS | `lib/application/provider_architecture.dart`, provider registry/factory/generation guard, provider lifecycle tests; full persisted registration and application use cases remain. |
+| 9 | 9 | Implement secure M3U/M3U8 parsing, URL validation, source isolation, and synthetic fixtures. | 7, 8 | IN PROGRESS | `lib/infrastructure/m3u.dart`; deterministic parser/source tests pass, but M3U8/HLS manifest-specific parsing and full application adapter integration remain. |
+| 10 | 10 | Implement Xtream adapter, request construction, authentication, catalogues, EPG, metadata, and stream resolution with sanitized logging. | 7, 8 | IN PROGRESS | `lib/infrastructure/xtream.dart`; synthetic transport tests cover auth, categories, live/VOD/Series, seasons, episodes, EPG, timeout, malformed records, and resolution. A full application integration boundary and centralized safe logging remain. |
+| 11 | 11 | Implement evidence-bounded MAG/Stalker adapter and deterministic protocol laboratory without claiming unverified production compatibility. | 7, 8 | IN PROGRESS | `lib/infrastructure/mag.dart`; deterministic lab, auth/session, live categories/channels, EPG, search contract, resolution, and explicit unsupported VOD/Series tests pass. Production portal compatibility remains unverified. |
+| 12 | 12 | Implement XMLTV/EPG parsing and provider/source mapping. | 7, 8 | IN PROGRESS | `lib/infrastructure/xmltv.dart` with `xml` 7.0.1; bounded local-file source, channel mapping, metadata, timestamps, malformed/oversized tests pass. Full persistence/application refresh integration remains. |
+| 13 | 13 | Implement versioned cross-platform persistence for providers, favorites, history, settings, and migrations. | 7, 8 | IN PROGRESS | `lib/application/storage_contract.dart` provides schema migration, transactional repository boundary, provider/favorite/history/settings records, rollback tests, and explicit secret exclusion; production cross-platform database backend remains pending. |
+| 14 | 14 | Implement secure credential storage abstraction and platform-specific adapters with documented fallback behavior. | 8, 13 | IN PROGRESS | `CredentialStore` and `SessionStore` contracts plus volatile test stores and redaction canaries exist; platform secure-storage plugin adapter and fallback policy remain pending. |
+| 15 | 15 | Implement `PlaybackEngine`/`PlaybackController` abstraction and typed playback state machine. | 7, 8 | IN PROGRESS | `lib/application/playback_contract.dart`; provider-resolved media, controls, buffering, recovery, subtitles, lifecycle, error, and disposal tests pass. No platform backend is claimed. |
+| 16 | 16 | Implement platform playback backends behind the common abstraction, including native surface, subtitles, buffering, recovery, and lifecycle. | 15 | PENDING | Platform builds and controlled media fixtures |
+| 17 | 17 | Implement responsive Material 3 IPTV shell with provider selector, Live TV, Movies, Series, EPG, Favorites, History, Settings, and Smart Import. | 7, 8, 12, 13, 15 | PENDING | Widget tests and golden tests where useful |
+| 18 | 18 | Implement phone/tablet mobile UX, lifecycle, orientation, safe areas, touch, and platform navigation. | 17 | PENDING | Android/iOS builds and widget/integration tests |
+| 19 | 19 | Implement desktop UX for Windows, macOS, and Linux, including keyboard/mouse, resizable windows, fullscreen, and conventions. | 17 | PENDING | Desktop builds and platform smoke tests |
+| 20 | 20 | Implement Android TV feasibility boundary and D-pad/focus behavior where supported by evidence. | 17, 18 | PENDING | TV-oriented tests or explicit deferral evidence |
+| 21 | 21 | Implement Web-specific playback/UI adaptation and document browser/provider limitations. | 15, 17 | PENDING | Web build and generated-asset validation |
+| 22 | 22 | Add unit tests for domain, validators, parsers, mappings, search, persistence, capabilities, and playback state. | 7–15 | PENDING | `flutter test` |
+| 23 | 23 | Add widget tests for navigation, setup, Smart Import, search, libraries, EPG, details, settings, and player controls. | 17 | PENDING | `flutter test` |
+| 24 | 24 | Add integration tests for startup, registration, local M3U, synthetic Xtream, persistence, and controlled playback lifecycle. | 8–16, 22–23 | PENDING | Integration test runner |
+| 25 | 25 | Run security review: dependencies, storage, URL/SSRF, files, deep links, HTTP, logging, CodeQL, and secret scanning. | 6–24 | PENDING | Security workflow and reports |
+| 26 | 26 | Run performance audit with explicit goals for startup, memory, catalogues, search, artwork, playback, database, and rebuilds. | 13, 17, 22–24 | PENDING | Benchmark results and documented limits |
+| 27 | 27 | Add GitHub Actions Flutter CI for formatting, analysis, tests, security checks, and validation. | 6, 22–25 | PENDING | `.github/workflows/flutter-ci.yml` |
+| 28 | 28 | Add native build matrix for Android, Windows, macOS, Linux, and Web using correct hosted runners. | 6, 27 | PENDING | `.github/workflows/flutter-build.yml` |
+| 29 | 29 | Add tag/manual zero-touch release pipeline with versioning, packaging, signing detection, GitHub Release, and artifact upload. | 27, 28 | PENDING | `.github/workflows/flutter-release.yml` |
+| 30 | 30 | Add artifact validation, SHA256 manifest, release manifest, version checks, and platform-specific smoke checks. | 28, 29 | PENDING | Validation scripts and workflow evidence |
+| 31 | 31 | Rewrite product documentation and keep it aligned with executable reality. | 2–30 | IN PROGRESS | Initial audit, decision, feasibility, parity, platform, and status documents created; remaining documents pending implementation. |
+| 32 | 32 | Execute feature parity gate and classify every feature as Critical, Important, Optional, or Deferred. | 7–31 | PENDING | Updated parity matrix and gate report |
+| 33 | 33 | Remove Python/PySide6 legacy only after parity gate passes; preserve historical evidence. | 32 | PENDING | Reviewable cleanup commit |
+| 34 | 34 | Run final regression across tests, security, builds, and release validation. | 32–33 | PENDING | Final regression evidence |
+| 35 | 35 | Produce a final release through the automated pipeline without manual artifact handling. | 29, 30, 34 | PENDING | GitHub Release and artifacts |
+| 36 | 36 | Write the final acceptance report with exact commands, workflows, artifacts, limitations, blockers, and evidence. | 35 | PENDING | `docs/FLUTTER_MIGRATION_FINAL_REPORT.md` |
+
+## First implementation set
+
+The current milestone covers tasks **1–15 at their evidence boundary**. Tasks 1–7 are complete from the prior verified foundation. Tasks 8–12 have provider/protocol foundations and deterministic tests but remain `IN PROGRESS` because application integration, centralized logging, production MAG evidence, and full parity are incomplete. Tasks 13–15 have explicit contracts/test harnesses and are `IN PROGRESS`; production database/secure-storage plugins and platform playback backends remain unimplemented. No full feature parity or platform support is claimed.
+
+## Source-of-truth rules
+
+The original Python repository remains the behavioral reference until the parity gate passes. The new repository must retain migration records and must not delete or alter the original implementation as a substitute for feature parity. Real provider credentials and unauthorized services are prohibited; all provider and playback validation must use synthetic fixtures or authorized evidence supplied outside the repository.
+### docs/FLUTTER_FEATURE_PARITY_MATRIX.md
+# Flutter Feature Parity Matrix
+
+This matrix is the initial contract extracted from the executable Python application, its tests, and its documented evidence. `Planned` means the Flutter implementation has not yet been verified. `Deferred` is an intentional evidence-boundary decision, not an omitted requirement. The matrix must be updated after every implementation phase and must not be marked complete before the parity gate.
+
+| Feature | Existing implementation | Existing evidence | Flutter implementation | Platform | Test | Status |
+|---|---|---|---|---|---|---|
+| Provider registration | Application registration use cases, registry, provider dialogs, SQLite metadata, OS keyring | Registration/lifecycle tests and README capability table | Capability-aware registry/factory/generation guard; persisted registration/use cases remain | All | Unit, widget, integration | In progress |
+| M3U/M3U8 provider | M3U adapter/source loader and extended parser; bounded M3U8 metadata parsing | M3U parser/adapter tests; README provider matrix | Dart extended parser/source mapper and HTTP(S)/local source boundary; manifest-specific HLS and application integration remain | All | Parser fixtures, integration | In progress |
+| Xtream Codes | Authentication, account/server metadata, live/VOD/Series/episode/EPG, artwork metadata, playback resolution | Xtream API/request/translator/adapter tests and synthetic fixtures | Typed synthetic-transport adapter with auth, live/VOD/Series/seasons/episodes/EPG/resolution; account metadata and application integration remain | All | Synthetic transport, mapping, integration | In progress |
+| MAG/Stalker | Bounded handshake/session/protocol profiles, live catalogue, EPG, search, stream resolution | MAG protocol, session, stream, integration, and laboratory tests | Evidence-bounded adapter and deterministic lab with live/auth/EPG/resolution; production portal compatibility remains unverified | All | Protocol fixtures, failure paths | In progress |
+| Ministra compatibility | Research/laboratory documentation only | `MINISTRA_COMPATIBILITY_ASSESSMENT.md` and related notes | Separate adapter only after authorized contract evidence | All | Authorized fixtures required | Deferred |
+| Trusted provider plugins | Explicit local Python plugin loader with identity/API/namespace validation | Plugin loader and SDK tests | Evaluate a signed/trusted local Dart plugin boundary; no remote marketplace | Desktop initially | Contract/security tests | Planned |
+| Provider validation/health | Provider health use case and typed failures | Health/registration/application tests | Typed validation and health checks with sanitized diagnostics | All | Unit, widget, integration | Planned |
+| Credentials/sessions/tokens/MAC | OS keyring credentials, volatile adapter sessions, sensitive MAC/token handling | Keyring, provider, security logging tests | Credential/session ports, volatile test stores, domain redaction; native secure-storage adapter remains pending | All | Secure-storage canaries | In progress |
+| User-Agent/Referer/headers | M3U and provider transport metadata at infrastructure boundary | M3U adapter/transport tests | Typed transport metadata without exposing secrets to UI/logs | All | Parser/adapter/security tests | Planned |
+| Cookies | Existing boundary is limited and does not promise arbitrary cookie propagation | README/provider limitation notes | Support only where adapter contract and secure storage prove safe | All | Security/adapter tests | Deferred pending evidence |
+| Live TV/channels | Canonical channel/category models and Qt channel browser | Domain/application/presentation tests | Responsive channel catalogue and player dispatch | All | Unit, widget, integration | Planned |
+| Categories/groups | Provider category discovery and local filtering | Category/provider tests and UI evidence | Provider-scoped categories and local filtering/sorting | All | Unit, widget | Planned |
+| Movies/VOD | Xtream Movie records/details, local search/category/sort, playback target | VOD/Series application, translator, presentation tests | Movie catalogue/details and eligible playback | All | Mapping, widget, integration | Planned |
+| Series/seasons/episodes | Xtream Series → Season → Episode discovery and playback | Series/application/translator/presentation tests | Series navigation, season/episode details, playback | All | Mapping, widget, integration | Planned |
+| EPG | Xtream/MAG EPG plus bounded local XMLTV mapping/refresh | XMLTV parser/service/repository and provider tests | Xtream/MAG mappings plus bounded XMLTV local-file parser and channel mapping; persistence refresh remains | All | Parser, repository, widget | In progress |
+| Favorites | SQLite repository, provider-scoped IDs, presentation actions | Favorite repository/application tests | Cross-platform repository and library UI | All | Repository, widget, integration | Planned |
+| History/resume | SQLite history with progress/completion for supported non-live content | History/player/application tests | Typed history, safe progress and resume policy | All | Repository, playback integration | Planned |
+| Search/filter/sort | Local search and filters over loaded canonical snapshots | Application and presentation tests | Indexed/local search with bounded rendering and provider scope | All | Unit, widget, performance | Planned |
+| Artwork/metadata | Optional bounded artwork loader with TTL/LRU/byte limits and metadata translation | Artwork/translator/presentation tests | Platform cache port and safe metadata/artwork loading | All | Loader, widget, performance | Planned |
+| Smart Import | Paste → Detect → Review → Validate → Add dialog workflow | Smart Import application/presentation tests and audit documentation | Multi-stage adaptive workflow; not a plain text field | All | Unit, widget, integration | Planned |
+| Playback control | `PlayerPort`/libVLC play, pause, resume, stop, fullscreen, seek/volume/tracks in current hardening | Player/application/presentation tests; libVLC evidence | Provider-resolved `PlaybackController` state machine and platform `PlaybackEngine` port; no backend claimed | Android, iOS, Windows, macOS, Linux, Web | State, platform, integration | In progress |
+| Buffering/errors/recovery | Typed player state and bounded live EOF/recovery policy | Player state/recovery tests and runtime audit | Typed buffering/error/recovery state with platform semantics | All | State, controlled media | Planned |
+| Native video surface | Qt native VLC video surface | Presentation/VLC tests | Native Flutter platform surface where backend supports it | Native platforms | Platform smoke | Planned |
+| Subtitles | Guarded local SRT, ASS, SSA, VTT attachment | Local subtitle/application tests | Subtitle abstraction and backend capability negotiation | Native first | Parser/platform tests | Planned |
+| Local MPEG-TS recording | libVLC duplicate-output recording | Recording/application tests | Recording capability only where backend and platform permit | Native | Controlled media tests | Planned |
+| File system/storage | Python path/config helpers and platform-specific packaging assumptions | Configuration/packaging tests | Platform storage abstraction for data/cache/db/logs/exports/recordings/settings | All | Unit/integration | Planned |
+| Secure logging | Central pre-logger redaction and canary tests | Security logging tests and CodeQL remediation audit | Central `SafeLogger` redaction and canary tests; CodeQL/secret scanning workflow remains | All | Security canary, CodeQL | In progress |
+| Desktop shell | PySide6 shell, theme, provider context, keyboard shortcuts, resizable UI | Presentation tests and Windows acceptance docs | Adaptive desktop shell with keyboard/mouse/fullscreen | Windows, macOS, Linux | Widget/platform | Planned |
+| Mobile UI | No current mobile implementation | Migration requirement only | Phone/tablet responsive navigation, lifecycle, safe areas, touch | Android, iOS | Widget/integration | Planned |
+| TV UI | No current TV implementation | Feasibility requirement only | D-pad/focus-first navigation only if platform evidence supports it | Android TV | Focus/widget | Deferred pending feasibility |
+| Web UI/playback | No current Web implementation | Migration requirement and browser constraint | Browser-specific shell and HTML5-compatible playback boundary | Web | Web build/asset tests | Planned |
+| Accessibility | Existing Qt semantics are not a Flutter parity target | Migration requirement | Semantics, contrast, focus, keyboard, scalable text, accessible forms | All | Widget/accessibility | Planned |
+| Persistence migrations | SQLite schema migrations for provider/history/library changes | SQLite lifecycle/repository tests | Versioned migration and transactional contract harness with rollback tests; production database backend remains | All | Migration/integration | In progress |
+| CI/CD | Python CI, CodeQL, Windows packaging/acceptance workflows | Existing `.github/workflows` inventory | Flutter CI, security, build matrix, release, dependency update workflows | GitHub Actions | Workflow validation | Planned |
+| Versioning/release | Python version resolution and Windows release artifacts | Version/release tests and README evidence | Deterministic semantic version/build metadata and release manifests | GitHub Actions | Script/workflow tests | Planned |
+| Artifacts/distribution | Windows x64 portable EXE and SHA256 manifest | Published release and exact-release acceptance evidence | APK/AAB, iOS archive/IPA when signed, desktop packages, Web bundle, checksums | Platform-specific | Artifact validation | Planned |
+
+## Criticality classification
+
+| Classification | Features |
+|---|---|
+| **Critical** | Project bootstrap, domain contracts, provider registry, M3U, Xtream live path, secure credentials, persistence, playback abstraction, responsive shell, unit/widget tests, CI analysis/tests, security gates, reproducible build validation |
+| **Important** | MAG/Stalker live path, XMLTV/EPG, VOD/Series, favorites/history/resume, subtitles, recording, native surfaces, platform build matrix, release manifests, desktop/mobile lifecycle, Web adaptation |
+| **Optional** | Trusted plugin extensibility, artwork optimization, TV-specific UX, installer variants, ARM64 packages, artifact attestations, store publication automation |
+| **Deferred** | Ministra production compatibility, unauthorized/unknown provider support, catch-up/archive without verified contract, remote plugin marketplace, universal browser codec support, distribution claims without credentials |
+
+## Gate rule
+
+A row may move to `Verified` only when its Flutter implementation, tests, security boundary, and platform evidence exist. Compilation alone is insufficient. The final matrix must include exact commands, workflow runs, artifact names, and explicit external prerequisites.
+
+## References
+
+[1]: https://github.com/SamoTech/samotech-iptv-player "Existing implementation and evidence repository"
+[2]: https://docs.flutter.dev/platform-integration "Flutter platform integration documentation"
+### docs/AI_AGENT_TASK_BOARD.md
+# AI Agent Task Board
+
+## Operating rule
+
+Tasks advance only through **inspect → implement → test → analyze → fix → verify → update status → commit → push → remote verification**. A file's existence is not evidence of completion. `DONE` requires implementation plus tests and the required security/platform evidence; otherwise the task remains `IN PROGRESS`, `BLOCKED`, or `PENDING`.
+
+| ID | Priority | Task | Owner | Reviewer | Depends on | Status | Evidence |
+|---:|---:|---|---|---|---|---|---|
+| 1–7 | 0–1 | Existing reconnaissance, audit, parity, feasibility, architecture decision, bootstrap, initial domain | 00/04/15 | 14/22 | — | DONE | Existing migration documents and commit `d2fd5ab` |
+| 8 | 2 | Provider identity, capabilities, configuration, registry, factory, lifecycle, switching, health | 02 | 01/04/07/14 | 7 | IN PROGRESS | `provider_architecture.dart`; registry/factory/generation guard and lifecycle tests pass; persisted registration/use cases remain |
+| 9 | 1 | M3U/M3U8 parser, source adapter, mapper, fixtures, URL/security limits | 01/02/18 | 07/08/14 | 8 | IN PROGRESS | `m3u.dart`; deterministic parser/source tests pass; HLS manifest-specific and application integration remain |
+| 10 | 1 | Typed Xtream request/response mapping, synthetic transport, auth/catalogue/EPG/resolution | 01/02/18 | 07/14/15 | 8–9 | IN PROGRESS | `xtream.dart`; tests cover auth, live/VOD/Series, seasons, episodes, EPG, timeout, malformed records, and resolution |
+| 11 | 1 | Evidence-bounded MAG/Stalker adapter and deterministic protocol laboratory | 01/02/18 | 07/14/15 | 8 | IN PROGRESS | `mag.dart`; live/auth/EPG/resolution and explicit unsupported VOD/Series tests; production compatibility unverified |
+| 12 | 1 | Safe bounded XMLTV/EPG parser and source mapping | 01/18 | 07/14 | 8 | IN PROGRESS | `xmltv.dart` with `xml` 7.0.1; bounded local-source, mapping, metadata, timestamp, malformed, and size tests pass |
+| 13 | 4 | Versioned persistence, repositories, migrations, transactions, provider-scoped identity | 06 | 8,12 | IN PROGRESS | `storage_contract.dart`; migration/transaction/rollback/library tests pass; production cross-platform database backend pending |
+| 14 | 4 | Secure credential/session storage contracts, redaction canaries, cleanup lifecycle | 07/06 | 8,13 | IN PROGRESS | `CredentialStore`, `SessionStore`, volatile test stores, and safe logging canaries pass; native secure-storage adapter pending |
+| 15 | 3 | Evidence-based playback backend decision and typed state machine | 03/16 | 8–14 | IN PROGRESS | `playback_contract.dart`; provider-resolved media, controls, buffering, subtitles, recovery, lifecycle, error, and disposal tests pass |
+| 16 | 3 | Platform playback implementations and controlled media fixtures | 03/10 | 15 | PENDING | Native backend evaluation and runner-specific validation required |
+| 17+ | 7 | UI, platform UX, testing expansion, CI/CD, release, parity, and legacy gates | Assigned by 00 | 14/22 | 8–16 | PENDING | — |
+
+## Current milestone
+
+The current milestone is **IPTV core preservation foundation**. No decorative UI work is allowed to displace provider correctness, secure data boundaries, deterministic fixtures, or playback contracts. The current worktree includes verified provider/protocol, storage/security, and playback-abstraction foundations, but it does not claim production platform playback or full parity.
+
+## Review checklist
+
+Every provider/protocol task must demonstrate protocol-specific behavior, malformed-input handling, safe URL boundaries, provider-scoped identity, no raw JSON in presentation, synthetic fixtures, and comparison with the original Python behavior. Every security-sensitive task must demonstrate redaction before logging and must avoid real credentials. Every platform task must distinguish build, test, artifact, signing, release, and store publication.
+### docs/AGENT_HANDOFFS.md
+# Agent Handoffs
+
+## Handoff record format
+
+Every milestone handoff records: **task**, **status**, **files modified**, **tests**, **security review**, **architecture review**, **blockers**, **remaining limitations**, and **next dependency-ready task**.
+
+## Handoff — Provider/protocol/storage/security/playback foundation
+
+| Field | Record |
+|---|---|
+| Task | Continue from Task 8; establish persistent governance and preserve the IPTV core through playback abstraction |
+| Status | Foundation milestone verified; Tasks 8–15 remain `IN PROGRESS` because production integrations/backends and parity gates are incomplete |
+| Files modified | Governance docs; provider architecture; M3U, Xtream, MAG, XMLTV infrastructure; storage/credential/session contracts; safe logger; playback contract; tests; status/parity documents |
+| Tests | `flutter analyze` passed with no issues; full Flutter suite passed 30 tests; `git diff --check` passed |
+| Build | `flutter build web --release` passed; non-empty `build/web/flutter_bootstrap.js` verified |
+| Security review | SafeLogger redaction canaries passed; URL/source boundaries and domain redaction tested; native secure storage, SSRF/file/deep-link, CodeQL, dependency review, and secret scanning remain |
+| Architecture review | Dependency direction preserved through domain/application/infrastructure boundaries; no protocol JSON or native player API was added to presentation; platform backend selection remains pending |
+| Blockers | Native runner prerequisites; no authorized MAG production evidence; production database, secure-storage, and media-engine adapters not yet selected/implemented |
+| Next task | Platform/backend research and implementation on correct runners, followed by provider application integration, UI, CI/CD, release, and parity gates |
+
+## Handoff rule
+
+A handoff does not mark a feature complete. Completion is recorded only in `FLUTTER_MIGRATION_TODO.md`, `FLUTTER_FEATURE_PARITY_MATRIX.md`, and `MIGRATION_STATUS.json` after evidence exists.
+### docs/PROTECTED_IPTV_CORE.md
+# Protected IPTV Core
+
+## Protected components
+
+The following areas are protected from simplification or deletion until the parity and release gates pass:
+
+| Area | Protected behavior | Required evidence for changes |
+|---|---|---|
+| `lib/domain/` | Canonical immutable provider, content, stream, EPG, library, and playback models | Domain tests and comparison with original contracts |
+| `lib/application/` | Provider ports, use cases, lifecycle, capability discovery, playback coordination | Unit tests, stale-result tests, architecture review |
+| Provider adapters | M3U/M3U8, Xtream, MAG/Stalker, XMLTV protocol-specific interpretation | Synthetic fixtures, malformed-input tests, security review |
+| Stream resolution | Provider-owned URL/request construction and transport metadata | URL validation, no secret logging, resolution tests |
+| Provider sessions | Authentication, tokens, MAC identity, expiry, logout, switching cleanup | Session lifecycle and redaction tests |
+| Credential boundary | Secure storage contracts and cleanup | Canary tests proving secrets do not reach logs/database/UI |
+| Persistence contracts | Provider metadata, favorites, history, settings, EPG mappings, migrations | Migration, transaction, rollback, deletion tests |
+| Playback | `PlaybackController`, `PlaybackEngine`, state, error, recovery, lifecycle | State-machine and controlled-media tests |
+| Security logging | Sanitization before logging and safe diagnostic fields | Canary, static analysis, CodeQL/security workflow |
+| Synthetic lab | Deterministic M3U, Xtream, MAG/Stalker, XMLTV, EPG, media fixtures | Repeatable local/CI execution |
+
+## Forbidden changes
+
+No change may downgrade M3U to a generic playlist, Xtream to a login-only flow, MAG to an unsupported placeholder, EPG to static fake data, playback to MP4-only behavior, or provider architecture to one generic HTTP client. Production code must not contain hardcoded IPTV channels or fake provider responses.
+
+## Change record
+
+A protected-core change must record the task, files, dependencies, risk, tests, security review, architecture review, original-behavior comparison, and remaining limitations in the corresponding handoff and decision records.
+### docs/AI_AGENT_GOVERNANCE.md
+# AI Agent Governance
+
+## Authority
+
+Agent 00, the Chief Orchestrator, owns the dependency graph and milestone status. Agent 14, the Architecture Guardian, may reject changes that violate dependency direction, weaken protocol/playback behavior, expose secrets, add fake support, or lack regression evidence. Agent 22 may recommend parity or release completion only after the complete gate evidence exists.
+
+## Coordination protocol
+
+Before modifying protected core, the assigned agent records **TASK, FILES, DEPENDENCIES, and RISK** in the task board or handoff record. Agents must inspect the latest working tree first. Conflicting changes to the same provider adapter, database migration, playback backend, architecture contract, or release workflow are serialized.
+
+## Required task loop
+
+1. Inspect the current source, tests, documentation, and original behavior.
+2. Implement the smallest complete change that preserves the contract.
+3. Add deterministic synthetic fixtures and focused tests.
+4. Run formatting, analyzer, targeted tests, security checks, and relevant builds.
+5. Fix failures rather than hiding them.
+6. Re-run the full relevant gate.
+7. Update Todo, parity, machine status, and handoff evidence.
+8. Create one logical commit and push it.
+9. Verify the remote commit and CI state before continuing.
+
+## Protected-core review
+
+Protected changes require review of protocol correctness, provider/session isolation, URL construction, logging redaction, persistence boundaries, playback lifecycle, stale-result handling, and claims in documentation. Compilation alone never moves a feature to `VERIFIED`.
+
+## Blocker policy
+
+A normal code, test, dependency, or build failure is not an external blocker. It must be diagnosed and fixed. A genuine external prerequisite—such as a native hosted runner, platform SDK, signing credential, or authorized provider evidence—must be recorded with exact command output, required account/secret/configuration, what is already automated, and how execution resumes once provisioned.
+
+## No-fake policy
+
+Production code must not contain fake provider responses, hardcoded IPTV channels, fake playback, success-returning empty methods, unsupported adapters marked as supported, or placeholder UI that implies completed functionality. Unsupported behavior must remain explicitly pending or deferred.
+
+## Preservation policy
+
+The original Python implementation remains intact until the parity, security, test, platform, and release gates pass. Historical evidence must remain available even after eventual cleanup.
+### README.md
+# Samo IPTV Player
+
+> A provider-agnostic, cross-platform IPTV application migration from the original Python/PySide6/libVLC product to Flutter/Dart.
+
+## Current status
+
+This repository is the active Flutter migration target. The original Python implementation remains the behavioral reference and has not been removed. The current implementation is an evidence-bounded foundation, not a completed product migration.
+
+| Area | Current status |
+|---|---|
+| Flutter toolchain | Flutter 3.47.0 stable / Dart 3.13.0 |
+| Generated targets | Android, iOS, Windows, macOS, Linux, Web |
+| Architecture | Feature-first Clean Architecture with Riverpod selected for state/dependency management |
+| Domain foundation | Immutable canonical IPTV models, typed failures, provider capabilities, and HTTP(S) stream validation |
+| Verified locally | Dart formatting, `flutter analyze`, 8 Flutter tests, and `flutter build web --release` |
+| Not yet implemented | Concrete M3U, Xtream, MAG/Stalker, XMLTV, persistence, secure-storage adapters, playback backends, full UI, CI/CD, and release automation |
+| Platform claims | Web release bundle verified locally; native targets require their correct hosted runners and toolchains |
+
+## Migration evidence
+
+The dependency-ordered work plan is in [`docs/FLUTTER_MIGRATION_TODO.md`](docs/FLUTTER_MIGRATION_TODO.md). The original-repository audit is in [`docs/FLUTTER_MIGRATION_AUDIT.md`](docs/FLUTTER_MIGRATION_AUDIT.md), and the extracted behavioral contract is in [`docs/FLUTTER_FEATURE_PARITY_MATRIX.md`](docs/FLUTTER_FEATURE_PARITY_MATRIX.md).
+
+The machine-readable status is [`MIGRATION_STATUS.json`](MIGRATION_STATUS.json). It records verified work separately from pending, deferred, and runner-dependent work. The current platform boundary is documented in [`docs/PLATFORM_SUPPORT.md`](docs/PLATFORM_SUPPORT.md), and the current Flutter/Dart evidence is in [`docs/FLUTTER_TOOLCHAIN.md`](docs/FLUTTER_TOOLCHAIN.md).
+
+## Local verification
+
+The repository uses the Flutter SDK at `/home/ubuntu/flutter` in the current sandbox. With Flutter 3.47.0 available, the initial quality gate is:
+
+```bash
+/home/ubuntu/flutter/bin/dart format --output=none --set-exit-if-changed lib test
+/home/ubuntu/flutter/bin/flutter pub get
+/home/ubuntu/flutter/bin/flutter analyze
+/home/ubuntu/flutter/bin/flutter test
+/home/ubuntu/flutter/bin/flutter build web --release
+```
+
+The Web build must produce non-empty `build/web/index.html` and `build/web/flutter_bootstrap.js`. Native builds are intentionally not claimed from the Linux sandbox because Android, Apple, Windows, and Linux runner prerequisites are not all installed locally.
+
+## Behavioral source of truth
+
+The original implementation is [`SamoTech/samotech-iptv-player`](https://github.com/SamoTech/samotech-iptv-player). It contains the existing Python domain, application, provider, persistence, playback, presentation, test, security, and release evidence. Migration work must preserve meaningful behavior, use synthetic fixtures rather than unauthorized IPTV services, and retain the original implementation until the feature parity gate passes.
+
+## Security boundary
+
+Provider passwords, tokens, MAC identities, cookies, authorization headers, signed URLs, and resolved playback URLs are sensitive. The Flutter migration must sanitize before logging, keep secrets out of SQLite and user-facing failures, validate HTTP(S) URLs, and avoid real provider credentials in source or tests. The current URL validator and redacted credential representation are foundation-only checks; the complete security audit is pending.
+
+## License
+
+The intended application license remains MIT. Dependency license review and `THIRD_PARTY_LICENSES.md` are required before adopting native media, storage, or other significant packages.
+## SOURCE_TREE
+lib/application/application.dart
+lib/application/playback_contract.dart
+lib/application/provider_architecture.dart
+lib/application/provider_contract.dart
+lib/application/storage_contract.dart
+lib/core/core.dart
+lib/core/failures.dart
+lib/core/safe_logging.dart
+lib/domain/domain.dart
+lib/domain/models.dart
+lib/domain/xtream_models.dart
+lib/infrastructure/m3u.dart
+lib/infrastructure/mag.dart
+lib/infrastructure/xmltv.dart
+lib/infrastructure/xtream.dart
+lib/main.dart
+## TEST_TREE
+test/domain_and_provider_contract_test.dart
+test/mag_xmltv_test.dart
+test/playback_contract_test.dart
+test/provider_and_m3u_test.dart
+test/safe_logging_test.dart
+test/storage_contract_test.dart
+test/widget_test.dart
+test/xtream_test.dart
+## FORMAT
+Formatted 24 files (0 changed) in 0.09 seconds.
+## ANALYZE
+Analyzing samo-iptv-player...                                   
+No issues found! (ran in 3.9s)
+## TEST
+00:00 +0: loading /home/ubuntu/samo-iptv-player/test/widget_test.dart                                                                                                                                  00:01 +0: loading /home/ubuntu/samo-iptv-player/test/widget_test.dart                                                                                                                                  00:02 +0: loading /home/ubuntu/samo-iptv-player/test/widget_test.dart                                                                                                                                  00:02 +0: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +1: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +2: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +3: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +4: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +5: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +6: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +7: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +8: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +9: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                       00:02 +10: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:02 +11: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:02 +12: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:02 +13: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:02 +14: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:02 +15: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:03 +15: /home/ubuntu/samo-iptv-player/test/widget_test.dart: migration foundation shell reports verified scope                                                                                      00:03 +15: loading /home/ubuntu/samo-iptv-player/test/xtream_test.dart                                                                                                                                 00:03 +15: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: request builder encodes credentials and action without logging them                                                                    00:03 +16: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: request builder encodes credentials and action without logging them                                                                    00:03 +16: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: authenticates and maps categories, channels, movies, series, and EPG                                                                   00:03 +17: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: authenticates and maps categories, channels, movies, series, and EPG                                                                   00:03 +17: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: rejects incomplete credentials, malformed responses, and timeouts                                                                      00:03 +18: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: rejects incomplete credentials, malformed responses, and timeouts                                                                      00:03 +18: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: rejects malformed catalogue records without exposing raw protocol payloads                                                             00:03 +19: /home/ubuntu/samo-iptv-player/test/xtream_test.dart: rejects malformed catalogue records without exposing raw protocol payloads                                                             00:03 +19: loading /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart                                                                                                                              00:03 +19: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: MAG laboratory and adapter preserve the evidence boundary                                                                           00:03 +20: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: MAG laboratory and adapter preserve the evidence boundary                                                                           00:03 +20: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: MAG rejects missing MAC identity                                                                                                    00:03 +21: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: MAG rejects missing MAC identity                                                                                                    00:03 +21: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: XMLTV parser maps only explicitly mapped channels and preserves metadata                                                            00:03 +22: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: XMLTV parser maps only explicitly mapped channels and preserves metadata                                                            00:03 +22: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: XMLTV parser rejects malformed, invalid schedule, and oversized documents                                                           00:03 +23: /home/ubuntu/samo-iptv-player/test/mag_xmltv_test.dart: XMLTV parser rejects malformed, invalid schedule, and oversized documents                                                           00:03 +23: loading /home/ubuntu/samo-iptv-player/test/safe_logging_test.dart                                                                                                                           00:03 +23: /home/ubuntu/samo-iptv-player/test/safe_logging_test.dart: redacts credential and transport secrets before emission                                                                         00:03 +24: /home/ubuntu/samo-iptv-player/test/safe_logging_test.dart: redacts credential and transport secrets before emission                                                                         00:03 +24: loading /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart                                                                                                                       00:03 +24: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: requires migration and commits provider, library, history, and settings transactionally                                      00:03 +25: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: requires migration and commits provider, library, history, and settings transactionally                                      00:03 +25: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: rolls back a failed transaction                                                                                              00:03 +26: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: rolls back a failed transaction                                                                                              00:03 +26: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: keeps credentials and sessions in volatile stores with explicit cleanup                                                      00:03 +27: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: keeps credentials and sessions in volatile stores with explicit cleanup                                                      00:04 +27: /home/ubuntu/samo-iptv-player/test/storage_contract_test.dart: keeps credentials and sessions in volatile stores with explicit cleanup                                                      00:04 +27: loading /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart                                                                                                                      00:04 +27: /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart: controls provider-resolved media and exposes typed state                                                                    00:04 +28: /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart: controls provider-resolved media and exposes typed state                                                                    00:04 +28: /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart: rejects controls without provider-resolved media and records engine failures                                                00:04 +29: /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart: rejects controls without provider-resolved media and records engine failures                                                00:04 +29: /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart: stops and disposes idempotently, rejecting future controls                                                                  00:04 +30: /home/ubuntu/samo-iptv-player/test/playback_contract_test.dart: stops and disposes idempotently, rejecting future controls                                                                  00:04 +30: All tests passed!                                                                                                                                                                           
+## DIFF_CHECK

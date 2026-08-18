@@ -1,63 +1,83 @@
 {
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
-  "directive": "IPTV core preservation and persistent AI engineering governance",
+  "directive": "Phase 3 application integration, playback, persistence, and governance",
   "status": "in_progress",
-  "current_milestone": "provider_protocol_storage_security_playback_foundation",
-  "current_task": "TASK_16_PLATFORM_PLAYBACK_BACKENDS",
+  "current_milestone": "provider_application_hls_catalogue",
+  "current_task": "TASK_D_XMLTV_EPG_APPLICATION_INTEGRATION",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
     "governance": "docs/AI_AGENT_GOVERNANCE.md",
     "protected_core": "docs/PROTECTED_IPTV_CORE.md",
     "decisions": "docs/AGENT_DECISIONS.md",
-    "handoffs": "docs/AGENT_HANDOFFS.md"
+    "handoffs": "docs/AGENT_HANDOFFS.md",
+    "document_governance": "docs/DOCUMENT_GOVERNANCE.md",
+    "document_ownership": "docs/DOCUMENT_OWNERSHIP.md",
+    "protected_documents": "docs/PROTECTED_DOCUMENTS.md",
+    "codeowners": ".github/CODEOWNERS"
   },
   "assignments": {
     "protocol": "AGENT_01_IPTV_PROTOCOL_ARCHITECT",
     "providers": "AGENT_02_IPTV_PROVIDER_ENGINEER",
     "playback": "AGENT_03_MEDIA_PLAYBACK_ENGINEER",
     "architecture": "AGENT_04_FLUTTER_ARCHITECT",
+    "ui": "AGENT_05_UI_UX_ENGINEER",
     "storage": "AGENT_06_DATABASE_STORAGE_ENGINEER",
     "security": "AGENT_07_SECURITY_ENGINEER",
     "qa": "AGENT_08_QA_TEST_ENGINEER",
+    "performance": "AGENT_09_PERFORMANCE_ENGINEER",
+    "platform": "AGENT_10_PLATFORM_ENGINEER",
+    "devops": "AGENT_11_DEVOPS_ENGINEER",
+    "release": "AGENT_12_RELEASE_ENGINEER",
+    "documentation": "AGENT_13_DOCUMENTATION_ENGINEER",
     "review": "AGENT_14_ARCHITECTURE_GUARDIAN",
     "migration": "AGENT_15_MIGRATION_LEGACY_ANALYST",
-    "platform": "AGENT_10_PLATFORM_ENGINEER"
+    "dependencies": "AGENT_16_DEPENDENCY_RESEARCH_AGENT",
+    "automation": "AGENT_17_AUTOMATION_AGENT",
+    "compatibility": "AGENT_18_COMPATIBILITY_LAB_AGENT",
+    "observability": "AGENT_19_OBSERVABILITY_ENGINEER",
+    "product": "AGENT_20_PRODUCT_MANAGER",
+    "red_team": "AGENT_21_RED_TEAM",
+    "acceptance": "AGENT_22_FINAL_ACCEPTANCE_AGENT"
   },
   "task_status": {
     "tasks_1_7": "done_from_prior_verified_commit",
-    "task_8": "in_progress_verified_foundation",
-    "task_9": "in_progress_verified_parser_source_boundary",
-    "task_10": "in_progress_verified_synthetic_adapter",
-    "task_11": "in_progress_verified_evidence_bounded_lab",
-    "task_12": "in_progress_verified_bounded_xmltv",
-    "task_13": "in_progress_contract_and_transaction_harness",
-    "task_14": "in_progress_contract_and_redaction_canaries",
-    "task_15": "in_progress_verified_state_machine",
-    "task_16": "pending_platform_backend_evaluation"
+    "task_8_provider_application": "in_progress_riverpod_use_cases_and_controller_verified",
+    "task_9_m3u_hls": "in_progress_m3u_and_structured_hls_tests_verified",
+    "task_10_xtream_application": "in_progress_account_server_metadata_catalogue_state_tests_verified",
+    "task_11_mag": "in_progress_evidence_bounded_lab_verified",
+    "task_12_xmltv": "in_progress_parser_verified_application_refresh_pending",
+    "task_13_database": "in_progress_contract_harness_production_backend_pending",
+    "task_14_secure_storage": "in_progress_contract_and_redaction_canaries_native_adapter_pending",
+    "task_15_playback_decision": "in_progress_state_machine_verified_backend_decision_pending",
+    "task_16_real_playback": "pending",
+    "task_17_iptv_ui": "pending",
+    "task_18_document_governance": "in_progress_initial_controls_created",
+    "task_19_ci_release": "pending"
   },
   "evidence": {
-    "prior_commit": "d2fd5ab",
-    "current_quality_log": "docs/evidence/milestone-quality.txt",
+    "baseline": "docs/evidence/phase-baseline.txt",
+    "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
+    "badge_research": "docs/evidence/badge-research.txt",
     "analyzer": "passed_no_issues",
-    "tests": "30_passed",
+    "tests": "38_passed",
     "web_release_build": "passed_non_empty_build_web",
     "diff_check": "passed",
-    "remote_verification": "pending_commit"
+    "remote_verification": "pending_milestone_commit"
   },
   "blockers": [
     {
       "id": "NATIVE_RUNNER_PREREQUISITES",
       "status": "known",
-      "reason": "Current Linux sandbox cannot prove Windows, macOS, iOS, Android, or complete Linux/Web native environments.",
+      "reason": "Current Linux sandbox cannot prove Windows, macOS, iOS, Android, or complete Linux native environments.",
       "continuation": "Use correct GitHub-hosted runners; do not claim native support locally."
     },
     {
       "id": "PRODUCTION_BACKENDS_NOT_SELECTED",
       "status": "known",
-      "reason": "Cross-platform database, secure-storage, and media-engine packages require separate maintenance, licensing, native, and platform review before adoption.",
-      "continuation": "Complete evidence-based package decisions and implement adapters behind existing contracts."
+      "reason": "Cross-platform database, secure-storage, and media-engine packages require separate maintenance, licensing, native, and platform review.",
+      "continuation": "Complete evidence-based decisions and implement adapters behind existing contracts."
     },
     {
       "id": "AUTHORIZED_MAG_PRODUCTION_EVIDENCE",

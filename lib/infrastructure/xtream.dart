@@ -253,6 +253,8 @@ final class XtreamAdapter implements IptvProviderAdapter {
   final XtreamTranslator translator;
   ProviderCredentials? _credentials;
   ProviderSession? _session;
+  AccountInfo? accountInfo;
+  ServerInfo? serverInfo;
 
   @override
   Set<ProviderCapability> get capabilities => const {
@@ -288,14 +290,41 @@ final class XtreamAdapter implements IptvProviderAdapter {
         'Xtream authentication response was not an object.',
       );
     }
-    final auth = response['user_info'] is Map
-        ? (response['user_info'] as Map)['auth']
-        : response['auth'];
+    final userInfo = response['user_info'] is Map
+        ? (response['user_info'] as Map)
+        : const {};
+    final server = response['server_info'] is Map
+        ? (response['server_info'] as Map)
+        : const {};
+    final auth = userInfo['auth'] ?? response['auth'];
     if (auth?.toString() == '0' ||
         response['status']?.toString().toLowerCase() == 'expired') {
       _credentials = null;
       throw const ProviderAuthenticationFailure();
     }
+    accountInfo = AccountInfo(
+      providerId: provider.id,
+      status:
+          userInfo['status']?.toString() ??
+          response['status']?.toString() ??
+          'unknown',
+      expiresAt: _unixTimestamp(userInfo['exp_date']),
+      activeConnections: int.tryParse(
+        userInfo['active_cons']?.toString() ?? '',
+      ),
+      maxConnections: int.tryParse(
+        userInfo['max_connections']?.toString() ?? '',
+      ),
+    );
+    serverInfo = ServerInfo(
+      providerId: provider.id,
+      name: server['server_name']?.toString(),
+      version: server['version']?.toString(),
+      timezone: server['timezone']?.toString(),
+      protocol: server['https_port']?.toString() == null
+          ? 'http'
+          : 'http/https',
+    );
     _session = ProviderSession(
       providerId: provider.id,
       sessionId: 'xtream:${provider.id}',
@@ -472,6 +501,15 @@ final class XtreamAdapter implements IptvProviderAdapter {
   Future<void> logout() async {
     _session = null;
     _credentials = null;
+    accountInfo = null;
+    serverInfo = null;
+  }
+
+  DateTime? _unixTimestamp(Object? raw) {
+    final seconds = int.tryParse(raw?.toString() ?? '');
+    return seconds == null || seconds <= 0
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
   }
 
   Future<Object?> _request(Uri endpoint) async {

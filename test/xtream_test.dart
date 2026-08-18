@@ -53,7 +53,19 @@ void main() {
     () async {
       final transport = _SyntheticXtreamTransport();
       transport.responses['auth'] = {
-        'user_info': {'auth': 1, 'status': 'Active'},
+        'user_info': {
+          'auth': 1,
+          'status': 'Active',
+          'exp_date': '1798804800',
+          'active_cons': '1',
+          'max_connections': '2',
+        },
+        'server_info': {
+          'server_name': 'Synthetic Portal',
+          'version': '1.0',
+          'timezone': 'UTC',
+          'https_port': '443',
+        },
       };
       transport.responses['get_live_categories'] = [
         {'category_id': '1', 'category_name': 'News'},
@@ -100,6 +112,9 @@ void main() {
       await adapter.authenticate(
         const ProviderCredentials(username: 'user', password: 'pass'),
       );
+      expect(adapter.accountInfo!.status, 'Active');
+      expect(adapter.accountInfo!.maxConnections, 2);
+      expect(adapter.serverInfo!.name, 'Synthetic Portal');
       expect((await adapter.getCategories()).single.name, 'News');
       expect((await adapter.getLiveChannels()).single.stream!.id, 'live:10');
       expect((await adapter.getMovies()).single.rating, 8.5);
@@ -137,11 +152,26 @@ void main() {
         throwsA(isA<ProviderAuthenticationFailure>()),
       );
       transport.responses['auth'] = {
-        'user_info': {'auth': 1, 'status': 'Active'},
+        'user_info': {
+          'auth': 1,
+          'status': 'Active',
+          'exp_date': '1798804800',
+          'active_cons': '1',
+          'max_connections': '2',
+        },
+        'server_info': {
+          'server_name': 'Synthetic Portal',
+          'version': '1.0',
+          'timezone': 'UTC',
+          'https_port': '443',
+        },
       };
       await adapter.authenticate(
         const ProviderCredentials(username: 'user', password: 'pass'),
       );
+      expect(adapter.accountInfo!.status, 'Active');
+      expect(adapter.accountInfo!.maxConnections, 2);
+      expect(adapter.serverInfo!.name, 'Synthetic Portal');
       transport.shouldTimeout = true;
       expect(() => adapter.getCategories(), throwsA(isA<TimeoutFailure>()));
     },

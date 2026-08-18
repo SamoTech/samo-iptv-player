@@ -1,0 +1,247 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
+
+import '../core/failures.dart';
+import '../domain/models.dart';
+import 'provider_architecture.dart';
+import 'provider_contract.dart';
+
+final providerRegistryProvider = riverpod.Provider<InMemoryProviderRegistry>((
+  ref,
+) {
+  return InMemoryProviderRegistry();
+});
+
+final providerApplicationServiceProvider =
+    riverpod.Provider<ProviderApplicationService>((ref) {
+      return ProviderApplicationService(
+        registry: ref.read(providerRegistryProvider),
+      );
+    });
+
+final providerControllerProvider =
+    riverpod.NotifierProvider<ProviderController, ProviderApplicationState>(
+      ProviderController.new,
+    );
+
+enum ProviderApplicationPhase { idle, loading, ready, error }
+
+final class ProviderApplicationState {
+  const ProviderApplicationState({
+    this.phase = ProviderApplicationPhase.idle,
+    this.providers = const [],
+    this.activeProviderId,
+    this.capabilities = const {},
+    this.health,
+    this.lastError,
+  });
+
+  final ProviderApplicationPhase phase;
+  final List<Provider> providers;
+  final String? activeProviderId;
+  final Set<ProviderCapability> capabilities;
+  final ProviderHealth? health;
+  final AppFailure? lastError;
+
+  ProviderApplicationState copyWith({
+    ProviderApplicationPhase? phase,
+    List<Provider>? providers,
+    String? activeProviderId,
+    Set<ProviderCapability>? capabilities,
+    ProviderHealth? health,
+    AppFailure? lastError,
+    bool clearActiveProvider = false,
+    bool clearHealth = false,
+    bool clearError = false,
+  }) => ProviderApplicationState(
+    phase: phase ?? this.phase,
+    providers: providers ?? this.providers,
+    activeProviderId: clearActiveProvider
+        ? null
+        : activeProviderId ?? this.activeProviderId,
+    capabilities: capabilities ?? this.capabilities,
+    health: clearHealth ? null : health ?? this.health,
+    lastError: clearError ? null : lastError ?? this.lastError,
+  );
+}
+
+final class ProviderApplicationService {
+  ProviderApplicationService({required this.registry})
+    : _guard = ProviderResultGuard(registry);
+
+  final InMemoryProviderRegistry registry;
+  final ProviderResultGuard _guard;
+
+  List<Provider> get providers => registry.providers;
+
+  Provider validateProvider(ProviderConfiguration configuration) {
+    if (configuration.baseUrl.host.isEmpty ||
+        (configuration.baseUrl.scheme != 'http' &&
+            configuration.baseUrl.scheme != 'https')) {
+      throw const InvalidStreamFailure(
+        'Provider base URL must be a valid HTTP(S) URL.',
+      );
+    }
+    return configuration.asProvider;
+  }
+
+  Future<ProviderSession?> registerProvider({
+    required ProviderConfiguration configuration,
+    required ProviderFactory factory,
+    ProviderCredentials? credentials,
+  }) async {
+    validateProvider(configuration);
+    final adapter = factory.create(configuration);
+    registry.register(adapter);
+    if (credentials == null) return null;
+    return adapter.authenticate(credentials);
+  }
+
+  Future<void> removeProvider(String providerId) async {
+    final adapter = registry.find(providerId);
+    if (adapter != null) await adapter.logout();
+    registry.remove(providerId);
+  }
+
+  Future<void> switchProvider(String providerId) async {
+    if (registry.find(providerId) == null) {
+      throw const ProviderProtocolFailure(
+        'The selected provider is not registered.',
+      );
+    }
+    await registry.switchTo(providerId);
+  }
+
+  Set<ProviderCapability> getProviderCapabilities(String providerId) {
+    final adapter = _adapter(providerId);
+    return Set.unmodifiable(adapter.capabilities);
+  }
+
+  Future<ProviderHealth> checkProviderHealth(String providerId) async {
+    final adapter = _adapter(providerId);
+    final generation = _guard.capture(providerId);
+    final health = await adapter.healthCheck();
+    return _guard.accept(providerId, generation, health);
+  }
+
+  Future<ProviderSession> refreshProviderSession(
+    String providerId,
+    ProviderCredentials credentials,
+  ) async {
+    final adapter = _adapter(providerId);
+    final generation = _guard.capture(providerId);
+    final session = await adapter.authenticate(credentials);
+    return _guard.accept(providerId, generation, session);
+  }
+
+  Future<ResolvedPlayback> resolveProviderStream(
+    PlaybackRequest request,
+  ) async {
+    final adapter = _adapter(request.providerId);
+    final generation = _guard.capture(request.providerId);
+    final resolved = await adapter.resolveStream(request);
+    return _guard.accept(request.providerId, generation, resolved);
+  }
+
+  IptvProviderAdapter _adapter(String providerId) {
+    final adapter = registry.find(providerId);
+    if (adapter == null) {
+      throw const ProviderProtocolFailure('The provider is not registered.');
+    }
+    return adapter;
+  }
+}
+
+class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
+  late ProviderApplicationService _service;
+
+  @override
+  ProviderApplicationState build() {
+    _service = ref.read(providerApplicationServiceProvider);
+    return const ProviderApplicationState();
+  }
+
+  Future<void> registerProvider({
+    required ProviderConfiguration configuration,
+    required ProviderFactory factory,
+    ProviderCredentials? credentials,
+  }) async {
+    await _run(() async {
+      await _service.registerProvider(
+        configuration: configuration,
+        factory: factory,
+        credentials: credentials,
+      );
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        providers: _service.providers,
+        activeProviderId: configuration.identity.value,
+        clearError: true,
+      );
+    });
+  }
+
+  Future<void> removeProvider(String providerId) async {
+    await _run(() async {
+      await _service.removeProvider(providerId);
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        providers: _service.providers,
+        clearActiveProvider: state.activeProviderId == providerId,
+        clearError: true,
+      );
+    });
+  }
+
+  Future<void> switchProvider(String providerId) async {
+    await _run(() async {
+      await _service.switchProvider(providerId);
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        providers: _service.providers,
+        activeProviderId: providerId,
+        capabilities: _service.getProviderCapabilities(providerId),
+        clearError: true,
+      );
+    });
+  }
+
+  Future<void> checkHealth(String providerId) async {
+    await _run(() async {
+      final health = await _service.checkProviderHealth(providerId);
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        health: health,
+        clearError: true,
+      );
+    });
+  }
+
+  void loadCapabilities(String providerId) {
+    state = state.copyWith(
+      capabilities: _service.getProviderCapabilities(providerId),
+    );
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    state = state.copyWith(
+      phase: ProviderApplicationPhase.loading,
+      clearError: true,
+    );
+    try {
+      await action();
+    } on AppFailure catch (error) {
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.error,
+        lastError: error,
+      );
+      rethrow;
+    } catch (error) {
+      final failure = ProviderProtocolFailure(error.toString());
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.error,
+        lastError: failure,
+      );
+      throw failure;
+    }
+  }
+}
