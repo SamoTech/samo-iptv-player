@@ -39,7 +39,7 @@
     "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
     "responsive_ui": "in_progress_responsive_material3_shell_smart_import_provider_setup_widget_verified",
     "smart_import": "in_progress_detect_classify_review_validate_add_health_real_m3u_xtream_and_mag_boundary_edge_cases_and_manager_ui_pending",
-    "ci_cd": "in_progress_hosted_flutter_ci_security_build_matrix_artifact_validation_passed_on_78f0d1a",
+    "ci_cd": "in_progress_hosted_flutter_ci_security_build_matrix_artifact_validation_and_node24_action_runtime_verified_on_dcb438e",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
   },
   "tests": {
@@ -123,8 +123,11 @@
     "github_actions_78f0d1a": "docs/evidence/github-actions/78f0d1a.md",
     "github_actions_4d3968e": "docs/evidence/github-actions/4d3968e.md",
     "github_actions_ee237bd": "docs/evidence/github-actions/ee237bd.md",
+    "github_actions_2cc9e68": "docs/evidence/github-actions/2cc9e68.md",
+    "github_actions_22ac002": "docs/evidence/github-actions/22ac002.md",
+    "github_actions_dcb438e": "docs/evidence/github-actions/dcb438e.md",
     "smart_import_local_quality": "62_tests_analyzer_web_release_bootstrap_workflow_validation_json_and_diff_check_passed",
-    "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; provider_management_hosted_gate_pending",
+    "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "android_sdk_setup_research": "docs/evidence/android-sdk-setup-research.txt"
   },
   "blockers": [

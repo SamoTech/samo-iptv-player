@@ -29,8 +29,23 @@
     },
     {
       "id": "provider-management-hosted-actions",
-      "path": "docs/evidence/github-actions/<provider-management-commit>.md",
-      "status": "pending-push-and-hosted-verification"
+      "path": "docs/evidence/github-actions/dcb438e.md",
+      "status": "verified"
+    },
+    {
+      "id": "node24-checkout-artifact-actions",
+      "path": "docs/evidence/github-actions/2cc9e68.md",
+      "status": "verified-with-follow-up"
+    },
+    {
+      "id": "node24-gitleaks-action",
+      "path": "docs/evidence/github-actions/22ac002.md",
+      "status": "verified-with-follow-up"
+    },
+    {
+      "id": "node24-codeql-action",
+      "path": "docs/evidence/github-actions/dcb438e.md",
+      "status": "verified"
     }
   ]
 }
