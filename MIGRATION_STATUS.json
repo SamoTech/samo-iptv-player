@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "410aee5_phase6_external_research_hosted_verified_product_runtime_device_release_and_parity_open",
+  "last_verified_milestone": "2ccb1f2_phase6_linux_retry_repair_hosted_verified_product_runtime_device_release_and_parity_open",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -40,7 +40,7 @@
     "responsive_ui": "in_progress_responsive_material3_shell_smart_import_provider_setup_widget_verified",
     "smart_import": "in_progress_detect_classify_review_validate_add_health_real_m3u_xtream_and_mag_boundary_edge_cases_and_manager_ui_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
-    "ci_cd": "verified_410aee5_flutter_ci_security_build_matrix_artifact_validation_green_node24_actions_linux_hardening_hosted_green_product_runtime_open",
+    "ci_cd": "verified_2ccb1f2_flutter_ci_security_build_matrix_artifact_validation_green_node24_actions_linux_retry_hardening_hosted_green_product_runtime_open",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
   },
   "tests": {
@@ -114,7 +114,7 @@
     "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "remote_verification": "410aee5_last_fully_green_origin_main_flutter_ci_32222810261_security_32222810297_build_matrix_32222810268_artifact_validation_green; eb86386_and_prior_history_preserved",
+    "remote_verification": "2ccb1f2_last_fully_green_origin_main_flutter_ci_32224442767_security_32224442884_build_matrix_32224442965_artifact_validation_green; 977ebbd_linux_timeout_and_prior_history_preserved",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
@@ -134,10 +134,12 @@
     "github_actions_059acb6": "docs/evidence/github-actions/059acb6.md",
     "github_actions_eb86386": "docs/evidence/github-actions/eb86386.md",
     "github_actions_410aee5": "docs/evidence/github-actions/410aee5.md",
+    "github_actions_977ebbd": "docs/evidence/github-actions/977ebbd.md",
+    "github_actions_2ccb1f2": "docs/evidence/github-actions/2ccb1f2.md",
     "phase6_next_execution_plan": "docs/AI_PHASE_NEXT_EXECUTION_PLAN.md",
     "external_project_research": "docs/EXTERNAL_PROJECT_RESEARCH.md",
     "external_reference_browser_findings": "docs/evidence/external-reference-browser-findings.md",
-    "linux_workflow_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_hosted_green_eb86386"
+    "linux_workflow_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_retry_recovery_hosted_green_2ccb1f2_after_977ebbd_timeout"
   },
   "blockers": [
     {
