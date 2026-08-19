@@ -6,6 +6,8 @@ The existing catalogue application layer now carries provider-scoped categories,
 
 Canonical Movie details and Series details dialogs are now reachable from catalogue rows. Series details loads seasons and episodes through the existing guarded catalogue controller and renders explicit provider-returned empty/error states. The EPG destination now consumes provider-backed EPG entries for the first loaded active-provider channel through the existing adapter boundary; no programme data is manufactured.
 
+The playback contract now exposes an injectable `PlaybackHistorySink`; the controller awaits persistence on pause, seek, stop, and dispose, and `LibraryApplicationService` implements the sink using the provider/content type carried by resolved media. This is an application-boundary integration only; media_kit/native/browser playback runtime remains unverified.
+
 A new `LibraryApplicationService` and Riverpod controllers now use the existing transactional `PersistenceStore` for provider-scoped favorites and history. Favorite identity is `(providerId, itemId, itemType)`, provider deletion cleanup is enforced in the in-memory persistence implementation, VOD/Series history can be resumed only when a valid non-live, non-completed duration/position exists, and live history never resumes. The shell now renders provider-scoped Favorites and History pages, and Live TV/Movies/Series rows expose favorite toggles. EPG state exposes timezone-safe current/next programme selection without manufacturing data.
 
 ## Local verification
@@ -14,7 +16,7 @@ A new `LibraryApplicationService` and Riverpod controllers now use the existing 
 |---|---|
 | Dart formatting | PASS |
 | `flutter analyze` | PASS; no issues |
-| `flutter test` | PASS; 70 tests |
+| `flutter test` | PASS; 71 tests |
 | `flutter build web --release` | PASS |
 | `test -s build/web/flutter_bootstrap.js` | PASS |
 | Repository automation validation | PASS; four workflows valid |

@@ -296,11 +296,13 @@ final class PlaybackRequest {
     required this.providerId,
     required this.contentId,
     required this.stream,
+    this.itemType = 'unknown',
   });
 
   final String providerId;
   final String contentId;
   final Stream stream;
+  final String itemType;
 }
 
 final class ResolvedPlayback {
@@ -308,11 +310,13 @@ final class ResolvedPlayback {
     required this.providerId,
     required this.contentId,
     required this.stream,
+    this.itemType = 'unknown',
   });
 
   final String providerId;
   final String contentId;
   final Stream stream;
+  final String itemType;
 }
 
 final class Subtitle {

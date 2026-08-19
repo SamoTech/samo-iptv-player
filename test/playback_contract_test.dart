@@ -3,6 +3,13 @@ import 'package:samo_iptv_player/application/application.dart';
 import 'package:samo_iptv_player/core/failures.dart';
 import 'package:samo_iptv_player/domain/domain.dart' hide PlaybackState;
 
+final class _FakeHistorySink implements PlaybackHistorySink {
+  final records = <PlaybackState>[];
+
+  @override
+  Future<void> record(PlaybackState state) async => records.add(state);
+}
+
 final class _FakePlaybackEngine implements PlaybackEngine {
   ResolvedPlayback? opened;
   var disposed = false;
@@ -53,6 +60,7 @@ void main() {
       id: 'stream-1',
       url: 'https://media.example.test/live.m3u8',
     ),
+    itemType: 'movie',
   );
 
   test('controls provider-resolved media and exposes typed state', () async {
@@ -83,6 +91,20 @@ void main() {
     expect(controller.state.fullscreen, isTrue);
     expect(controller.state.subtitle, isNotNull);
     expect(states, isNotEmpty);
+  });
+
+  test('persists typed playback history on pause and seek', () async {
+    final engine = _FakePlaybackEngine();
+    final sink = _FakeHistorySink();
+    final controller = PlaybackController(engine: engine, historySink: sink);
+
+    await controller.open(media);
+    await controller.seek(const Duration(minutes: 5));
+    await controller.pause();
+
+    expect(sink.records, hasLength(2));
+    expect(sink.records.last.position, const Duration(minutes: 5));
+    expect(sink.records.last.media?.itemType, 'movie');
   });
 
   test('rejects controls without provider-resolved media and records engine failures', () async {

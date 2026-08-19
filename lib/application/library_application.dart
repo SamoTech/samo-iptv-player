@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 
 import '../core/failures.dart';
-import '../domain/models.dart';
+import '../domain/models.dart' hide PlaybackState;
+import 'playback_contract.dart';
 import 'runtime_dependencies.dart';
 import 'storage_contract.dart';
 
@@ -22,7 +23,7 @@ final historyControllerProvider =
       HistoryController.new,
     );
 
-final class LibraryApplicationService {
+final class LibraryApplicationService implements PlaybackHistorySink {
   LibraryApplicationService({required this.persistence});
 
   final PersistenceStore persistence;
@@ -81,6 +82,21 @@ final class LibraryApplicationService {
       if (entry.itemId == itemId && entry.itemType == itemType) return entry;
     }
     return null;
+  }
+
+  @override
+  Future<void> record(PlaybackState playback) async {
+    final media = playback.media;
+    if (media == null || media.itemType == 'unknown') return;
+    await recordHistory(
+      providerId: media.providerId,
+      itemId: media.contentId,
+      itemType: media.itemType,
+      position: playback.position,
+      duration: playback.duration,
+      completed:
+          playback.duration != null && playback.position >= playback.duration!,
+    );
   }
 
   Future<void> recordHistory({

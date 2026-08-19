@@ -488,6 +488,7 @@ final class XtreamAdapter implements IptvProviderAdapter {
     return ResolvedPlayback(
       providerId: provider.id,
       contentId: request.contentId,
+      itemType: request.itemType == 'unknown' ? kind : request.itemType,
       stream: Stream.create(
         id: request.stream.id,
         url: _builder

@@ -84,11 +84,16 @@ abstract interface class PlaybackEngine {
   Future<void> dispose();
 }
 
+abstract interface class PlaybackHistorySink {
+  Future<void> record(PlaybackState state);
+}
+
 final class PlaybackController {
-  PlaybackController({required this.engine, this.onState});
+  PlaybackController({required this.engine, this.onState, this.historySink});
 
   final PlaybackEngine engine;
   final void Function(PlaybackState state)? onState;
+  final PlaybackHistorySink? historySink;
   PlaybackState _state = const PlaybackState(status: PlaybackStatus.idle);
 
   PlaybackState get state => _state;
@@ -117,9 +122,11 @@ final class PlaybackController {
     _requireMedia();
     await engine.pause();
     _emit(_state.copyWith(status: PlaybackStatus.paused));
+    await _persistHistory();
   });
 
   Future<void> stop() async => _run(() async {
+    await _persistHistory();
     await engine.stop();
     _emit(
       _state.copyWith(
@@ -137,6 +144,7 @@ final class PlaybackController {
     }
     await engine.seek(position);
     _emit(_state.copyWith(position: position));
+    await _persistHistory();
   });
 
   Future<void> setVolume(double volume) async => _run(() async {
@@ -182,6 +190,7 @@ final class PlaybackController {
 
   Future<void> dispose() async {
     if (_state.status == PlaybackStatus.disposed) return;
+    await _persistHistory();
     await engine.dispose();
     _emit(_state.copyWith(status: PlaybackStatus.disposed, clearMedia: true));
   }
@@ -206,6 +215,12 @@ final class PlaybackController {
       _emit(_state.copyWith(status: PlaybackStatus.error, error: failure));
       throw failure;
     }
+  }
+
+  Future<void> _persistHistory() async {
+    final sink = historySink;
+    if (sink == null || _state.media == null) return;
+    await sink.record(_state);
   }
 
   void _emit(PlaybackState state) {

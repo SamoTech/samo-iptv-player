@@ -243,6 +243,7 @@ final class M3uProviderAdapter implements IptvProviderAdapter {
       providerId: provider.id,
       contentId: request.contentId,
       stream: channel.first.stream!,
+      itemType: request.itemType,
     );
   }
 

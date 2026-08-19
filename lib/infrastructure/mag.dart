@@ -281,6 +281,7 @@ final class MagAdapter implements IptvProviderAdapter {
     return ResolvedPlayback(
       providerId: provider.id,
       contentId: request.contentId,
+      itemType: request.itemType,
       stream: Stream.create(id: request.stream.id, url: validated.toString()),
     );
   }
