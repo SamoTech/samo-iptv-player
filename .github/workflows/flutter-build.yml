@@ -150,3 +150,28 @@ jobs:
         with:
           name: ios-unsigned-validation
           path: samo-iptv-player-ios-unsigned.zip
+
+  artifact-validation:
+    name: Validate hosted artifacts and checksums
+    needs: [android-web, linux, windows, macos, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Download all matrix artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*'
+          path: .
+          merge-multiple: true
+      - name: Validate non-empty packages and write manifest
+        run: ./scripts/validate_artifacts.sh dist
+      - name: Validate release manifest JSON
+        run: jq -e '.version and .commit and (.artifacts | length > 0)' dist/release-manifest.json >/dev/null
+      - name: Upload checksums and release manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-artifact-manifest
+          path: |
+            dist/SHA256SUMS
+            dist/release-manifest.json

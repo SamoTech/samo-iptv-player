@@ -66,16 +66,16 @@
     "diff_check": "passed",
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_and_fb756c9.md",
-    "hosted_failure_loop": "fb756c9_security_and_build_failures_classified_local_repairs_pending_push",
-    "remote_verification": "fb756c9_pushed_origin_main_workflow_runs_inspected"
+    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md",
+    "hosted_failure_loop": "7192ecd_security_ci_build_matrix_passed_artifact_validation_job_added_pending_push",
+    "remote_verification": "7192ecd_pushed_origin_main_workflow_runs_inspected"
   },
   "blockers": [
     {
-      "id": "HOSTED_CI_REPAIR_LOOP",
+      "id": "HOSTED_ARTIFACT_VALIDATION",
       "status": "known",
-      "reason": "fb756c9 hosted runs exposed Android compileSdk 37 and Linux media_kit native dependency failures; local workflow repairs are prepared and must be pushed/rerun.",
-      "continuation": "Push the repair, wait for Flutter CI/Security/Build Matrix, inspect every job, and repeat until required checks pass or an external blocker is documented."
+      "reason": "7192ecd hosted Security, Flutter CI, and all platform build jobs passed; artifact existence/checksum/manifest validation was not yet a hosted job and has now been added.",
+      "continuation": "Push the artifact-validation job, wait for all dependent workflows, inspect package names/sizes/checksums/manifest, and repeat the fix loop if any job fails."
     },
     {
       "id": "NATIVE_RUNNER_PREREQUISITES",

@@ -49,3 +49,13 @@ A handoff does not mark a feature complete. Completion is recorded only in `FLUT
 | Fixes | CodeQL narrowed to GitHub Actions files; Android compileSdk set to 37 and API 37 installation added; Linux workflow adds `libmpv-dev` and `libepoxy-dev`; README, security review, status, and permanent workflow evidence updated. |
 | Local verification | Format, analyzer, 46 tests, Web release/bootstrap, workflow structure, artifact syntax, JSON validation, and diff checks passed after the repair. |
 | Required next action | Commit and push the repair, wait for all triggered workflows, inspect every matrix job and artifact, and repeat the fix loop until required checks pass or an exact external blocker is documented. |
+
+## Handoff — Phase 4 hosted platform matrix passed
+
+| Field | Record |
+|---|---|
+| Commit | `7192ecd` pushed to `origin/main` |
+| Hosted workflows | Security `32203009225` passed; Flutter CI `32203009223` passed; Build Matrix `32203009254` passed |
+| Platform jobs | Android APK/AAB, Web/bootstrap, Linux with media_kit native libraries, Windows, macOS, and unsigned iOS all passed |
+| Artifacts | `android-web-release` 131,314,917 bytes; `macos-release` 36,404,928 bytes; `windows-release` 33,812,786 bytes; `ios-unsigned-validation` 14,652,924 bytes; `linux-release` 8,259,204 bytes |
+| Remaining gate | The matrix uploaded artifacts but did not yet validate package contents, checksums, or release manifest in a dependent hosted job. `artifact-validation` was added to the Build Matrix and must be pushed and inspected next. |
