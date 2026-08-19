@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -38,7 +38,7 @@ jobs:
       - name: Validate Web bootstrap
         run: test -s build/web/flutter_bootstrap.js
       - name: Upload Android and Web artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-web-release
           path: |
@@ -51,7 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install Linux desktop dependencies
         run: |
           sudo apt-get update
@@ -71,7 +71,7 @@ jobs:
       - name: Package Linux bundle
         run: tar -cJf samo-iptv-player-linux-x64.tar.xz -C build/linux/x64/release bundle
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: linux-release
           path: samo-iptv-player-linux-x64.tar.xz
@@ -81,7 +81,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -98,7 +98,7 @@ jobs:
         shell: pwsh
         run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath samo-iptv-player-windows-x64.zip
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-release
           path: samo-iptv-player-windows-x64.zip
@@ -108,7 +108,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -122,7 +122,7 @@ jobs:
       - name: Package macOS application
         run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/samo_iptv_player.app samo-iptv-player-macos-universal.zip
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: macos-release
           path: samo-iptv-player-macos-universal.zip
@@ -132,7 +132,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -146,7 +146,7 @@ jobs:
       - name: Package unsigned iOS app for validation
         run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app samo-iptv-player-ios-unsigned.zip
       - name: Upload unsigned iOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ios-unsigned-validation
           path: samo-iptv-player-ios-unsigned.zip
@@ -157,9 +157,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Download all matrix artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: '*'
           path: .
@@ -169,7 +169,7 @@ jobs:
       - name: Validate release manifest JSON
         run: jq -e '.version and .commit and (.artifacts | length > 0)' dist/release-manifest.json >/dev/null
       - name: Upload checksums and release manifest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: validated-artifact-manifest
           path: |

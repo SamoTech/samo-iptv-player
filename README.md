@@ -50,7 +50,7 @@ The repository contains four workflows:
 | `.github/workflows/flutter-build.yml` | Android, Web, Linux, Windows, macOS, and unsigned iOS hosted builds |
 | `.github/workflows/flutter-release.yml` | Version gate, reusable build, artifact validation, checksums, release manifest, and conditional GitHub Release publication |
 
-Every pushed milestone must wait for GitHub Actions, inspect all required jobs, record results under [`docs/evidence/github-actions/`](docs/evidence/github-actions/), fix failures, push again, and rerun the workflows. The inspected prior results and root-cause classifications are recorded under [`docs/evidence/github-actions/`](docs/evidence/github-actions/); the current provider-management commit will receive a dedicated evidence file only after all required workflows are green. A workflow existing or starting is not treated as verification.
+The workflows use `actions/checkout@v7`, `actions/upload-artifact@v7`, and `actions/download-artifact@v8`, which target the Node.js 24 action runtime. These versions require an Actions runner at or above `v2.327.1`; GitHub-hosted runners satisfy this prerequisite. Every pushed milestone must wait for GitHub Actions, inspect all required jobs, record results under [`docs/evidence/github-actions/`](docs/evidence/github-actions/), fix failures, push again, and rerun the workflows. The inspected prior results and root-cause classifications are recorded under [`docs/evidence/github-actions/`](docs/evidence/github-actions/); the current provider-management commit will receive a dedicated evidence file only after all required workflows are green. A workflow existing or starting is not treated as verification.
 
 ## Local verification
 
