@@ -371,6 +371,11 @@
       "id": "runtime-web-mpegts-c4487a5",
       "path": "docs/evidence/runtime-playback/mpegts-web-c4487a5-controlled-mpegts.md",
       "status": "verified-provider-integration-no-web-frame-native-runner-blocked"
+    },
+    {
+      "id": "vercel-mag-import-boundary-dfefcd1",
+      "path": "docs/evidence/web-deployment/mag-import-boundary-dfefcd1-2026-08-19.md",
+      "status": "diagnosed-unsupported-production-mag-boundary-local-and-vercel-ready-warning-verified-add-disabled"
     }
   ]
 }
