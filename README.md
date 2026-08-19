@@ -16,12 +16,12 @@ This repository is the active Flutter migration target. The original Python impl
 | Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, provider-scoped catalogue loads, category filtering, details navigation, library/history controllers, local search, typed playback-history persistence hooks, and stale-result guards verified in synthetic tests |
 | IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
 | Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
-| Playback foundation | Provider-resolved playback state machine, typed history sink, media_kit adapter, and controlled Web playback fixture verified; native runtime and universal HLS compatibility remain unverified |
+| Playback foundation | `ResolvedStream` → protocol detector → capability resolver → backend selector → `PlaybackEngine` flow, provider-aware M3U/Xtream/MAG resolution, typed health diagnostics, media_kit adapter, and controlled Web MP4 evidence; HLS/MPEG-TS application decoded-frame acceptance and native runtime remain unverified |
 | Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, category filters, movie/series details, favorite toggles, provider-scoped library/history surfaces, provider-backed EPG current/next context, and the media_kit player surface are integrated; full EPG refresh/cache and native lifecycle evidence remain incomplete |
-| Verified locally | Formatting, `flutter analyze`, 80 Flutter tests, Web release/bootstrap with Drift assets and deployment headers, local HTTP health, workflow structure, artifact validator, JSON status, bounded iptv-org validation, and diff checks pass for Tasks 50–56; see `docs/evidence/task50-51-local-deployment.md` and `docs/evidence/task55-56-hls-deterministic.md` |
+| Verified locally | Formatting, `flutter analyze`, 91 Flutter tests, protocol fixture validation, Web release/bootstrap with Drift assets and deployment headers, local Web shell startup, workflow structure, artifact validator, JSON status, bounded iptv-org validation, and diff checks pass for the recorded protocol milestone; see `docs/evidence/protocol-fixtures.md`, `docs/evidence/protocol-platform-status.md`, and `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md` |
 | Hosted CI state | Prior hosted-green evidence is preserved; intermediate pushes are not workflow-wait checkpoints, and the final Todo-list commit will wait for and inspect all required workflows |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Phone-browser loop, Drift reload persistence evidence, native runtime/device evidence, final parity closure, signing, and release; universal HLS compatibility remains unclaimed despite positive controlled Web MP4 playback |
+| Not yet complete | Application decoded-frame evidence for controlled HLS and direct MPEG-TS, native protocol runtime/device evidence, application performance metrics, final parity closure, signing, and release; Web RTSP/RTMP/RTP/UDP/SRT remain explicitly unsupported rather than failed |
 
 ## Web app — test now
 
@@ -31,6 +31,14 @@ The active architecture is a Vercel Git-linked development/test runtime. A GitHu
 
 HLS is **not solved**. Deterministic M3U8 parser coverage and safe error classification are verified, and controlled same-origin Web MP4 playback has produced a decoded frame. End-to-end HLS decoded-frame evidence is still unresolved for Web, and native HLS is not verified. External iptv-org failures are treated as endpoint/provider or geo-blocking observations rather than proof of a global application defect. See [`docs/evidence/HLS_COMPATIBILITY_MATRIX.md`](docs/evidence/HLS_COMPATIBILITY_MATRIX.md), [`docs/evidence/HLS_PLATFORM_MATRIX.md`](docs/evidence/HLS_PLATFORM_MATRIX.md), [`docs/evidence/HLS_FINAL_FINDINGS.md`](docs/evidence/HLS_FINAL_FINDINGS.md), and [`docs/PLAYBACK_BACKEND_DECISION.md`](docs/PLAYBACK_BACKEND_DECISION.md).
 
+## Protocol-aware playback boundary
+
+Playback is now classified before backend selection. The provider adapter resolves a stream, `ResolvedStream` records safe stream metadata, `StreamProtocolDetector` identifies the actual media protocol, `PlaybackCapabilityResolver` classifies platform capability, `PlaybackBackendSelector` chooses an evidence-backed backend outcome, and only then does the existing `PlaybackEngine` receive the media. Widgets do not inspect URL prefixes or implement protocol branches.
+
+M3U is a playlist/container and is not treated as HLS. Xtream and MAG/Stalker are provider/control-plane protocols; the resolved stream is classified independently. Web RTSP, RTMP, RTP, UDP, and SRT return an explicit unavailable-platform outcome without a proxy. A transport response, manifest parse, segment download, or ffprobe result is not a decoded-frame claim.
+
+The current protocol matrix and limitations are maintained in [`docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`](docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md), with fixture evidence in [`docs/evidence/protocol-fixtures.md`](docs/evidence/protocol-fixtures.md) and platform evidence in [`docs/evidence/protocol-platform-status.md`](docs/evidence/protocol-platform-status.md).
+
 ## Core protocols and boundaries
 
 The project preserves protocol-specific behavior rather than reducing providers to a generic HTTP client.
@@ -38,7 +46,10 @@ The project preserves protocol-specific behavior rather than reducing providers 
 | Protocol | Current evidence-bounded behavior |
 |---|---|
 | M3U / extended M3U | Bounded parser, metadata mapping, source isolation, HTTP(S)/local source rules, duplicate identity handling |
-| M3U8 / HLS | Structured master/media manifest parsing for variants, bandwidth, resolution, codecs, segments, relative URLs, media sequence, target duration, and end-list state; it is not itself a playback engine |
+| M3U8 / HLS | Structured master/media manifest parsing for variants, bandwidth, resolution, codecs, segments, relative URLs, media sequence, target duration, and end-list state; provider-to-stream classification is implemented, but end-to-end decoded-frame acceptance remains open |
+| HTTP / HTTPS progressive media | Actual resolved media protocol; controlled Web MP4 frame evidence is bounded to the documented local fixture, while generic HTTP(S) rows remain evidence-dependent |
+| MPEG-TS over HTTP(S) | Direct MPEG-TS is distinct from HLS; synthetic H.264/AAC fixture and localhost `video/mp2t` transport pass, application decoded frame remains unverified |
+| RTSP / RTMP / RTP / UDP / SRT | Detector and matrix boundaries are present; Web is explicitly unsupported, native support is not verified in the current environment, and no proxy/relay is added |
 | Xtream Codes | Synthetic transport adapter with authentication, account/server metadata, live/VOD/Series/seasons/episodes, EPG, and provider-owned stream resolution |
 | MAG / Stalker | Evidence-bounded handshake/session/live/EPG/resolution laboratory; production portal compatibility and unsupported VOD/Series are not claimed |
 | XMLTV | Bounded local-file parsing with explicit channel mapping, timezone-safe timestamps, metadata, limits, and malformed-input handling |

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../application/provider_contract.dart';
+import '../application/resolved_stream_resolver.dart';
 import '../core/failures.dart';
 import '../domain/domain.dart';
 
@@ -485,15 +486,28 @@ final class XtreamAdapter implements IptvProviderAdapter {
         : 'live';
     final streamId = descriptor.length > 1 ? descriptor[1] : request.contentId;
     final extension = descriptor.length > 2 ? descriptor[2] : 'ts';
+    final resolvedItemType = request.itemType == 'unknown'
+        ? kind
+        : request.itemType;
+    final stream = Stream.create(
+      id: request.stream.id,
+      url: _builder
+          .streamUrl(kind: kind, id: streamId, extension: extension)
+          .toString(),
+      userAgent: request.stream.userAgent,
+      referer: request.stream.referer,
+    );
     return ResolvedPlayback(
       providerId: provider.id,
       contentId: request.contentId,
-      itemType: request.itemType == 'unknown' ? kind : request.itemType,
-      stream: Stream.create(
-        id: request.stream.id,
-        url: _builder
-            .streamUrl(kind: kind, id: streamId, extension: extension)
-            .toString(),
+      itemType: resolvedItemType,
+      stream: stream,
+      resolvedStream: const ResolvedStreamResolver().resolve(
+        providerId: provider.id,
+        contentId: request.contentId,
+        stream: stream,
+        streamType: streamTypeForItemType(resolvedItemType),
+        providerType: ProviderType.xtream,
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../application/provider_architecture.dart';
 import '../application/provider_contract.dart';
+import '../application/resolved_stream_resolver.dart';
 import '../core/failures.dart';
 import '../domain/models.dart';
 import 'mag.dart';
@@ -239,11 +240,26 @@ final class M3uProviderAdapter implements IptvProviderAdapter {
     if (channel.isEmpty || channel.first.stream == null) {
       throw const ProviderProtocolFailure('M3U channel was not found.');
     }
+    final sourceStream = channel.first.stream!;
+    final metadata = playlist.transportMetadata[sourceStream.id];
+    final stream = Stream(
+      id: sourceStream.id,
+      url: sourceStream.url,
+      userAgent: metadata?.userAgent ?? sourceStream.userAgent,
+      referer: metadata?.referer ?? sourceStream.referer,
+    );
     return ResolvedPlayback(
       providerId: provider.id,
       contentId: request.contentId,
-      stream: channel.first.stream!,
+      stream: stream,
       itemType: request.itemType,
+      resolvedStream: const ResolvedStreamResolver().resolve(
+        providerId: provider.id,
+        contentId: request.contentId,
+        stream: stream,
+        streamType: streamTypeForItemType(request.itemType),
+        providerType: ProviderType.m3u,
+      ),
     );
   }
 

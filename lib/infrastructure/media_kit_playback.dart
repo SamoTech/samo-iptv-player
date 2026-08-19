@@ -16,14 +16,18 @@ final class MediaKitPlaybackEngine implements PlaybackEngine {
   @override
   Future<void> open(ResolvedPlayback media) async {
     _ensureUsable();
-    final headers = <String, String>{
-      if (media.stream.userAgent != null) 'User-Agent': media.stream.userAgent!,
-      if (media.stream.referer != null) 'Referer': media.stream.referer!,
-    };
+    final resolved = media.resolvedStream;
+    final headers =
+        resolved?.transport.safeHeaders ??
+        <String, String>{
+          if (media.stream.userAgent != null)
+            'User-Agent': media.stream.userAgent!,
+          if (media.stream.referer != null) 'Referer': media.stream.referer!,
+        };
     _currentMedia = media;
     await player.open(
       Media(
-        media.stream.url.toString(),
+        (resolved?.uri ?? media.stream.url).toString(),
         httpHeaders: headers.isEmpty ? null : headers,
       ),
       play: false,

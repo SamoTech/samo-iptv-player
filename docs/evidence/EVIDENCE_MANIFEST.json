@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "tasks50_51_local_web_deployment_and_task55_hls_evidence_verified",
+  "updated_milestone": "protocol_aware_reconciliation_local_gate_pass_runtime_frame_evidence_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -301,6 +301,66 @@
       "id": "final-one-file-audit-d65a70f",
       "path": "docs/FINAL_AUDIT_REPORT.md",
       "status": "complete-task75-audit-overall-migration-in-progress-exact-blockers-recorded"
+    },
+    {
+      "id": "protocol-audit",
+      "path": "build/PROTOCOL_AUDIT_FINDINGS.md",
+      "status": "verified-original-and-flutter-provider-media-protocol-audit"
+    },
+    {
+      "id": "media-kit-official-research",
+      "path": "docs/evidence/media-kit-official-research.md",
+      "status": "verified-official-media-kit-browser-android-boundaries"
+    },
+    {
+      "id": "playback-protocol-matrix",
+      "path": "docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md",
+      "status": "verified-provider-media-platform-matrix-decoded-frame-bounded"
+    },
+    {
+      "id": "protocol-fixtures",
+      "path": "docs/evidence/protocol-fixtures.md;scripts/generate_mpegts_fixture.sh",
+      "status": "verified-hls-and-mpegts-fixture-transport-decoded-frame-pending"
+    },
+    {
+      "id": "protocol-platform-status",
+      "path": "docs/evidence/protocol-platform-status.md",
+      "status": "verified-build-runtime-device-release-separation"
+    },
+    {
+      "id": "protocol-web-browser-smoke",
+      "path": "build/protocol-web-browser-smoke.md",
+      "status": "verified-local-web-shell-startup-no-provider-playback"
+    },
+    {
+      "id": "protocol-static-boundary-scan",
+      "path": "build/protocol-static-boundary-scan.txt",
+      "status": "verified-no-widget-protocol-logic-and-safe-stream-symbols"
+    },
+    {
+      "id": "protocol-device-smoke",
+      "path": "docs/evidence/DEVICE_SMOKE_MATRIX.md",
+      "status": "verified-web-startup-native-device-and-runner-boundaries-explicit"
+    },
+    {
+      "id": "protocol-performance-boundary",
+      "path": "build/protocol-performance-summary.md",
+      "status": "fixture-transport-only-application-performance-blocked"
+    },
+    {
+      "id": "protocol-backend-decision",
+      "path": "docs/PLAYBACK_BACKEND_DECISION.md",
+      "status": "verified-media-kit-primary-no-proxy-explicit-unsupported-boundaries"
+    },
+    {
+      "id": "protocol-feature-parity",
+      "path": "docs/FLUTTER_FEATURE_PARITY_MATRIX.md",
+      "status": "reconciled-protocol-resolution-health-diagnostics-and-runtime-limitations"
+    },
+    {
+      "id": "protocol-readme-reconciliation",
+      "path": "README.md",
+      "status": "reconciled-provider-media-protocol-boundaries-and-no-fake-support"
     }
   ]
 }

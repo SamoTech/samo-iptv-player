@@ -14,3 +14,15 @@ This matrix is maintained as evidence for the Flutter migration. **Build verific
 ## Evidence boundary
 
 The current repository therefore has **BUILD VERIFIED** status for the listed targets where recorded above. Web has **bounded RUNTIME VERIFIED** status for the documented local Chromium fixtures, while native **RUNTIME VERIFIED** and **DEVICE VERIFIED** statuses remain **NOT TESTED**; **RELEASE VERIFIED** remains **NO** for every target. The matrix must be updated only with reproducible commands, hosted run identifiers, device/browser details, controlled fixture identifiers, and sanitized logs.
+
+## Protocol-aware playback continuation
+
+The following protocol-specific results refine the platform rows above without promoting build status to decoded-frame status.
+
+| Platform/protocol | Build | Transport/parse | Application decoded frame | Classification | Evidence or blocker |
+|---|---|---|---|---|---|
+| Web / HTTP(S) progressive MP4 | PASS | PASS | Prior bounded local fixture frame evidence | VERIFIED only for the controlled evidence path | Existing task43 browser evidence; resolver now limits VERIFIED to local MP4 fixture metadata |
+| Web / HLS | PASS | Manifest/segment transport evidence | Not observed in the application for the controlled HLS fixture | PARTIAL | `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`; no universal HLS claim |
+| Web / direct MPEG-TS | PASS | Local `video/mp2t` HTTP 200 and bytes | Not observed | NOT_VERIFIED | `docs/evidence/protocol-fixtures.md`; application decode pending |
+| Web / RTSP, RTMP, RTP, UDP, SRT | PASS | Not applicable | Not applicable | UNSUPPORTED | Browser transport boundary; resolver selects no backend and does not create a proxy |
+| Android, iOS, Windows, macOS, Linux / HLS, MPEG-TS, RTSP, RTMP, RTP, UDP, SRT | Target-specific artifact status is recorded separately above | No target-specific protocol runtime in current sandbox | No target-specific decoded frame | NOT_VERIFIED | `docs/evidence/protocol-platform-status.md`; missing SDKs/runners/devices and native Linux dependencies are recorded |

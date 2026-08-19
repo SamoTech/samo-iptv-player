@@ -100,7 +100,7 @@ void main() {
     final factory = HttpProviderFactory(
       client: MockClient(
         (request) async => http.Response(
-          '#EXTM3U\n#EXTINF:-1 group-title="News",News\nhttps://cdn.example/news',
+          '#EXTM3U\n#EXTINF:-1 group-title="News" http-user-agent="Fixture UA" http-referrer="https://provider.example/",News\nhttps://cdn.example/news.m3u8',
           200,
         ),
       ),
@@ -118,5 +118,20 @@ void main() {
     expect(session.providerId, 'm3u:example.com');
     expect(channels.single.name, 'News');
     expect(adapter.capabilities, contains(ProviderCapability.liveTv));
+
+    final resolved = await adapter.resolveStream(
+      PlaybackRequest(
+        providerId: 'm3u:example.com',
+        contentId: channels.single.id,
+        stream: channels.single.stream!,
+      ),
+    );
+    expect(resolved.resolvedStream?.protocol, StreamProtocol.hls);
+    expect(resolved.resolvedStream?.providerIdentity, 'm3u:example.com');
+    expect(resolved.stream.userAgent, 'Fixture UA');
+    expect(
+      resolved.resolvedStream?.transport.safeHeaders['Referer'],
+      'https://provider.example/',
+    );
   });
 }

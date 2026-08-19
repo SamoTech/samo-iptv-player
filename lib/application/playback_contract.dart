@@ -1,5 +1,6 @@
 import '../core/failures.dart';
 import '../domain/models.dart';
+import 'playback_diagnostics.dart';
 
 enum PlaybackStatus {
   idle,
@@ -30,6 +31,8 @@ final class PlaybackState {
     this.fullscreen = false,
     this.subtitle,
     this.error,
+    this.health = StreamHealthState.unknown,
+    this.diagnostic,
   });
 
   final PlaybackStatus status;
@@ -40,6 +43,8 @@ final class PlaybackState {
   final bool fullscreen;
   final Subtitle? subtitle;
   final AppFailure? error;
+  final StreamHealthState health;
+  final PlaybackDiagnostic? diagnostic;
 
   PlaybackState copyWith({
     PlaybackStatus? status,
@@ -50,10 +55,13 @@ final class PlaybackState {
     bool? fullscreen,
     Subtitle? subtitle,
     AppFailure? error,
+    StreamHealthState? health,
+    PlaybackDiagnostic? diagnostic,
     bool clearMedia = false,
     bool clearDuration = false,
     bool clearSubtitle = false,
     bool clearError = false,
+    bool clearDiagnostic = false,
   }) => PlaybackState(
     status: status ?? this.status,
     media: clearMedia ? null : media ?? this.media,
@@ -63,6 +71,8 @@ final class PlaybackState {
     fullscreen: fullscreen ?? this.fullscreen,
     subtitle: clearSubtitle ? null : subtitle ?? this.subtitle,
     error: clearError ? null : error ?? this.error,
+    health: health ?? this.health,
+    diagnostic: clearDiagnostic ? null : diagnostic ?? this.diagnostic,
   );
 }
 
@@ -89,11 +99,21 @@ abstract interface class PlaybackHistorySink {
 }
 
 final class PlaybackController {
-  PlaybackController({required this.engine, this.onState, this.historySink});
+  PlaybackController({
+    required this.engine,
+    this.onState,
+    this.historySink,
+    this.platform = 'unknown',
+    this.commit = 'unknown',
+    this.appVersion = 'unknown',
+  });
 
   final PlaybackEngine engine;
   final void Function(PlaybackState state)? onState;
   final PlaybackHistorySink? historySink;
+  final String platform;
+  final String commit;
+  final String appVersion;
   PlaybackState _state = const PlaybackState(status: PlaybackStatus.idle);
 
   PlaybackState get state => _state;
@@ -104,11 +124,18 @@ final class PlaybackController {
         _state.copyWith(
           status: PlaybackStatus.loading,
           media: media,
+          health: StreamHealthState.resolving,
           clearError: true,
+          clearDiagnostic: true,
         ),
       );
       await engine.open(media);
-      _emit(_state.copyWith(status: PlaybackStatus.playing));
+      _emit(
+        _state.copyWith(
+          status: PlaybackStatus.playing,
+          health: StreamHealthState.connected,
+        ),
+      );
     });
   }
 
@@ -169,6 +196,12 @@ final class PlaybackController {
     );
   });
 
+  void setStreamHealth(StreamHealthState health) =>
+      _emit(_state.copyWith(health: health));
+
+  void setDiagnostic(PlaybackDiagnostic diagnostic) =>
+      _emit(_state.copyWith(diagnostic: diagnostic, health: diagnostic.stage));
+
   void setBuffering(bool buffering) => _emit(
     _state.copyWith(
       status: buffering ? PlaybackStatus.buffering : PlaybackStatus.playing,
@@ -208,11 +241,39 @@ final class PlaybackController {
     try {
       await operation();
     } on AppFailure catch (error) {
-      _emit(_state.copyWith(status: PlaybackStatus.error, error: error));
+      final diagnostic = PlaybackDiagnostic.fromFailure(
+        error: error,
+        stage: _state.health,
+        protocol: _state.media?.resolvedStream?.protocol,
+        platform: platform,
+        commit: commit,
+        appVersion: appVersion,
+      );
+      _emit(
+        _state.copyWith(
+          status: PlaybackStatus.error,
+          error: error,
+          diagnostic: diagnostic,
+        ),
+      );
       rethrow;
     } catch (error) {
-      final failure = PlaybackFailure(error.toString());
-      _emit(_state.copyWith(status: PlaybackStatus.error, error: failure));
+      final failure = PlaybackFailure('The playback operation failed.');
+      final diagnostic = PlaybackDiagnostic.fromFailure(
+        error: failure,
+        stage: _state.health,
+        protocol: _state.media?.resolvedStream?.protocol,
+        platform: platform,
+        commit: commit,
+        appVersion: appVersion,
+      );
+      _emit(
+        _state.copyWith(
+          status: PlaybackStatus.error,
+          error: failure,
+          diagnostic: diagnostic,
+        ),
+      );
       throw failure;
     }
   }

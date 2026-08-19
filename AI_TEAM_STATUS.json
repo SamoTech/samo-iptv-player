@@ -1,10 +1,10 @@
 {
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
-  "directive": "Phase 6 return to last green state and runtime product execution with permanent hosted-gate enforcement",
-  "status": "in_progress",
-  "current_milestone": "task75_final_one_file_audit_complete_migration_in_progress",
-  "current_task": "TASK75_FINAL_AUDIT_COMPLETE_REMAINING_PERSISTENCE_HLS_NATIVE_PHONE_BROWSER_AND_RELEASE_GATES_OPEN",
+  "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
+  "status": "in_progress_protocol_aware_phase",
+  "current_milestone": "protocol_aware_playback_models_provider_resolution_health_diagnostics_verified_runtime_evidence_pending",
+  "current_task": "P06_media_kit_runtime_verification_and_P07_P08_decoded_frame_acceptance",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -70,7 +70,27 @@
     "task63_vercel_local_configuration": "done_vercel_json_flutter_build_script_health_checker_and_vercel_workflow_local_80_test_build_passed",
     "task64_vercel_git_project": "done_project_prj_jMUCikOT9Y5ybBPNfzfljt0xCydY_linked_to_github_deployment_dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj_ready",
     "task65_vercel_http_health": "done_116f65ac_health_status_pass_assets_headers_wasm_mime_and_spa_routes",
-    "task66_vercel_browser_smoke": "done_with_boundary_shell_settings_diagnostics_provider_manager_smart_import_rendered_no_fatal_console_exception_input_detection_and_persistence_pending"
+    "task66_vercel_browser_smoke": "done_with_boundary_shell_settings_diagnostics_provider_manager_smart_import_rendered_no_fatal_console_exception_input_detection_and_persistence_pending",
+    "P01": "DONE_audit_and_matrix",
+    "P02": "DONE_resolved_stream_model",
+    "P03": "DONE_protocol_detector",
+    "P04": "DONE_capability_model",
+    "P05": "DONE_backend_resolver_selector",
+    "P06": "IN_PROGRESS_runtime_capability_verification",
+    "P07": "PENDING_hls_decoded_frame",
+    "P08": "IN_PROGRESS_mpegts_fixture_transport_decoded_frame_pending",
+    "P09": "DONE_rtsp_boundary",
+    "P10": "DONE_rtmp_boundary",
+    "P11": "DONE_rtp_udp_boundary",
+    "P12": "DONE_srt_boundary",
+    "P13": "DONE_xtream_resolved_stream",
+    "P14": "DONE_mag_resolved_stream_bounded",
+    "P15": "DONE_m3u_entry_classification",
+    "P16": "DONE_web_matrix",
+    "P17": "DONE_native_matrix_boundaries",
+    "P18": "DONE_health_diagnostics",
+    "P19": "IN_PROGRESS_deterministic_fixtures",
+    "P20": "IN_PROGRESS_protocol_tests_decoded_frame_pending"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -96,7 +116,15 @@
     "vercel_research": "docs/evidence/vercel-official-research.md",
     "vercel_local_configuration": "docs/WEB_DEPLOYMENT_DECISION.md_docs/FLUTTER_MIGRATION_TODO.md_vercel.json_scripts/vercel_build.sh_scripts/validate_web_deployment.py_.github/workflows/vercel-deploy.yml_local_80_test_build_passed",
     "vercel_public_deployment": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.md_json_ready_http_health_pass_browser_shell_diagnostics_boundary",
-    "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_detailed_shell_settings_diagnostics_provider_manager_smart_import_boundaries;docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a-browser.md_final_startup_shell"
+    "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_detailed_shell_settings_diagnostics_provider_manager_smart_import_boundaries;docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a-browser.md_final_startup_shell",
+    "protocol_audit": "build/PROTOCOL_AUDIT_FINDINGS.md",
+    "protocol_matrix": "docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md",
+    "protocol_models_and_resolver": "lib/domain/models.dart;lib/application/stream_protocol.dart;lib/application/playback_capabilities.dart;lib/application/resolved_stream_resolver.dart",
+    "provider_protocol_integration": "lib/infrastructure/network_transports.dart;lib/infrastructure/xtream.dart;lib/infrastructure/mag.dart",
+    "protocol_health_diagnostics": "lib/application/playback_diagnostics.dart;test/playback_diagnostics_test.dart",
+    "protocol_fixtures": "scripts/generate_mpegts_fixture.sh;docs/evidence/protocol-fixtures.md",
+    "protocol_platform_status": "docs/evidence/protocol-platform-status.md",
+    "protocol_web_smoke": "build/protocol-web-browser-smoke.md"
   },
   "blockers": [
     {

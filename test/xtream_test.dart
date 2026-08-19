@@ -134,6 +134,9 @@ void main() {
         ),
       );
       expect(resolved.stream.url.path, '/live/user/pass/10.ts');
+      expect(resolved.resolvedStream?.protocol, StreamProtocol.mpegTs);
+      expect(resolved.resolvedStream?.providerIdentity, 'xtream');
+      expect(resolved.resolvedStream.toString(), isNot(contains('pass')));
     },
   );
 

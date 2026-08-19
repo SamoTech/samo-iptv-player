@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "tasks61_63_vercel_architecture_and_local_build_verified",
+  "last_verified_milestone": "protocol_aware_models_provider_resolution_health_diagnostics_local_91_tests_web_build_verified_runtime_frame_evidence_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -35,8 +35,8 @@
     "persistence": "in_progress_drift_2_34_3_real_sqlite_web_wasm_worker_and_browser_reload_verified_native_device_matrix_pending",
     "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
     "safe_logging": "verified_redaction_canaries",
-    "playback": "in_progress_state_machine_history_sink_media_kit_web_controlled_fixture_verified_native_and_universal_hls_pending",
-    "platform_playback": "in_progress_media_kit_web_controlled_fixture_verified_native_device_and_universal_hls_pending_lifecycle_pause_dispose_implemented",
+    "playback": "in_progress_state_machine_protocol_aware_resolution_health_diagnostics_media_kit_web_build_verified_hls_mpegts_native_and_special_transport_decoded_frame_pending",
+    "platform_playback": "in_progress_web_shell_build_verified_web_hls_mpegts_partial_native_targets_not_verified",
     "responsive_ui": "in_progress_responsive_material3_shell_provider_manager_catalogue_details_library_favorites_history_categories_epg_context_player_surface_and_lifecycle_web_verified_native_pending",
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
@@ -44,13 +44,14 @@
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending",
     "web_deployment": "vercel_selected_native_git_integration_project_ready_http_assets_headers_spa_health_pass_browser_shell_diagnostics_boundary_verified; persistence_phone_browser_and_hls_runtime_pending; cloudflare_historical_superseded",
     "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_parser_boundary_and_controlled_local_fixture_transport; application_end_to_end_hls_decode_and_native_runtime_unverified",
-    "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary"
+    "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary",
+    "protocol_aware_playback": "in_progress_resolved_stream_detector_capabilities_backend_resolver_m3u_xtream_mag_integration_health_diagnostics_verified_runtime_frame_evidence_pending"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_80_tests_task42_task43_catalogue_library_epg_provider_isolation_hydration_playback_hls_discovery_mime_transport_diagnostics_and_settings_widget_coverage",
+    "flutter_tests": "passed_91_tests_including_protocol_models_detector_capabilities_backend_provider_resolution_health_diagnostics",
     "provider_application_tests": "passed_targeted_provider_lifecycle_and_stale_result_tests",
     "catalog_application_tests": "passed",
     "epg_application_tests": "passed",
@@ -62,9 +63,11 @@
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed",
     "media_kit_adapter": "analyzer_web_compile_and_controlled_web_mp4_fixture_verified_native_and_universal_hls_pending",
-    "web_release_build": "passed_non_empty_build_web_with_drift_wasm_worker_player_surface_and_deployment_assets",
+    "web_release_build": "passed_protocol_aware_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
-    "platform_builds": "hosted_410aee5_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed; 8f0b790_cancelled_linux_dependency_install_and_artifact_validation"
+    "platform_builds": "hosted_410aee5_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed; 8f0b790_cancelled_linux_dependency_install_and_artifact_validation",
+    "protocol_aware_tests": "passed_provider_media_separation_web_unsupported_native_unverified_credential_redaction_health_diagnostics",
+    "mpegts_fixture": "passed_ffprobe_h264_aac_local_video_mp2t_transport_decoded_frame_pending"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -172,7 +175,15 @@
     "hls_transport": "docs/evidence/hls-transport-116f65a.md_scripts/serve_hls_fixture.py_playlist_segment_mime_cors_bytes_no_app_frame",
     "vercel_final_hosted_gate": "docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a.md_json_browser_six_github_success_vercel_ready_health_pass",
     "vercel_public_deployment": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.md_json_ready_http_health_pass",
-    "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_shell_settings_diagnostics_provider_manager_smart_import_rendered_input_persistence_hls_pending"
+    "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_shell_settings_diagnostics_provider_manager_smart_import_rendered_input_persistence_hls_pending",
+    "protocol_audit": "build/PROTOCOL_AUDIT_FINDINGS.md",
+    "media_kit_official_research": "docs/evidence/media-kit-official-research.md",
+    "playback_protocol_matrix": "docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md",
+    "protocol_fixtures": "docs/evidence/protocol-fixtures.md;build/protocol-mpegts-fixture.json",
+    "protocol_platform_status": "docs/evidence/protocol-platform-status.md;build/protocol-flutter-doctor.txt;build/protocol-flutter-devices.txt",
+    "protocol_web_browser_smoke": "build/protocol-web-browser-smoke.md",
+    "protocol_static_boundary_scan": "build/protocol-static-boundary-scan.txt",
+    "protocol_backend_decision": "docs/PLAYBACK_BACKEND_DECISION.md"
   },
   "blockers": [
     {
@@ -229,6 +240,20 @@
       "severity": "resolved_tasks64_66_remaining_runtime_boundaries",
       "evidence": "Vercel project prj_jMUCikOT9Y5ybBPNfzfljt0xCydY is linked to GitHub; deployment dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj from commit 116f65a reached READY at https://samo-iptv-player.vercel.app. HTTP/assets/header/SPA health passed and browser shell/Settings/Diagnostics/Provider Manager/Smart Import rendering evidence was recorded.",
       "required_action": "Keep the URL classified as development/test only; complete Drift reload persistence, phone-browser, HLS runtime, native, and final hosted-gate tasks.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "PROTOCOL_DECODED_FRAME_EVIDENCE",
+      "severity": "playback_runtime_verification_blocker",
+      "evidence": "HLS has manifest/segment transport evidence and direct MPEG-TS has ffprobe/MIME/byte transport evidence, but the Flutter/media_kit application has not produced a decoded-frame observation for those protocol paths.",
+      "required_action": "Run the application against controlled fixtures on an available target and capture decoder/frame evidence before marking the protocol row VERIFIED.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "PROTOCOL_NATIVE_TARGET_RUNTIME",
+      "severity": "native_platform_verification_blocker",
+      "evidence": "Current sandbox has no Android SDK, iOS/macOS/Windows runner, and incomplete Linux native dependencies; only a Linux device is enumerated.",
+      "required_action": "Use the correct target runner/device and record build, runtime, decoded frame, and release statuses separately.",
       "automatable_after_prerequisite": true
     }
   ]

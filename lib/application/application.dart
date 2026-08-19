@@ -9,3 +9,7 @@ export 'epg_application.dart';
 export 'library_application.dart';
 export 'runtime_dependencies.dart';
 export 'hls_diagnostics.dart';
+export 'stream_protocol.dart';
+export 'resolved_stream_resolver.dart';
+export 'playback_capabilities.dart';
+export 'playback_diagnostics.dart';

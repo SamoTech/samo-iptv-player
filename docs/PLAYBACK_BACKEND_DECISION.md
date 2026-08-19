@@ -35,3 +35,15 @@ The next playback tasks are to connect the controlled local fixture to a verifie
 [2]: https://github.com/media-kit/media-kit "media_kit repository usage, initialization, controls, tracks, and lifecycle"
 [3]: https://github.com/video-dev/hls.js "HLS.js browser playback, supported features, MSE/native HLS boundaries, and CORS requirement"
 [4]: https://pub.dev/packages/video_player_web_hls "Flutter Web HLS package behavior and browser limitations"
+
+## Protocol-aware continuation decision
+
+The phase now routes provider-resolved media through `ResolvedStream` → `StreamProtocolDetector` → `PlaybackCapabilityResolver` → `PlaybackBackendResolver`/`PlaybackBackendSelector` before the existing `PlaybackEngine`. M3U remains a playlist/container; Xtream and MAG/Stalker remain provider/control-plane protocols. The resolved entry, not the provider label, determines the media protocol and backend outcome.
+
+The first backend remains media_kit. The resolver returns a media_kit candidate with `PARTIAL` or `NOT_VERIFIED` when only package/transport evidence exists, and returns no backend with `UNSUPPORTED` for Web RTSP, RTMP, RTP, UDP, and SRT. It does not add an IPTV proxy, credential-forwarding relay, SSRF-prone stream proxy, open CORS relay, or speculative fallback.
+
+The controller now exposes `StreamHealthState` and `PlaybackDiagnostic` with protocol, backend, stage, retryability, platform, timestamp, commit, and app-version fields. Diagnostic URI serialization is origin-only because provider paths can contain credentials or signed-resource material.
+
+The controlled direct MPEG-TS fixture passed FFmpeg/ffprobe and localhost `video/mp2t` transport checks but did not produce an application decoded frame. The controlled HLS fixture retains its prior manifest/variant/segment transport evidence without an application decoded frame. The Web shell and release bundle passed; native target rows remain separate and `NOT_VERIFIED` unless a target-specific decoded-frame observation exists.
+
+See `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`, `docs/evidence/protocol-fixtures.md`, `docs/evidence/protocol-platform-status.md`, and `build/protocol-static-boundary-scan.txt` for the current evidence boundary.

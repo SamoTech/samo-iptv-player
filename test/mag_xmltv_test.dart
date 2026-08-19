@@ -82,16 +82,16 @@ void main() {
     final channel = (await adapter.getLiveChannels()).single;
     expect(channel.id, 'mag:100');
     expect((await adapter.getEpg('100')).single.title, 'Synthetic Programme');
-    expect(
-      (await adapter.resolveStream(
-        PlaybackRequest(
-          providerId: 'mag',
-          contentId: '100',
-          stream: channel.stream!,
-        ),
-      )).stream.url.host,
-      'media.example.test',
+    final resolved = await adapter.resolveStream(
+      PlaybackRequest(
+        providerId: 'mag',
+        contentId: '100',
+        stream: channel.stream!,
+      ),
     );
+    expect(resolved.stream.url.host, 'media.example.test');
+    expect(resolved.resolvedStream?.protocol, StreamProtocol.mpegTs);
+    expect(resolved.resolvedStream?.providerIdentity, 'mag');
     expect(adapter.isProductionCompatibilityVerified, isFalse);
     expect(
       () => adapter.getMovies(),

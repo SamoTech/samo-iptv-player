@@ -1,6 +1,7 @@
 import '../core/failures.dart';
 import '../domain/domain.dart';
 import '../application/provider_contract.dart';
+import '../application/resolved_stream_resolver.dart';
 
 enum MagSessionState {
   noSession,
@@ -278,11 +279,22 @@ final class MagAdapter implements IptvProviderAdapter {
       channelId: channelId,
     );
     final validated = const StreamUrlValidator().validate(url);
+    final stream = Stream.create(
+      id: request.stream.id,
+      url: validated.toString(),
+    );
     return ResolvedPlayback(
       providerId: provider.id,
       contentId: request.contentId,
       itemType: request.itemType,
-      stream: Stream.create(id: request.stream.id, url: validated.toString()),
+      stream: stream,
+      resolvedStream: const ResolvedStreamResolver().resolve(
+        providerId: provider.id,
+        contentId: request.contentId,
+        stream: stream,
+        streamType: streamTypeForItemType(request.itemType),
+        providerType: ProviderType.magStalker,
+      ),
     );
   }
 

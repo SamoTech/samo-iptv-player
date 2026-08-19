@@ -311,12 +311,14 @@ final class ResolvedPlayback {
     required this.contentId,
     required this.stream,
     this.itemType = 'unknown',
+    this.resolvedStream,
   });
 
   final String providerId;
   final String contentId;
   final Stream stream;
   final String itemType;
+  final ResolvedStream? resolvedStream;
 }
 
 final class Subtitle {
@@ -383,4 +385,180 @@ final class PlaybackSnapshot {
   final Duration position;
   final Duration? duration;
   final AppFailure? error;
+}
+
+enum StreamProtocol {
+  http,
+  https,
+  hls,
+  m3u8,
+  mpegTs,
+  rtsp,
+  rtmp,
+  rtp,
+  udp,
+  srt,
+  m3u,
+  unknown,
+}
+
+enum ProviderProtocol { m3u, xtream, magStalker, ministra, trustedPlugin }
+
+enum StreamType { live, vod, unknown }
+
+enum StreamContainer { hls, mpegTs, mp4, fmp4, mkv, flv, webm, unknown }
+
+enum VideoCodec { h264, h265, vp8, vp9, av1, unknown }
+
+enum AudioCodec { aac, mp3, opus, ac3, eac3, unknown }
+
+enum StreamSecurityClassification {
+  public,
+  providerResolved,
+  authorizedExternal,
+  localFixture,
+  restricted,
+  unknown,
+}
+
+final class StreamTransportMetadata {
+  const StreamTransportMetadata({this.userAgent, this.referer});
+
+  final String? userAgent;
+  final String? referer;
+
+  Map<String, String> get safeHeaders => {
+    if (userAgent != null && userAgent!.trim().isNotEmpty)
+      'User-Agent': userAgent!.trim(),
+    if (referer != null && referer!.trim().isNotEmpty)
+      'Referer': referer!.trim(),
+  };
+}
+
+final class StreamAuthenticationReference {
+  const StreamAuthenticationReference({
+    required this.kind,
+    required this.referenceId,
+  });
+
+  final String kind;
+  final String referenceId;
+
+  @override
+  String toString() =>
+      'StreamAuthenticationReference(kind: $kind, referenceId: redacted)';
+}
+
+final class StreamSubtitleMetadata {
+  const StreamSubtitleMetadata({required this.uri, this.format, this.language});
+
+  final Uri uri;
+  final String? format;
+  final String? language;
+}
+
+final class StreamAudioMetadata {
+  const StreamAudioMetadata({
+    this.codec,
+    this.language,
+    this.channels,
+    this.label,
+  });
+
+  final AudioCodec? codec;
+  final String? language;
+  final int? channels;
+  final String? label;
+}
+
+final class StreamVideoMetadata {
+  const StreamVideoMetadata({
+    this.codec,
+    this.width,
+    this.height,
+    this.frameRate,
+    this.label,
+  });
+
+  final VideoCodec? codec;
+  final int? width;
+  final int? height;
+  final double? frameRate;
+  final String? label;
+}
+
+final class StreamCapabilities {
+  const StreamCapabilities({
+    this.adaptiveBitrate = false,
+    this.live = false,
+    this.vod = false,
+    this.seek = false,
+    this.multipleAudioTracks = false,
+    this.subtitles = false,
+    this.hardwareAcceleration = false,
+  });
+
+  final bool adaptiveBitrate;
+  final bool live;
+  final bool vod;
+  final bool seek;
+  final bool multipleAudioTracks;
+  final bool subtitles;
+  final bool hardwareAcceleration;
+}
+
+final class ResolvedStream {
+  ResolvedStream({
+    required this.uri,
+    required this.protocol,
+    required this.mediaContainer,
+    required this.streamType,
+    required this.providerIdentity,
+    required this.contentIdentity,
+    this.transport = const StreamTransportMetadata(),
+    this.subtitle,
+    this.audio,
+    this.video,
+    this.authentication,
+    this.capabilities = const StreamCapabilities(),
+    this.security = StreamSecurityClassification.unknown,
+  }) {
+    if (uri.userInfo.isNotEmpty) {
+      throw ArgumentError('Credential-bearing stream URIs are not accepted.');
+    }
+    if (providerIdentity.trim().isEmpty) {
+      throw ArgumentError('Provider identity must not be empty.');
+    }
+    if (contentIdentity.trim().isEmpty) {
+      throw ArgumentError('Content identity must not be empty.');
+    }
+  }
+
+  final Uri uri;
+  final StreamProtocol protocol;
+  final StreamContainer mediaContainer;
+  final StreamType streamType;
+  final String providerIdentity;
+  final String contentIdentity;
+  final StreamTransportMetadata transport;
+  final StreamSubtitleMetadata? subtitle;
+  final StreamAudioMetadata? audio;
+  final StreamVideoMetadata? video;
+  final StreamAuthenticationReference? authentication;
+  final StreamCapabilities capabilities;
+  final StreamSecurityClassification security;
+
+  /// Returns an origin-only URI safe for diagnostics. Provider paths can
+  /// contain credentials or signed-resource material, so they are omitted.
+  Uri get redactedUri => Uri(
+    scheme: uri.scheme,
+    host: uri.host,
+    port: uri.hasPort ? uri.port : null,
+  );
+
+  @override
+  String toString() =>
+      'ResolvedStream(protocol: $protocol, uri: $redactedUri, '
+      'providerIdentity: $providerIdentity, contentIdentity: $contentIdentity, '
+      'authentication: ${authentication == null ? 'none' : 'redacted'})';
 }
