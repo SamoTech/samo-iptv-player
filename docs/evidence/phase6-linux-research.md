@@ -25,3 +25,7 @@ The repair must retain the Linux target, keep bounded APT command timeouts and d
 ## ca76e8a follow-up
 
 The 2ccb1f2 repair successfully added an install retry, but ca76e8a demonstrated that the hosted mirror can stall during `apt-get update` itself. The Linux step began at `06:51:31Z`, the single bounded update attempt timed out at `07:01:39Z` with exit code 124, and the install retry loop was never reached. The next repair therefore retries both the APT index refresh and package installation, with a 55-minute step envelope covering the deliberately bounded worst case while preserving explicit failure rather than accepting partial dependencies.
+
+## 9733dcc follow-up
+
+The two APT-index retry attempts in 9733dcc did not produce a normal command failure; the Linux dependency step was cancelled after approximately twenty minutes, matching the two ten-minute attempts. The commands used `timeout --foreground`, which keeps the child command in the calling process group. The corrective design therefore changes both APT commands to GNU `timeout --kill-after=30s` without `--foreground`, so a timed-out APT process is terminated with a grace period and then forcibly killed before the retry or explicit failure path continues. The supporting GNU timeout semantics were researched from the [GNU Coreutils timeout invocation reference](https://www-zeuthen.desy.de/unix/unixguide/infohtml/coreutils/timeout-invocation.html) and the [Coreutils source](https://github.com/coreutils/coreutils/blob/master/src/timeout.c).

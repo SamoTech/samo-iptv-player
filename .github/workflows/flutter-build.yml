@@ -83,7 +83,7 @@ jobs:
           updated=0
           for attempt in 1 2; do
             echo "Refreshing APT indexes (attempt ${attempt}/2)."
-            if timeout --foreground 10m sudo apt-get update -y "${apt_options[@]}"; then
+            if timeout --kill-after=30s 10m sudo apt-get update -y "${apt_options[@]}"; then
               updated=1
               break
             fi
@@ -94,7 +94,7 @@ jobs:
           installed=0
           for attempt in 1 2; do
             echo "Installing Linux desktop dependencies (attempt ${attempt}/2)."
-            if timeout --foreground 12m sudo apt-get install -y --no-install-recommends "${apt_options[@]}" "${packages[@]}"; then
+            if timeout --kill-after=30s 12m sudo apt-get install -y --no-install-recommends "${apt_options[@]}" "${packages[@]}"; then
               installed=1
               break
             fi
