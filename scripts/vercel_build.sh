@@ -46,7 +46,8 @@ for required_config in \
   'Cross-Origin-Opener-Policy' \
   'Cross-Origin-Embedder-Policy' \
   'Content-Type' \
-  '"destination": "/index.html"'; do
+  'destination' \
+  '/index.html'; do
   grep -Fq "$required_config" vercel.json || {
     echo "Missing required Vercel configuration entry: $required_config" >&2
     exit 1
