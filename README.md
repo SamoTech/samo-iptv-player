@@ -13,15 +13,15 @@ This repository is the active Flutter migration target. The original Python impl
 | Flutter toolchain | Flutter 3.47.0 stable / Dart 3.13.0 |
 | Generated targets | Android, iOS, Windows, macOS, Linux, Web |
 | Architecture | Feature-first Clean Architecture with Riverpod state/dependency management |
-| Provider application layer | Registration, validation, switching, health, capabilities, Riverpod controller, catalogue state, local search, persistence hooks, and stale-result guards verified in synthetic tests |
+| Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, Riverpod controller, catalogue state, local search, persistence hooks, and stale-result guards verified in synthetic tests |
 | IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
 | Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
 | Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
-| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; full setup/import/player actions remain incomplete |
-| Verified locally | Formatting, `flutter analyze`, 46 Flutter tests, Web release build, Web bootstrap validation, workflow structure, artifact validator, JSON status, and diff checks |
-| Hosted CI state | Flutter CI passed on fb756c9; Security and Build Matrix exposed CodeQL, Android API 37, and Linux media_kit dependency failures that are being fixed and rerun |
-| Platform claims | Windows, macOS, and unsigned iOS hosted jobs passed on fb756c9; Android, Linux, Web, runtime playback, signing, and release acceptance remain pending corrected reruns or additional evidence |
-| Not yet complete | Smart Import, provider setup UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, mobile/desktop lifecycle, Web persistence runtime, hosted security/build reruns, parity, signing, and release |
+| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; Smart Import/setup is wired, while provider manager, catalogue actions, libraries, and player surface remain incomplete |
+| Verified locally | Formatting, `flutter analyze`, 62 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks passed after provider-management changes |
+| Hosted CI state | Prior provider/Smart Import commits passed Flutter CI, Security, Build Matrix, and artifact validation; the provider-management commit must pass the same three-workflow gate before this milestone is remotely verified |
+| Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
+| Not yet complete | Provider manager UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, mobile/desktop lifecycle, Web persistence runtime, device smoke, hosted verification for the current milestone, parity, signing, and release |
 
 ## Core protocols and boundaries
 
@@ -37,7 +37,7 @@ The project preserves protocol-specific behavior rather than reducing providers 
 
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. The next integration milestone is Smart Import followed by capability-aware provider setup, provider switching, real catalogue interactions, player surface/controls, persistence-backed favorites/history, and platform lifecycle behavior.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Smart Import and capability-aware provider setup are implemented; the next integration milestone is the provider manager followed by real catalogue interactions, player surface/controls, persistence-backed favorites/history, Web persistence runtime, and platform lifecycle behavior.
 
 ## CI/CD and hosted verification
 
@@ -50,7 +50,7 @@ The repository contains four workflows:
 | `.github/workflows/flutter-build.yml` | Android, Web, Linux, Windows, macOS, and unsigned iOS hosted builds |
 | `.github/workflows/flutter-release.yml` | Version gate, reusable build, artifact validation, checksums, release manifest, and conditional GitHub Release publication |
 
-Every pushed milestone must wait for GitHub Actions, inspect all required jobs, record results under [`docs/evidence/github-actions/`](docs/evidence/github-actions/), fix failures, push again, and rerun the workflows. The inspected fb756c9 results and root-cause classifications are recorded in [`docs/evidence/github-actions/fb756c9.md`](docs/evidence/github-actions/fb756c9.md). A workflow existing or starting is not treated as verification.
+Every pushed milestone must wait for GitHub Actions, inspect all required jobs, record results under [`docs/evidence/github-actions/`](docs/evidence/github-actions/), fix failures, push again, and rerun the workflows. The inspected prior results and root-cause classifications are recorded under [`docs/evidence/github-actions/`](docs/evidence/github-actions/); the current provider-management commit will receive a dedicated evidence file only after all required workflows are green. A workflow existing or starting is not treated as verification.
 
 ## Local verification
 

@@ -1,0 +1,36 @@
+{
+  "project": "SamoTech IPTV Player",
+  "updated_milestone": "phase5_provider_management",
+  "entries": [
+    {
+      "id": "phase-baseline",
+      "path": "docs/evidence/phase-baseline.txt",
+      "status": "verified"
+    },
+    {
+      "id": "phase3-provider-application-hls",
+      "path": "docs/evidence/phase3-provider-application-hls.txt",
+      "status": "verified"
+    },
+    {
+      "id": "prior-hosted-actions",
+      "path": "docs/evidence/github-actions/ee237bd.md",
+      "status": "verified"
+    },
+    {
+      "id": "device-smoke-matrix",
+      "path": "docs/evidence/DEVICE_SMOKE_MATRIX.md",
+      "status": "explicit-not-tested-boundaries"
+    },
+    {
+      "id": "provider-management-local-quality",
+      "path": "docs/evidence/provider-management-local-quality.md",
+      "status": "verified"
+    },
+    {
+      "id": "provider-management-hosted-actions",
+      "path": "docs/evidence/github-actions/<provider-management-commit>.md",
+      "status": "pending-push-and-hosted-verification"
+    }
+  ]
+}

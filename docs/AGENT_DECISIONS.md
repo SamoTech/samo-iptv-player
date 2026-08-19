@@ -6,7 +6,7 @@
 
 ## ADR-002 — Provider architecture
 
-**Decision:** capability-oriented provider adapters with explicit configuration, registry, factory, transport metadata, session lifecycle, and provider-scoped generation guards. **Reason:** prevents protocol JSON and stale async results from leaking into presentation. **Status:** implementation in progress; application use cases and Riverpod state are verified, persistence/refresh integration remains.
+**Decision:** capability-oriented provider adapters with explicit configuration, registry, factory, transport metadata, session lifecycle, non-destructive activation/deactivation, atomic replacement, and provider-scoped request generations that include active-provider generation. Switching activates another provider without deleting registered providers; stale results are rejected when provider identity, adapter generation, active provider, or active generation changes. **Reason:** prevents protocol JSON and stale async results from leaking into presentation while allowing multiple configured providers to coexist. **Status:** local application implementation and targeted lifecycle/race tests verified; provider-manager UI, runtime/device evidence, and full parity remain.
 
 ## ADR-003 — M3U and HLS boundary
 

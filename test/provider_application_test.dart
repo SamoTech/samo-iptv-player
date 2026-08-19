@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
+
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samo_iptv_player/application/application.dart';
 import 'package:samo_iptv_player/core/failures.dart';
@@ -14,13 +17,14 @@ final class _ApplicationFakeAdapter implements IptvProviderAdapter {
   final Provider provider;
 
   var logoutCount = 0;
+  Future<ProviderHealth>? pendingHealth;
 
   @override
   Set<ProviderCapability> get capabilities => provider.capabilities;
 
   @override
   Future<ProviderHealth> healthCheck() async =>
-      ProviderHealth(providerId: provider.id, isHealthy: true);
+      pendingHealth ?? ProviderHealth(providerId: provider.id, isHealthy: true);
 
   @override
   Future<ProviderSession> authenticate(ProviderCredentials credentials) async =>
@@ -114,11 +118,114 @@ void main() {
       service.getProviderCapabilities('one'),
       contains(ProviderCapability.liveTv),
     );
-    expect((await service.checkProviderHealth('one')).isHealthy, isTrue);
     await service.switchProvider('one');
-    expect(service.providers.single.id, 'one');
+    expect((await service.checkProviderHealth('one')).isHealthy, isTrue);
+    expect(service.providers, hasLength(2));
     await service.removeProvider('one');
-    expect(service.providers, isEmpty);
+    expect(service.providers, hasLength(1));
+    expect(service.providers.single.id, 'two');
+    expect(factory.created['one']!.logoutCount, 1);
+  });
+
+  test(
+    'rejects a stale request result after switching active providers',
+    () async {
+      final registry = InMemoryProviderRegistry();
+      final first = _ApplicationFakeAdapter(_configuration('one'));
+      final second = _ApplicationFakeAdapter(_configuration('two'));
+      registry.register(first);
+      registry.register(second);
+      registry.activate('one');
+      final completion = Completer<ProviderHealth>();
+      first.pendingHealth = completion.future;
+      final service = ProviderApplicationService(registry: registry);
+
+      final pending = service.checkProviderHealth('one');
+      registry.activate('two');
+      completion.complete(
+        const ProviderHealth(providerId: 'one', isHealthy: true),
+      );
+
+      await expectLater(pending, throwsA(isA<ProviderProtocolFailure>()));
+      expect(registry.activeProviderId, 'two');
+    },
+  );
+
+  test('deactivating the active provider clears active state', () async {
+    final registry = InMemoryProviderRegistry();
+    final service = ProviderApplicationService(registry: registry);
+    final factory = _ApplicationFactory();
+    await service.registerProvider(
+      configuration: _configuration('one'),
+      factory: factory,
+    );
+    expect(registry.activeProviderId, 'one');
+
+    await service.deactivateProvider('one');
+
+    expect(registry.activeProviderId, isNull);
+    await expectLater(
+      service.checkProviderHealth('one'),
+      throwsA(isA<ProviderProtocolFailure>()),
+    );
+  });
+
+  test('replace preserves active identity when provider id changes', () {
+    final registry = InMemoryProviderRegistry();
+    final first = _ApplicationFakeAdapter(_configuration('one'));
+    final second = _ApplicationFakeAdapter(_configuration('two'));
+    registry.register(first);
+    registry.activate('one');
+
+    registry.replace('one', second);
+
+    expect(registry.activeProviderId, 'two');
+    expect(registry.providers.single.id, 'two');
+    expect(registry.find('one'), isNull);
+  });
+
+  test('update reauthenticates and atomically replaces persisted provider identity', () async {
+    final registry = InMemoryProviderRegistry();
+    final persistence = InMemoryPersistenceStore();
+    final credentials = InMemoryCredentialStore();
+    final sessions = VolatileSessionStore();
+    final factory = _ApplicationFactory();
+    final service = ProviderApplicationService(
+      registry: registry,
+      persistence: persistence,
+      credentialStore: credentials,
+      sessionStore: sessions,
+    );
+    final originalCredentials = const ProviderCredentials(
+      username: 'old-user',
+      password: 'old-pass',
+    );
+    await service.registerProvider(
+      configuration: _configuration('one'),
+      factory: factory,
+      credentials: originalCredentials,
+    );
+
+    await service.updateProvider(
+      providerId: 'one',
+      configuration: _configuration('renamed'),
+      factory: factory,
+      credentials: const ProviderCredentials(
+        username: 'new-user',
+        password: 'new-pass',
+      ),
+    );
+
+    expect(service.providers.single.id, 'renamed');
+    expect(registry.activeProviderId, 'renamed');
+    expect(await credentials.read('one'), isNull);
+    expect((await credentials.read('renamed'))!.username, 'new-user');
+    expect(await sessions.read('one'), isNull);
+    expect((await sessions.read('renamed'))!.providerId, 'renamed');
+    final persisted = await persistence.transaction(
+      (tx) async => tx.providers.map((entry) => entry.provider.id).toList(),
+    );
+    expect(persisted, ['renamed']);
     expect(factory.created['one']!.logoutCount, 1);
   });
 

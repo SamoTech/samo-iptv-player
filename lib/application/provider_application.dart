@@ -138,6 +138,7 @@ final class ProviderApplicationService {
         await credentialStore.write(configuration.identity.value, credentials);
         if (session != null) await sessionStore.write(session);
       }
+      registry.activate(configuration.identity.value);
       return session;
     } catch (_) {
       registry.remove(configuration.identity.value);
@@ -155,6 +156,62 @@ final class ProviderApplicationService {
     registry.remove(providerId);
   }
 
+  Future<ProviderSession?> updateProvider({
+    required String providerId,
+    required ProviderConfiguration configuration,
+    required ProviderFactory factory,
+    ProviderCredentials? credentials,
+  }) async {
+    validateProvider(configuration);
+    await _ensurePersistence();
+    final oldAdapter = _adapter(providerId);
+    final newProviderId = configuration.identity.value;
+    if (newProviderId != providerId) {
+      final duplicateRegistry = registry.find(newProviderId) != null;
+      final duplicatePersistence = await persistence.transaction(
+        (tx) async =>
+            tx.providers.any((entry) => entry.provider.id == newProviderId),
+      );
+      if (duplicateRegistry || duplicatePersistence) {
+        throw const ProviderProtocolFailure(
+          'A provider with this identity is already registered.',
+        );
+      }
+    }
+    final wasActive = registry.activeProviderId == providerId;
+    final newAdapter = factory.create(configuration);
+    final effectiveCredentials =
+        credentials ??
+        await credentialStore.read(providerId) ??
+        const ProviderCredentials();
+    final session = await newAdapter.authenticate(effectiveCredentials);
+    final now = DateTime.now().toUtc();
+    await persistence.transaction((tx) async {
+      tx.removeProvider(providerId);
+      tx.saveProvider(
+        PersistedProvider(
+          provider: configuration.asProvider,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    });
+    if (newProviderId != providerId) {
+      await credentialStore.delete(providerId);
+      await sessionStore.delete(providerId);
+    }
+    await credentialStore.write(newProviderId, effectiveCredentials);
+    await sessionStore.write(session);
+    registry.replace(providerId, newAdapter);
+    if (wasActive) {
+      registry.activate(newProviderId);
+    } else {
+      registry.deactivate(newProviderId);
+    }
+    await oldAdapter.logout();
+    return session;
+  }
+
   Future<void> switchProvider(String providerId) async {
     if (registry.find(providerId) == null) {
       throw const ProviderProtocolFailure(
@@ -162,6 +219,15 @@ final class ProviderApplicationService {
       );
     }
     await registry.switchTo(providerId);
+  }
+
+  Future<void> deactivateProvider(String providerId) async {
+    if (registry.find(providerId) == null) {
+      throw const ProviderProtocolFailure(
+        'The selected provider is not registered.',
+      );
+    }
+    registry.deactivate(providerId);
   }
 
   Set<ProviderCapability> getProviderCapabilities(String providerId) {
@@ -245,12 +311,40 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
     });
   }
 
+  Future<void> updateProvider({
+    required String providerId,
+    required ProviderConfiguration configuration,
+    required ProviderFactory factory,
+    ProviderCredentials? credentials,
+  }) async {
+    await _run(() async {
+      await _service.updateProvider(
+        providerId: providerId,
+        configuration: configuration,
+        factory: factory,
+        credentials: credentials,
+      );
+      final activeProviderId = _service.registry.activeProviderId;
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        providers: _service.providers,
+        activeProviderId: activeProviderId,
+        capabilities: activeProviderId == null
+            ? const {}
+            : _service.getProviderCapabilities(activeProviderId),
+        clearActiveProvider: activeProviderId == null,
+        clearError: true,
+      );
+    });
+  }
+
   Future<void> removeProvider(String providerId) async {
     await _run(() async {
       await _service.removeProvider(providerId);
       state = state.copyWith(
         phase: ProviderApplicationPhase.ready,
         providers: _service.providers,
+        capabilities: state.activeProviderId == providerId ? const {} : null,
         clearActiveProvider: state.activeProviderId == providerId,
         clearError: true,
       );
@@ -265,6 +359,34 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
         providers: _service.providers,
         activeProviderId: providerId,
         capabilities: _service.getProviderCapabilities(providerId),
+        clearError: true,
+      );
+    });
+  }
+
+  Future<void> deactivateProvider(String providerId) async {
+    await _run(() async {
+      await _service.deactivateProvider(providerId);
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        activeProviderId: state.activeProviderId == providerId
+            ? null
+            : state.activeProviderId,
+        capabilities: state.activeProviderId == providerId ? const {} : null,
+        clearError: true,
+      );
+    });
+  }
+
+  Future<void> refreshSession(
+    String providerId,
+    ProviderCredentials credentials,
+  ) async {
+    await _run(() async {
+      await _service.refreshProviderSession(providerId, credentials);
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        health: null,
         clearError: true,
       );
     });

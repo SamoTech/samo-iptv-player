@@ -92,3 +92,19 @@ The hosted result does not close the remaining runtime boundaries: no real IPTV 
 ## Handoff — final ee237bd hosted verification
 
 The follow-up evidence commit `ee237bd` passed Flutter CI run `32212355212`, Security run `32212355535`, and Build Matrix run `32212355178`. The six-target matrix and dependent artifact-validation job passed. The final non-expired artifact inventory is recorded in `docs/evidence/github-actions/ee237bd.md`. The hosted retry now has two consecutive successful workflow cycles after the Smart Import implementation. Remaining acceptance blockers are unchanged: authorized real-provider validation, production MAG/Stalker compatibility, native/browser playback runtime, Web persistence runtime, device smoke tests, signing, and full parity closure.
+
+
+## Handoff — Phase 5 provider management redesign
+
+| Field | Record |
+|---|---|
+| Task | Complete non-destructive provider switching and lifecycle management before broader product-surface work |
+| Status | Local implementation and focused verification passed; full post-change quality gate and hosted verification are pending this milestone push |
+| Files modified | `lib/application/provider_architecture.dart`, `lib/application/provider_application.dart`, `test/provider_and_m3u_test.dart`, `test/provider_application_test.dart`, `docs/PHASE5_EXECUTION_PLAN.md`, migration/governance/status documents, and `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
+| Implementation | Registry activation is non-destructive; active provider and active generation are tracked; `ProviderResultGuard` rejects stale results after switches/deactivation/replacement; service/controller expose deactivate, refresh-session, and atomic update/re-authentication flows |
+| Tests | Targeted provider/M3U/Smart Import suite passed 21 tests; analyzer passed with no issues; full suite, Web release, automation validators, and hosted workflows remain to be run after governance updates |
+| Security review | Provider-scoped credentials and sessions remain behind ports; no real credentials or unauthorized services were used; stale results are rejected before application state acceptance; URL and logging boundaries remain unchanged |
+| Architecture review | Widgets continue to consume Riverpod application state rather than adapters; registry lifecycle is explicit; inactive-provider edits do not activate the provider; `replace` preserves active identity when an active provider ID changes |
+| Blockers | Authorized Xtream/MAG remote validation, production MAG compatibility, native/browser playback, Web persistence assets/runtime, device smoke, signing, release, and full parity remain unverified |
+| Commit | Pending provider-management milestone commit and required push → wait → inspect CI gate |
+| Next task | Build the provider-manager UI, then continue catalogue/library/player integration and runtime evidence while preserving separate build/runtime/device/release statuses |

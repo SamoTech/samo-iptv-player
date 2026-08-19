@@ -109,14 +109,24 @@ final class MapProviderFactory implements ProviderFactory {
 final class InMemoryProviderRegistry implements ProviderRegistry {
   final Map<String, IptvProviderAdapter> _adapters = {};
   final Map<String, int> _generations = {};
+  String? _activeProviderId;
+  var _activeGeneration = 0;
 
   @override
   List<Provider> get providers =>
       List.unmodifiable(_adapters.values.map((adapter) => adapter.provider));
 
+  String? get activeProviderId => _activeProviderId;
+  int get activeGeneration => _activeGeneration;
+
   @override
   void register(IptvProviderAdapter adapter) {
     final id = adapter.provider.id;
+    if (_adapters.containsKey(id)) {
+      throw const ProviderProtocolFailure(
+        'A provider with this identity is already registered.',
+      );
+    }
     _adapters[id] = adapter;
     _generations[id] = (_generations[id] ?? 0) + 1;
   }
@@ -128,6 +138,52 @@ final class InMemoryProviderRegistry implements ProviderRegistry {
   void remove(String providerId) {
     _adapters.remove(providerId);
     _generations[providerId] = (_generations[providerId] ?? 0) + 1;
+    if (_activeProviderId == providerId) {
+      _activeProviderId = null;
+      _activeGeneration++;
+    }
+  }
+
+  void replace(String oldProviderId, IptvProviderAdapter adapter) {
+    if (!_adapters.containsKey(oldProviderId)) {
+      throw const ProviderProtocolFailure(
+        'The provider to replace is missing.',
+      );
+    }
+    final newProviderId = adapter.provider.id;
+    if (newProviderId != oldProviderId &&
+        _adapters.containsKey(newProviderId)) {
+      throw const ProviderProtocolFailure(
+        'A provider with this identity is already registered.',
+      );
+    }
+    _adapters.remove(oldProviderId);
+    _generations[oldProviderId] = (_generations[oldProviderId] ?? 0) + 1;
+    _adapters[newProviderId] = adapter;
+    _generations[newProviderId] = (_generations[newProviderId] ?? 0) + 1;
+    if (_activeProviderId == oldProviderId) {
+      _activeProviderId = newProviderId;
+      _activeGeneration++;
+    }
+  }
+
+  void activate(String providerId) {
+    if (!_adapters.containsKey(providerId)) {
+      throw const ProviderProtocolFailure(
+        'The selected provider is not registered.',
+      );
+    }
+    if (_activeProviderId != providerId) {
+      _activeProviderId = providerId;
+      _activeGeneration++;
+    }
+  }
+
+  void deactivate(String providerId) {
+    if (_activeProviderId == providerId) {
+      _activeProviderId = null;
+      _activeGeneration++;
+    }
   }
 
   int generation(String providerId) => _generations[providerId] ?? 0;
@@ -136,13 +192,22 @@ final class InMemoryProviderRegistry implements ProviderRegistry {
       this.generation(providerId) == generation;
 
   Future<void> switchTo(String providerId) async {
-    for (final entry in _adapters.entries.toList()) {
-      if (entry.key != providerId) {
-        await entry.value.logout();
-        remove(entry.key);
-      }
-    }
+    activate(providerId);
   }
+}
+
+final class ProviderRequestGeneration {
+  const ProviderRequestGeneration({
+    required this.providerId,
+    required this.providerGeneration,
+    required this.activeProviderId,
+    required this.activeGeneration,
+  });
+
+  final String providerId;
+  final int providerGeneration;
+  final String? activeProviderId;
+  final int activeGeneration;
 }
 
 final class ProviderResultGuard {
@@ -150,10 +215,23 @@ final class ProviderResultGuard {
 
   final InMemoryProviderRegistry registry;
 
-  int capture(String providerId) => registry.generation(providerId);
+  ProviderRequestGeneration capture(String providerId) =>
+      ProviderRequestGeneration(
+        providerId: providerId,
+        providerGeneration: registry.generation(providerId),
+        activeProviderId: registry.activeProviderId,
+        activeGeneration: registry.activeGeneration,
+      );
 
-  T accept<T>(String providerId, int generation, T value) {
-    if (!registry.isCurrent(providerId, generation)) {
+  T accept<T>(
+    String providerId,
+    ProviderRequestGeneration generation,
+    T value,
+  ) {
+    if (generation.providerId != providerId ||
+        !registry.isCurrent(providerId, generation.providerGeneration) ||
+        registry.activeProviderId != providerId ||
+        registry.activeGeneration != generation.activeGeneration) {
       throw const ProviderProtocolFailure(
         'The provider changed before the result completed.',
       );

@@ -78,30 +78,35 @@ final class _FakeSourceLoader implements M3uSourceLoader {
 
 void main() {
   group('provider registry', () {
-    test('discovers capabilities and cleans up switched providers', () async {
-      final first = _FakeAdapter('first');
-      final second = _FakeAdapter('second');
-      final registry = InMemoryProviderRegistry()
-        ..register(first)
-        ..register(second);
+    test(
+      'discovers capabilities and preserves providers across switching',
+      () async {
+        final first = _FakeAdapter('first');
+        final second = _FakeAdapter('second');
+        final registry = InMemoryProviderRegistry()
+          ..register(first)
+          ..register(second);
 
-      expect(registry.providers, hasLength(2));
-      expect(
-        registry.find('first')!.capabilities,
-        contains(ProviderCapability.liveTv),
-      );
-      final guard = ProviderResultGuard(registry);
-      final generation = guard.capture('first');
+        expect(registry.providers, hasLength(2));
+        expect(
+          registry.find('first')!.capabilities,
+          contains(ProviderCapability.liveTv),
+        );
+        final guard = ProviderResultGuard(registry);
+        final generation = guard.capture('first');
 
-      await registry.switchTo('second');
+        await registry.switchTo('second');
 
-      expect(first.logoutCount, 1);
-      expect(registry.find('first'), isNull);
-      expect(
-        () => guard.accept('first', generation, 'stale'),
-        throwsA(isA<ProviderProtocolFailure>()),
-      );
-    });
+        expect(first.logoutCount, 0);
+        expect(registry.find('first'), same(first));
+        expect(registry.find('second'), same(second));
+        expect(registry.activeProviderId, 'second');
+        expect(
+          () => guard.accept('first', generation, 'stale'),
+          throwsA(isA<ProviderProtocolFailure>()),
+        );
+      },
+    );
 
     test('factory rejects unregistered provider types', () {
       final factory = MapProviderFactory();
