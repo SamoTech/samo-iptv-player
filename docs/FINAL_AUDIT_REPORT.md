@@ -127,9 +127,19 @@ The Web build is an artifact result, not a decoded-frame result. The local Web b
 | macOS | Prior hosted artifact build PASS | NOT VERIFIED | No protocol-specific frame | macOS runner/device unavailable locally | Signing/release not verified |
 | Linux | Local native toolchain blocked; prior hosted build evidence preserved | Device enumerated, application not executed | MPEG-TS transport only; no application frame | clang/CMake/Ninja/GTK unavailable locally | Release not verified |
 
-### 4.4 Prior hosted deployment evidence
+### 4.4 Final hosted deployment evidence
+Only the final audit/Todo commit `71290127841d4adbd92de5eee78927a3faa3d257` was waited on and inspected for hosted feedback. Intermediate protocol pushes were not treated as workflow checkpoints.
 
-The prior final hosted checkpoint `d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a` remains preserved as the authoritative pre-protocol deployment checkpoint. Its six GitHub records completed successfully, its Vercel deployment reached `READY`, and its public HTTP/static/SPA health passed. The protocol implementation was locally verified before this final audit commit. Per the execution policy, intermediate pushes were not treated as workflow checkpoints; only the final audit/Todo commit is to be inspected for hosted feedback.
+| Workflow | Run ID | Result |
+|---|---:|---|
+| Flutter CI | [32270001222](https://github.com/SamoTech/samo-iptv-player/actions/runs/32270001222) | SUCCESS |
+| Security | [32270001298](https://github.com/SamoTech/samo-iptv-player/actions/runs/32270001298) | SUCCESS |
+| Flutter Build Matrix | [32270001318](https://github.com/SamoTech/samo-iptv-player/actions/runs/32270001318) | SUCCESS; Android APK/AAB, Web, Linux, Windows, macOS, unsigned iOS, hosted artifact/checksum validation |
+| Vercel Flutter Web validation and health | [32270001323](https://github.com/SamoTech/samo-iptv-player/actions/runs/32270001323) | SUCCESS |
+| Vercel deployment callback validation and health | [32270310552](https://github.com/SamoTech/samo-iptv-player/actions/runs/32270310552) | SUCCESS |
+
+The prior final hosted checkpoint `d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a` remains preserved as historical pre-protocol deployment evidence. The final protocol commit’s hosted green result verifies CI/build/security/Vercel contracts only; it does not promote application playback, decoded-frame, device, signing, or release status.
+
 
 ## 5. Exact blockers and remaining actions
 
