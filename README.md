@@ -13,15 +13,15 @@ This repository is the active Flutter migration target. The original Python impl
 | Flutter toolchain | Flutter 3.47.0 stable / Dart 3.13.0 |
 | Generated targets | Android, iOS, Windows, macOS, Linux, Web |
 | Architecture | Feature-first Clean Architecture with Riverpod state/dependency management |
-| Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, Riverpod controller, catalogue state, local search, persistence hooks, and stale-result guards verified in synthetic tests |
+| Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, provider-scoped catalogue loads, library/history controllers, local search, persistence hooks, and stale-result guards verified in synthetic tests |
 | IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
 | Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
 | Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
-| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; Smart Import/setup is wired, while provider manager, catalogue actions, libraries, and player surface remain incomplete |
-| Verified locally | Formatting, `flutter analyze`, 62 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks passed after provider-management changes |
-| Hosted CI state | `eb86386` is the last fully green code state: Flutter CI `32220701996`, Security `32220701982`, and Build Matrix `32220702034` passed all required jobs and artifact validation; `dcb438e`, failed `059acb6`, and cancelled `8f0b790` remain preserved as historical evidence |
+| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, favorite toggles, and provider-scoped library/history surfaces are integrated; details, full EPG refresh/cache, and player surface remain incomplete |
+| Verified locally | Formatting, `flutter analyze`, 70 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks pass for the current Task 42 increment; see `docs/evidence/task42-local-quality.md` |
+| Hosted CI state | Task 41 hosted-green evidence is recorded at `e9457dc`; Task 42 current application changes are locally verified and hosted code gating remains pending |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Smart Import edge cases, provider manager UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, real playback runtime, Web persistence runtime, mobile/desktop/Web lifecycle, device smoke, performance, parity, signing, and release |
+| Not yet complete | Task 42 details/deep navigation, full EPG refresh/cache/context, complete playback-event history/resume integration, real playback runtime, Web persistence runtime, mobile/desktop/Web lifecycle, device smoke, performance, parity, signing, and release |
 
 ## Core protocols and boundaries
 
@@ -37,7 +37,7 @@ The project preserves protocol-specific behavior rather than reducing providers 
 
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. The Linux hosted repair is now green at `eb86386`; the next product sequence is documented in [`docs/AI_PHASE_NEXT_EXECUTION_PLAN.md`](docs/AI_PHASE_NEXT_EXECUTION_PLAN.md), beginning with Smart Import edge cases and provider-manager UI, followed by real catalogue/library/player integration, Web persistence runtime, lifecycle, device smoke, performance, and external reference research.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`. Task 42 currently integrates provider-backed catalogue loading, provider-scoped favorites/history, favorite toggles, and timezone-safe EPG current/next selection; details, full EPG cache/refresh, playback-event resume, runtime playback, Web persistence runtime, device, release, and final parity remain open.
 
 ## CI/CD and hosted verification
 

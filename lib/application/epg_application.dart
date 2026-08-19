@@ -20,6 +20,32 @@ final class EpgState {
   final List<EpgEntry> entries;
   final AppFailure? lastError;
 
+  EpgEntry? currentFor(String channelId, DateTime at) {
+    final instant = at.toUtc();
+    for (final entry in entries) {
+      if (entry.channelId == channelId &&
+          !instant.isBefore(entry.startsAt.toUtc()) &&
+          instant.isBefore(entry.endsAt.toUtc())) {
+        return entry;
+      }
+    }
+    return null;
+  }
+
+  EpgEntry? nextFor(String channelId, DateTime at) {
+    final instant = at.toUtc();
+    final upcoming =
+        entries
+            .where(
+              (entry) =>
+                  entry.channelId == channelId &&
+                  entry.startsAt.toUtc().isAfter(instant),
+            )
+            .toList()
+          ..sort((a, b) => a.startsAt.toUtc().compareTo(b.startsAt.toUtc()));
+    return upcoming.isEmpty ? null : upcoming.first;
+  }
+
   EpgState copyWith({
     EpgPhase? phase,
     List<EpgEntry>? entries,

@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "task41_provider_manager_hosted_verified",
+  "updated_milestone": "task42_catalogue_library_local_increment_hosted_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -81,6 +81,16 @@
       "id": "github-actions-e9457dc",
       "path": "docs/evidence/github-actions/e9457dc.md",
       "status": "verified-green"
+    },
+    {
+      "id": "task42-execution-plan",
+      "path": "docs/evidence/task42-execution-plan.md",
+      "status": "active"
+    },
+    {
+      "id": "task42-local-quality",
+      "path": "docs/evidence/task42-local-quality.md",
+      "status": "verified-local-hosted-pending"
     },
     {
       "id": "github-actions-410aee5",

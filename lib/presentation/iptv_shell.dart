@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/application.dart';
+import '../core/failures.dart';
+import '../domain/models.dart';
 import 'provider_manager_screen.dart';
 import 'provider_setup_dialog.dart';
 
@@ -24,16 +26,26 @@ final class IptvShellScreen extends ConsumerStatefulWidget {
 
 final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
   IptvDestination _destination = IptvDestination.liveTv;
+  String? _requestedProviderId;
+  final Set<IptvDestination> _requestedLoads = {};
 
   @override
   Widget build(BuildContext context) {
     final providerState = ref.watch(providerControllerProvider);
     final catalogState = ref.watch(catalogControllerProvider);
+    final favoritesState = ref.watch(favoritesControllerProvider);
+    final historyState = ref.watch(historyControllerProvider);
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= 800;
         final index = _destination.index;
-        final body = _buildBody(context, providerState, catalogState);
+        final body = _buildBody(
+          context,
+          providerState,
+          catalogState,
+          favoritesState,
+          historyState,
+        );
         return Scaffold(
           appBar: AppBar(
             title: const Text('Samo IPTV Player'),
@@ -77,13 +89,51 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
     _destination = IptvDestination.values[index];
   });
 
+  void _ensureCatalogueLoaded(
+    ProviderApplicationState providerState,
+    IptvDestination destination,
+  ) {
+    final providerId = providerState.activeProviderId;
+    if (providerId == null) return;
+    if (_requestedProviderId != providerId) {
+      _requestedProviderId = providerId;
+      _requestedLoads.clear();
+    }
+    if (!_requestedLoads.add(destination)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final controller = ref.read(catalogControllerProvider.notifier);
+      try {
+        switch (destination) {
+          case IptvDestination.liveTv:
+            await controller.loadCategories(providerId);
+            await controller.loadLive(providerId);
+          case IptvDestination.movies:
+            await controller.loadMovies(providerId);
+          case IptvDestination.series:
+            await controller.loadSeries(providerId);
+          case IptvDestination.epg:
+          case IptvDestination.favorites:
+          case IptvDestination.history:
+          case IptvDestination.settings:
+            break;
+        }
+      } on AppFailure {
+        // The controller exposes the typed failure to the screen state.
+      }
+    });
+  }
+
   Widget _buildBody(
     BuildContext context,
     ProviderApplicationState providerState,
     CatalogState catalogState,
+    FavoritesState favoritesState,
+    HistoryState historyState,
   ) {
     switch (_destination) {
       case IptvDestination.liveTv:
+        _ensureCatalogueLoaded(providerState, IptvDestination.liveTv);
         return _catalogPage(
           context,
           title: 'Live TV',
@@ -95,11 +145,18 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                 leading: const Icon(Icons.live_tv),
                 title: Text(channel.name),
                 subtitle: Text(channel.categoryId ?? 'Uncategorized'),
+                trailing: _favoriteButton(
+                  providerId: channel.providerId,
+                  itemId: channel.id,
+                  itemType: 'channel',
+                  favorites: favoritesState.items,
+                ),
               ),
           ],
           empty: 'Register a provider to load Live TV channels.',
         );
       case IptvDestination.movies:
+        _ensureCatalogueLoaded(providerState, IptvDestination.movies);
         return _catalogPage(
           context,
           title: 'Movies',
@@ -111,11 +168,18 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                 leading: const Icon(Icons.movie),
                 title: Text(movie.title),
                 subtitle: Text(movie.year?.toString() ?? 'Year unavailable'),
+                trailing: _favoriteButton(
+                  providerId: movie.providerId,
+                  itemId: movie.id,
+                  itemType: 'movie',
+                  favorites: favoritesState.items,
+                ),
               ),
           ],
           empty: 'Register a provider to load Movies.',
         );
       case IptvDestination.series:
+        _ensureCatalogueLoaded(providerState, IptvDestination.series);
         return _catalogPage(
           context,
           title: 'Series',
@@ -127,6 +191,12 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                 leading: const Icon(Icons.tv),
                 title: Text(series.title),
                 subtitle: Text(series.year?.toString() ?? 'Year unavailable'),
+                trailing: _favoriteButton(
+                  providerId: series.providerId,
+                  itemId: series.id,
+                  itemType: 'series',
+                  favorites: favoritesState.items,
+                ),
               ),
           ],
           empty: 'Register a provider to load Series.',
@@ -147,22 +217,71 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           empty: 'Load an authorized local XMLTV source to show EPG entries.',
         );
       case IptvDestination.favorites:
-        return _statusPage(
+        _ensureLibraryLoaded(providerState, IptvDestination.favorites);
+        return _libraryPage(
           context,
           title: 'Favorites',
           icon: Icons.favorite_border,
-          message: 'The persistence contract and database are verified. Library queries and actions are next.',
+          loading: favoritesState.loading,
+          error: favoritesState.error?.message,
+          empty: 'No favorites for the active provider.',
+          children: [
+            for (final favorite in favoritesState.items)
+              ListTile(
+                leading: const Icon(Icons.favorite),
+                title: Text(favorite.itemId),
+                subtitle: Text(favorite.itemType),
+              ),
+          ],
         );
       case IptvDestination.history:
-        return _statusPage(
+        _ensureLibraryLoaded(providerState, IptvDestination.history);
+        return _libraryPage(
           context,
           title: 'History',
           icon: Icons.history,
-          message: 'The history schema is verified. Playback event persistence is next.',
+          loading: historyState.loading,
+          error: historyState.error?.message,
+          empty: 'No playback history for the active provider.',
+          children: [
+            for (final entry in historyState.items)
+              ListTile(
+                leading: const Icon(Icons.history),
+                title: Text(entry.itemId),
+                subtitle: Text(
+                  '${entry.itemType} · ${entry.position.inMinutes} min',
+                ),
+              ),
+          ],
         );
       case IptvDestination.settings:
         return _settingsPage(context, providerState);
     }
+  }
+
+  Widget _favoriteButton({
+    required String providerId,
+    required String itemId,
+    required String itemType,
+    required List<Favorite> favorites,
+  }) {
+    final favorite = Favorite(
+      providerId: providerId,
+      itemId: itemId,
+      itemType: itemType,
+    );
+    final selected = favorites.any(
+      (item) =>
+          item.providerId == providerId &&
+          item.itemId == itemId &&
+          item.itemType == itemType,
+    );
+    return IconButton(
+      tooltip: selected ? 'Remove favorite' : 'Add favorite',
+      icon: Icon(selected ? Icons.favorite : Icons.favorite_border),
+      onPressed: () =>
+          ref.read(favoritesControllerProvider.notifier).toggle(favorite),
+    );
   }
 
   Widget _catalogPage(
@@ -203,31 +322,73 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
     );
   }
 
-  Widget _statusPage(
+  void _ensureLibraryLoaded(
+    ProviderApplicationState providerState,
+    IptvDestination destination,
+  ) {
+    final providerId = providerState.activeProviderId;
+    if (providerId == null || !_requestedLoads.add(destination)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      try {
+        if (destination == IptvDestination.favorites) {
+          await ref.read(favoritesControllerProvider.notifier).load(providerId);
+        } else {
+          await ref.read(historyControllerProvider.notifier).load(providerId);
+        }
+      } on AppFailure {
+        // The typed failure is rendered from controller state.
+      }
+    });
+  }
+
+  Widget _libraryPage(
     BuildContext context, {
     required String title,
     required IconData icon,
-    required String message,
-  }) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 640),
-      child: Card(
-        margin: const EdgeInsets.all(24),
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 48),
-              const SizedBox(height: 16),
-              Text(title, style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: 12),
-              Text(message, textAlign: TextAlign.center),
-            ],
+    required bool loading,
+    required String? error,
+    required String empty,
+    required List<Widget> children,
+  }) => ListView(
+    padding: const EdgeInsets.all(24),
+    children: [
+      Text(title, style: Theme.of(context).textTheme.headlineMedium),
+      const SizedBox(height: 16),
+      if (loading) const LinearProgressIndicator(),
+      if (error != null) ...[
+        Card(
+          child: ListTile(
+            leading: Icon(
+              Icons.error_outline,
+              color: Theme.of(context).colorScheme.error,
+            ),
+            title: const Text('Unable to load library data'),
+            subtitle: Text(error),
           ),
         ),
-      ),
-    ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => setState(() {}),
+          icon: const Icon(Icons.refresh),
+          label: const Text('Retry'),
+        ),
+      ] else if (children.isEmpty)
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Row(
+              children: [
+                Icon(icon),
+                const SizedBox(width: 12),
+                Expanded(child: Text(empty)),
+              ],
+            ),
+          ),
+        )
+      else
+        Card(child: Column(children: children)),
+    ],
   );
 
   Widget _settingsPage(

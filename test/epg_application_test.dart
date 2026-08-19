@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:samo_iptv_player/application/epg_application.dart';
+import 'package:samo_iptv_player/domain/domain.dart';
 import 'package:samo_iptv_player/infrastructure/xmltv.dart';
 
 final class _FakeXmltvLoader implements XmltvSourceLoader {
@@ -13,6 +14,7 @@ final class _FakeXmltvLoader implements XmltvSourceLoader {
 }
 
 void main() {
+  registerTask42EpgTests();
   const xml =
       '''<?xml version="1.0"?><tv><programme channel="source-1" start="20260101090000 +0000" stop="20260101100000 +0000"><title>Morning</title><desc>News</desc></programme></tv>''';
   final source = Uri.file('/tmp/guide.xml');
@@ -63,5 +65,38 @@ void main() {
       throwsA(isA<Exception>()),
     );
     expect(container.read(epgControllerProvider).phase, EpgPhase.error);
+  });
+}
+
+void registerTask42EpgTests() {
+  test('selects current and next programme using UTC-safe comparisons', () {
+    final state = EpgState(
+      entries: [
+        EpgEntry(
+          id: 'current',
+          channelId: 'channel-1',
+          title: 'Current',
+          startsAt: DateTime.utc(2026, 1, 1, 9),
+          endsAt: DateTime.utc(2026, 1, 1, 10),
+        ),
+        EpgEntry(
+          id: 'next',
+          channelId: 'channel-1',
+          title: 'Next',
+          startsAt: DateTime.utc(2026, 1, 1, 10),
+          endsAt: DateTime.utc(2026, 1, 1, 11),
+        ),
+      ],
+    );
+
+    expect(
+      state.currentFor('channel-1', DateTime.utc(2026, 1, 1, 9, 30))?.title,
+      'Current',
+    );
+    expect(
+      state.nextFor('channel-1', DateTime.utc(2026, 1, 1, 9, 30))?.title,
+      'Next',
+    );
+    expect(state.currentFor('unknown', DateTime.utc(2026, 1, 1, 9)), isNull);
   });
 }

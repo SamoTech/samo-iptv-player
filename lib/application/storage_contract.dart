@@ -128,7 +128,11 @@ final class _StorageState implements PersistenceTransaction {
       providerMap[provider.provider.id] = provider;
 
   @override
-  void removeProvider(String providerId) => providerMap.remove(providerId);
+  void removeProvider(String providerId) {
+    providerMap.remove(providerId);
+    favoriteSet.removeWhere((key) => key.startsWith('$providerId|'));
+    historyMap.removeWhere((key, _) => key.startsWith('$providerId|'));
+  }
 
   String _favoriteKey(Favorite favorite) =>
       '${favorite.providerId}|${favorite.itemId}|${favorite.itemType}';
