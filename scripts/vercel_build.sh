@@ -20,6 +20,9 @@ fi
 
 FLUTTER_BIN="${FLUTTER_ROOT}/bin/flutter"
 DART_BIN="${FLUTTER_ROOT}/bin/dart"
+# Vercel build containers may unpack the cached SDK as a different UID.
+# Mark only this pinned, repository-independent SDK directory as safe.
+git config --global --add safe.directory "$FLUTTER_ROOT"
 "$FLUTTER_BIN" config --no-analytics
 "$FLUTTER_BIN" pub get
 "$DART_BIN" format --output=none --set-exit-if-changed lib test
