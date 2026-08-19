@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import '../core/failures.dart';
 import '../domain/models.dart';
 import 'playback_diagnostics.dart';
+import 'playback_runtime.dart';
 
 enum PlaybackStatus {
   idle,
@@ -33,6 +36,10 @@ final class PlaybackState {
     this.error,
     this.health = StreamHealthState.unknown,
     this.diagnostic,
+    this.videoWidth,
+    this.videoHeight,
+    this.audioInitialized = false,
+    this.decodedFrameCount = 0,
   });
 
   final PlaybackStatus status;
@@ -45,6 +52,10 @@ final class PlaybackState {
   final AppFailure? error;
   final StreamHealthState health;
   final PlaybackDiagnostic? diagnostic;
+  final int? videoWidth;
+  final int? videoHeight;
+  final bool audioInitialized;
+  final int decodedFrameCount;
 
   PlaybackState copyWith({
     PlaybackStatus? status,
@@ -57,6 +68,10 @@ final class PlaybackState {
     AppFailure? error,
     StreamHealthState? health,
     PlaybackDiagnostic? diagnostic,
+    int? videoWidth,
+    int? videoHeight,
+    bool? audioInitialized,
+    int? decodedFrameCount,
     bool clearMedia = false,
     bool clearDuration = false,
     bool clearSubtitle = false,
@@ -73,6 +88,10 @@ final class PlaybackState {
     error: clearError ? null : error ?? this.error,
     health: health ?? this.health,
     diagnostic: clearDiagnostic ? null : diagnostic ?? this.diagnostic,
+    videoWidth: videoWidth ?? this.videoWidth,
+    videoHeight: videoHeight ?? this.videoHeight,
+    audioInitialized: audioInitialized ?? this.audioInitialized,
+    decodedFrameCount: decodedFrameCount ?? this.decodedFrameCount,
   );
 }
 
@@ -106,7 +125,12 @@ final class PlaybackController {
     this.platform = 'unknown',
     this.commit = 'unknown',
     this.appVersion = 'unknown',
-  });
+    PlaybackRuntimeSource? runtimeSource,
+  }) {
+    _runtimeSubscription = runtimeSource?.runtimeEvents.listen(
+      _handleRuntimeEvent,
+    );
+  }
 
   final PlaybackEngine engine;
   final void Function(PlaybackState state)? onState;
@@ -114,6 +138,7 @@ final class PlaybackController {
   final String platform;
   final String commit;
   final String appVersion;
+  StreamSubscription<PlaybackRuntimeEvent>? _runtimeSubscription;
   PlaybackState _state = const PlaybackState(status: PlaybackStatus.idle);
 
   PlaybackState get state => _state;
@@ -132,7 +157,7 @@ final class PlaybackController {
       await engine.open(media);
       _emit(
         _state.copyWith(
-          status: PlaybackStatus.playing,
+          status: PlaybackStatus.loading,
           health: StreamHealthState.connected,
         ),
       );
@@ -142,7 +167,17 @@ final class PlaybackController {
   Future<void> play() async => _run(() async {
     _requireMedia();
     await engine.play();
-    _emit(_state.copyWith(status: PlaybackStatus.playing, clearError: true));
+    _emit(
+      _state.copyWith(
+        status: _state.decodedFrameCount > 0
+            ? PlaybackStatus.playing
+            : PlaybackStatus.loading,
+        health: _state.decodedFrameCount > 0
+            ? StreamHealthState.playing
+            : StreamHealthState.connected,
+        clearError: true,
+      ),
+    );
   });
 
   Future<void> pause() async => _run(() async {
@@ -204,14 +239,33 @@ final class PlaybackController {
 
   void setBuffering(bool buffering) => _emit(
     _state.copyWith(
-      status: buffering ? PlaybackStatus.buffering : PlaybackStatus.playing,
+      status: buffering
+          ? PlaybackStatus.buffering
+          : _state.decodedFrameCount > 0
+          ? PlaybackStatus.playing
+          : PlaybackStatus.loading,
+      health: buffering
+          ? StreamHealthState.buffering
+          : _state.decodedFrameCount > 0
+          ? StreamHealthState.playing
+          : StreamHealthState.connected,
     ),
   );
 
   Future<void> recover() async => _run(() async {
     _requireMedia();
     await engine.recover();
-    _emit(_state.copyWith(status: PlaybackStatus.playing, clearError: true));
+    _emit(
+      _state.copyWith(
+        status: _state.decodedFrameCount > 0
+            ? PlaybackStatus.playing
+            : PlaybackStatus.loading,
+        health: _state.decodedFrameCount > 0
+            ? StreamHealthState.playing
+            : StreamHealthState.connected,
+        clearError: true,
+      ),
+    );
   });
 
   Future<void> lifecycle(PlaybackLifecycle lifecycle) async => _run(() async {
@@ -224,6 +278,8 @@ final class PlaybackController {
   Future<void> dispose() async {
     if (_state.status == PlaybackStatus.disposed) return;
     await _persistHistory();
+    await _runtimeSubscription?.cancel();
+    _runtimeSubscription = null;
     await engine.dispose();
     _emit(_state.copyWith(status: PlaybackStatus.disposed, clearMedia: true));
   }
@@ -276,6 +332,73 @@ final class PlaybackController {
       );
       throw failure;
     }
+  }
+
+  void _handleRuntimeEvent(PlaybackRuntimeEvent event) {
+    if (_state.status == PlaybackStatus.disposed) return;
+    var next = _state.copyWith(
+      health: event.stage,
+      position: event.position,
+      duration: event.duration,
+      videoWidth: event.width,
+      videoHeight: event.height,
+    );
+    switch (event.kind) {
+      case PlaybackRuntimeEventKind.decodedFrame:
+        next = next.copyWith(
+          status: PlaybackStatus.playing,
+          health: StreamHealthState.playing,
+          decodedFrameCount:
+              event.frameSequence ?? (_state.decodedFrameCount + 1),
+        );
+      case PlaybackRuntimeEventKind.bufferingStarted:
+        next = next.copyWith(
+          status: PlaybackStatus.buffering,
+          health: StreamHealthState.buffering,
+        );
+      case PlaybackRuntimeEventKind.bufferingEnded:
+        next = next.copyWith(
+          status: _state.decodedFrameCount > 0
+              ? PlaybackStatus.playing
+              : PlaybackStatus.loading,
+          health: _state.decodedFrameCount > 0
+              ? StreamHealthState.playing
+              : StreamHealthState.connected,
+        );
+      case PlaybackRuntimeEventKind.audioInitialized:
+        next = next.copyWith(audioInitialized: true);
+      case PlaybackRuntimeEventKind.error:
+        final failure = PlaybackFailure(
+          event.message ?? 'The media backend reported a playback error.',
+        );
+        next = next.copyWith(
+          status: PlaybackStatus.error,
+          health: event.stage,
+          error: failure,
+          diagnostic: PlaybackDiagnostic.fromFailure(
+            error: failure,
+            stage: event.stage,
+            protocol: _state.media?.resolvedStream?.protocol,
+            platform: platform,
+            commit: commit,
+            appVersion: appVersion,
+          ),
+        );
+      case PlaybackRuntimeEventKind.openRequested:
+      case PlaybackRuntimeEventKind.openCompleted:
+      case PlaybackRuntimeEventKind.manifestLoading:
+      case PlaybackRuntimeEventKind.manifestParsed:
+      case PlaybackRuntimeEventKind.variantSelected:
+      case PlaybackRuntimeEventKind.segmentLoading:
+      case PlaybackRuntimeEventKind.demuxing:
+      case PlaybackRuntimeEventKind.videoParameters:
+      case PlaybackRuntimeEventKind.position:
+      case PlaybackRuntimeEventKind.playingChanged:
+      case PlaybackRuntimeEventKind.completed:
+      case PlaybackRuntimeEventKind.stopped:
+        break;
+    }
+    _emit(next);
   }
 
   Future<void> _persistHistory() async {

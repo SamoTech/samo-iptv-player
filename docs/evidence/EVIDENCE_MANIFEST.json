@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "protocol_aware_final_one_file_audit_written_local_gate_pass_hosted_final_inspection_pending",
+  "updated_milestone": "runtime_closure_web_hls_controlled_fixture_verified_native_runtime_evidence_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -361,6 +361,11 @@
       "id": "protocol-readme-reconciliation",
       "path": "README.md",
       "status": "reconciled-provider-media-protocol-boundaries-and-no-fake-support"
+    },
+    {
+      "id": "runtime-web-hls-clean-7c58c8f",
+      "path": "docs/evidence/runtime-playback/hls-web-7c58c8f-controlled-hls-clean-2026-08-19.md",
+      "status": "verified-controlled-fixture-decoded-frames-no-fatal-error"
     }
   ]
 }

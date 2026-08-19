@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="runtime-hls" group-title="Runtime Closure",Controlled HLS Fixture
+http://127.0.0.1:8090/fixture.m3u8

@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:media_kit/media_kit.dart';
-import 'package:media_kit_video/media_kit_video.dart';
 
 import '../application/application.dart';
 import '../core/failures.dart';
 import '../domain/models.dart' as domain;
-import '../infrastructure/media_kit_playback.dart';
+import '../infrastructure/playback_session.dart';
+import 'playback_surface.dart';
 
 final class PlayerScreen extends ConsumerStatefulWidget {
   const PlayerScreen({required this.media, super.key});
@@ -20,27 +20,27 @@ final class PlayerScreen extends ConsumerStatefulWidget {
 }
 
 final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
-  late final Player _player;
-  late final VideoController _videoController;
-  late final MediaKitPlaybackEngine _engine;
+  late final PlaybackSession _session;
   late final PlaybackController _playback;
   late final AppLifecycleListener _lifecycleListener;
   var _disposed = false;
   AppFailure? _error;
+  PlaybackState? _playbackState;
 
   @override
   void initState() {
     super.initState();
-    _player = Player();
-    _videoController = VideoController(_player);
-    _engine = MediaKitPlaybackEngine(player: _player);
+    _session = createPlaybackSession(widget.media);
     _playback = PlaybackController(
-      engine: _engine,
+      engine: _session.engine,
       historySink: ref.read(libraryApplicationServiceProvider),
+      runtimeSource: _session.runtimeSource,
       onState: (state) {
-        if (mounted && state.error != null) {
-          setState(() => _error = state.error);
-        }
+        if (!mounted) return;
+        setState(() {
+          _playbackState = state;
+          _error = state.error;
+        });
       },
     );
     _lifecycleListener = AppLifecycleListener(
@@ -84,9 +84,18 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
           Expanded(
             child: ColoredBox(
               color: Colors.black,
-              child: Center(child: Video(controller: _videoController)),
+              child: Center(child: buildPlaybackSurface(_session.surface)),
             ),
           ),
+          if (_playbackState case final state?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Text(
+                _runtimeSummary(state),
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center,
+              ),
+            ),
           if (error != null)
             Padding(
               padding: const EdgeInsets.all(12),
@@ -95,11 +104,9 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
-          StreamBuilder<bool>(
-            stream: _player.stream.playing,
-            initialData: _player.state.playing,
-            builder: (context, snapshot) {
-              final playing = snapshot.data ?? false;
+          Builder(
+            builder: (context) {
+              final playing = _playbackState?.status == PlaybackStatus.playing;
               return Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -121,6 +128,13 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         ],
       ),
     );
+  }
+
+  String _runtimeSummary(PlaybackState state) {
+    final dimensions = state.videoWidth != null && state.videoHeight != null
+        ? ' · ${state.videoWidth}×${state.videoHeight}'
+        : '';
+    return 'State: ${state.health.name} · frames: ${state.decodedFrameCount}$dimensions';
   }
 
   Future<void> _run(Future<void> Function() action) async {

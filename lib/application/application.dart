@@ -13,3 +13,4 @@ export 'stream_protocol.dart';
 export 'resolved_stream_resolver.dart';
 export 'playback_capabilities.dart';
 export 'playback_diagnostics.dart';
+export 'playback_runtime.dart';

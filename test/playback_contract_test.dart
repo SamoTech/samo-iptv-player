@@ -69,7 +69,8 @@ void main() {
     final controller = PlaybackController(engine: engine, onState: states.add);
 
     await controller.open(media);
-    expect(controller.state.status, PlaybackStatus.playing);
+    expect(controller.state.status, PlaybackStatus.loading);
+    expect(controller.state.health, StreamHealthState.connected);
     expect(engine.opened, media);
     await controller.pause();
     await controller.seek(const Duration(minutes: 2));
@@ -84,8 +85,9 @@ void main() {
     controller.setBuffering(true);
     expect(controller.state.status, PlaybackStatus.buffering);
     controller.setBuffering(false);
+    expect(controller.state.status, PlaybackStatus.loading);
     await controller.recover();
-    expect(controller.state.status, PlaybackStatus.playing);
+    expect(controller.state.status, PlaybackStatus.loading);
     expect(controller.state.position, const Duration(minutes: 2));
     expect(controller.state.volume, .5);
     expect(controller.state.fullscreen, isTrue);

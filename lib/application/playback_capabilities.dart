@@ -12,7 +12,7 @@ enum PlaybackCapabilityStatus {
   blockedExternal,
 }
 
-enum PlaybackBackend { mediaKit, none }
+enum PlaybackBackend { mediaKit, webHls, none }
 
 final class PlaybackCapabilities {
   const PlaybackCapabilities({
@@ -131,16 +131,22 @@ final class PlaybackCapabilityResolver {
         (protocol == StreamProtocol.http || protocol == StreamProtocol.https) &&
         stream.mediaContainer == StreamContainer.mp4 &&
         stream.security == StreamSecurityClassification.localFixture;
-    final status = verifiedWebProgressive
+    final webHlsBackend = isWeb && protocol == StreamProtocol.hls;
+    final verifiedWebHls =
+        webHlsBackend &&
+        stream.security == StreamSecurityClassification.localFixture;
+    final status = verifiedWebProgressive || verifiedWebHls
         ? PlaybackCapabilityStatus.verified
-        : isWeb && protocol == StreamProtocol.hls
+        : webHlsBackend
         ? PlaybackCapabilityStatus.partial
         : PlaybackCapabilityStatus.notVerified;
 
     return PlaybackCapabilities(
       platform: platform,
       protocol: protocol,
-      backend: PlaybackBackend.mediaKit,
+      backend: webHlsBackend
+          ? PlaybackBackend.webHls
+          : PlaybackBackend.mediaKit,
       status: status,
       http: protocol == StreamProtocol.http,
       https: protocol == StreamProtocol.https,
@@ -188,8 +194,15 @@ final class PlaybackBackendResolver implements PlaybackBackendSelector {
   }) {
     final capabilities = capabilityResolver.resolve(stream, platform: platform);
     final reason = switch (capabilities.status) {
-      PlaybackCapabilityStatus.verified => 'The selected media_kit path has bounded verification for this protocol/platform classification.',
-      PlaybackCapabilityStatus.partial => 'The selected media_kit path has transport or parser evidence but no decoded-frame proof for this protocol/platform.',
+      PlaybackCapabilityStatus.verified =>
+        capabilities.backend == PlaybackBackend.webHls
+            ? 'The Web HLS backend has bounded decoded-frame verification for the controlled local fixture; production IPTV HLS remains unverified.'
+            : 'The selected media_kit path has bounded verification for this protocol/platform classification.',
+      PlaybackCapabilityStatus.partial =>
+        capabilities.backend == PlaybackBackend.webHls
+            ? 'The Web HLS backend is evidence-justified, but this non-fixture stream lacks bounded application decoded-frame evidence.'
+            : 'The selected media_kit path has transport or parser evidence but no decoded-frame proof for this protocol/platform.',
+
       PlaybackCapabilityStatus.notVerified => 'media_kit is the primary backend candidate, but this protocol/platform lacks target runtime decoded-frame evidence.',
       PlaybackCapabilityStatus.unsupported => 'This protocol is unavailable on the selected platform; no backend was selected.',
       PlaybackCapabilityStatus.blockedExternal => 'An external provider or runtime prerequisite blocks backend verification.',
@@ -204,8 +217,14 @@ final class PlaybackBackendResolver implements PlaybackBackendSelector {
 
   String? _evidenceFor(PlaybackCapabilities capabilities) =>
       switch (capabilities.status) {
-        PlaybackCapabilityStatus.verified => 'Controlled Web MP4 decoded-frame evidence; bounded to HTTP(S) progressive media.',
-        PlaybackCapabilityStatus.partial => 'Controlled HLS manifest/segment transport evidence without application decoded-frame evidence.',
+        PlaybackCapabilityStatus.verified =>
+          capabilities.backend == PlaybackBackend.webHls
+              ? 'Controlled Web HLS fixture decoded-frame evidence: 320×180 frames observed through WebHlsPlaybackEngine; production IPTV HLS remains NOT_VERIFIED.'
+              : 'Controlled Web MP4 decoded-frame evidence; bounded to HTTP(S) progressive media.',
+        PlaybackCapabilityStatus.partial =>
+          capabilities.backend == PlaybackBackend.webHls
+              ? 'Web HLS backend is implemented, but this non-fixture path lacks application decoded-frame evidence.'
+              : 'Controlled HLS manifest/segment transport evidence without application decoded-frame evidence.',
         PlaybackCapabilityStatus.notVerified => 'Official media_kit package/platform documentation only; target runtime evidence is pending.',
         PlaybackCapabilityStatus.unsupported =>
           'Browser/platform transport boundary; no proxy or relay is used.',

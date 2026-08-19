@@ -6,7 +6,12 @@ void main() {
   const detector = StreamProtocolDetector();
   const resolver = PlaybackBackendResolver();
 
-  ResolvedStream resolved(Uri uri, StreamProtocol protocol) => ResolvedStream(
+  ResolvedStream resolved(
+    Uri uri,
+    StreamProtocol protocol, {
+    StreamSecurityClassification security =
+        StreamSecurityClassification.localFixture,
+  }) => ResolvedStream(
     uri: uri,
     protocol: protocol,
     mediaContainer: protocol == StreamProtocol.hls
@@ -17,7 +22,7 @@ void main() {
     streamType: StreamType.live,
     providerIdentity: 'provider-1',
     contentIdentity: 'content-1',
-    security: StreamSecurityClassification.localFixture,
+    security: security,
   );
 
   test('detects actual entry protocol without treating M3U as HLS', () {
@@ -148,23 +153,37 @@ void main() {
     expect(selection.backend, PlaybackBackend.mediaKit);
   });
 
-  test(
-    'keeps HLS Web evidence partial until an application frame is observed',
-    () {
-      final selection = resolver.select(
-        resolved(
-          Uri.parse('https://media.test/live/channel.m3u8'),
-          StreamProtocol.hls,
-        ),
-        platform: PlaybackPlatform.web,
-      );
+  test('limits Web HLS VERIFIED status to the controlled local fixture', () {
+    final selection = resolver.select(
+      resolved(
+        Uri.parse('http://127.0.0.1:8090/fixture.m3u8'),
+        StreamProtocol.hls,
+      ),
+      platform: PlaybackPlatform.web,
+    );
 
-      expect(selection.backend, PlaybackBackend.mediaKit);
-      expect(selection.status, PlaybackCapabilityStatus.partial);
-      expect(selection.capabilities.hls, isTrue);
-      expect(selection.isSupported, isFalse);
-    },
-  );
+    expect(selection.backend, PlaybackBackend.webHls);
+    expect(selection.status, PlaybackCapabilityStatus.verified);
+    expect(selection.capabilities.hls, isTrue);
+    expect(selection.isSupported, isTrue);
+    expect(selection.evidence, contains('320×180'));
+  });
+
+  test('keeps non-fixture Web HLS evidence partial', () {
+    final selection = resolver.select(
+      resolved(
+        Uri.parse('https://media.test/live/channel.m3u8'),
+        StreamProtocol.hls,
+        security: StreamSecurityClassification.public,
+      ),
+      platform: PlaybackPlatform.web,
+    );
+
+    expect(selection.backend, PlaybackBackend.webHls);
+    expect(selection.status, PlaybackCapabilityStatus.partial);
+    expect(selection.capabilities.hls, isTrue);
+    expect(selection.isSupported, isFalse);
+  });
 
   test('does not infer native protocol success from package availability', () {
     final selection = resolver.select(
