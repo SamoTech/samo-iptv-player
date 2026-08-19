@@ -68,6 +68,11 @@
       "status": "verified"
     },
     {
+      "id": "task41-local-quality",
+      "path": "docs/evidence/task41-local-quality.md",
+      "status": "verified-local-hosted-pending"
+    },
+    {
       "id": "github-actions-410aee5",
       "path": "docs/evidence/github-actions/410aee5.md",
       "status": "verified-green"

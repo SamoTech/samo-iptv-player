@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:samo_iptv_player/main.dart';
 
 void main() {
+  registerTask41WidgetTests();
   testWidgets('shell renders Live TV and truthful empty-provider state', (
     WidgetTester tester,
   ) async {
@@ -60,5 +61,27 @@ void main() {
     expect(find.text('Detected: M3U playlist'), findsOneWidget);
     expect(find.text('m3u:example.com · example.com'), findsOneWidget);
     expect(find.text('Validate and add'), findsOneWidget);
+  });
+}
+
+void registerTask41WidgetTests() {
+  testWidgets('Settings opens the provider manager screen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ProviderScope(child: SamoIptvApp()));
+
+    await tester.tap(find.text('Settings').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Provider manager'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Provider manager'), findsOneWidget);
+    expect(
+      find.text(
+        'No providers registered. Use Add provider to start Smart Import.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Add provider'), findsOneWidget);
   });
 }

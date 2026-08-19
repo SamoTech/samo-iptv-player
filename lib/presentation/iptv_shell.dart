@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/application.dart';
+import 'provider_manager_screen.dart';
 import 'provider_setup_dialog.dart';
 
 enum IptvDestination {
@@ -244,11 +245,17 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           'Android · iOS · Windows · macOS · Linux · Web scaffolded; native verification is runner-dependent.',
         ),
       ),
-      ListTile(
-        leading: const Icon(Icons.account_tree),
-        title: const Text('Provider manager'),
-        subtitle: Text(
-          '${providerState.providers.length} provider(s) registered in the current session.',
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.account_tree),
+          title: const Text('Provider manager'),
+          subtitle: Text(
+            '${providerState.providers.length} provider(s) registered in the current session.',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const ProviderManagerScreen()),
+          ),
         ),
       ),
       Card(

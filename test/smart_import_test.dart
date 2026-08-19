@@ -77,6 +77,7 @@ ProviderConfiguration _configuration(String id) => ProviderConfiguration(
 );
 
 void main() {
+  registerTask41SmartImportTests();
   const detector = SmartImportDetector();
 
   test('detects pasted M3U and M3U8 documents without creating a provider', () {
@@ -188,4 +189,44 @@ void main() {
       );
     },
   );
+}
+
+void registerTask41SmartImportTests() {
+  test('normalizes case-insensitive Xtream query keys and strips credentials from identity', () {
+    final proposal = const SmartImportDetector().detect(
+      'https://iptv.example:8080/player_api.php?USERNAME=alice&PASSWORD=secret',
+    );
+
+    expect(proposal.kind, SmartImportKind.xtream);
+    expect(proposal.configuration?.identity.value, 'xtream:iptv.example:8080');
+    expect(proposal.configuration?.baseUrl.query, isEmpty);
+    expect(proposal.toString(), isNot(contains('secret')));
+  });
+
+  test(
+    'does not classify malformed pipe imports as authenticated providers',
+    () {
+      final proposal = const SmartImportDetector().detect(
+        'https:///player_api.php|only-user|secret',
+      );
+
+      expect(proposal.kind, SmartImportKind.unsupported);
+      expect(proposal.isSupported, isFalse);
+    },
+  );
+
+  test('keeps pasted playlist review separate from provider creation', () {
+    final service = SmartImportApplicationService(
+      providerApplication: ProviderApplicationService(
+        registry: InMemoryProviderRegistry(),
+      ),
+    );
+    final proposal = service.detect('  #EXTM3U\nnot-a-url  ');
+
+    expect(proposal.stage, SmartImportStage.classified);
+    expect(
+      () => service.validate(proposal),
+      throwsA(isA<InvalidPlaylistFailure>()),
+    );
+  });
 }
