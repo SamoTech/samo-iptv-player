@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "phase5_provider_management_local_quality_passed_hosted_gate_pending",
+  "last_verified_milestone": "dcb438e_last_fully_green_code_baseline_phase6_linux_hardening_local_verified_hosted_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -10,7 +10,7 @@
     "ios": "scaffolded_unverified_requires_macos_runner",
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
-    "linux": "scaffolded_unverified_linux_dependencies_missing",
+    "linux": "build_verified_on_dcb438e_runtime_device_release_unverified_linux_hardening_hosted_pending",
     "web": "release_bundle_verified_composition_root_and_media_kit_compile_only",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
@@ -39,7 +39,7 @@
     "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
     "responsive_ui": "in_progress_responsive_material3_shell_smart_import_provider_setup_widget_verified",
     "smart_import": "in_progress_detect_classify_review_validate_add_health_real_m3u_xtream_and_mag_boundary_edge_cases_and_manager_ui_pending",
-    "ci_cd": "in_progress_hosted_flutter_ci_security_build_matrix_artifact_validation_and_node24_action_runtime_verified_on_dcb438e",
+    "ci_cd": "in_progress_dcb438e_hosted_ci_security_build_matrix_artifact_validation_green_node24_actions_linux_hardening_local_verified",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
   },
   "tests": {
@@ -60,7 +60,7 @@
     "media_kit_adapter": "analyzer_and_web_compile_only",
     "web_release_build": "passed_non_empty_build_web_after_provider_management",
     "diff_check": "passed_provider_management_and_governance_changes",
-    "platform_builds": "hosted_78f0d1a_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed"
+    "platform_builds": "hosted_dcb438e_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed; 8f0b790_cancelled_linux_dependency_install_and_artifact_validation"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -71,8 +71,8 @@
     "secure_storage_plugin": "adopted_flutter_secure_storage_11_0_0_native_canaries_pending",
     "web_secure_storage": "explicitly_limited_https_webcrypto_local_storage_boundary",
     "flutter_security_audit": "in_progress_contracts_canaries_and_dependency_research",
-    "codeql": "hosted_passed_on_78f0d1a_actions_scope",
-    "secret_scanning": "hosted_passed_on_78f0d1a"
+    "codeql": "hosted_passed_on_dcb438e_actions_scope_codeql_v4",
+    "secret_scanning": "hosted_passed_on_dcb438e_gitleaks_v3"
   },
   "dependencies": {
     "flutter_riverpod": "3.4.2",
@@ -113,7 +113,7 @@
     "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "remote_verification": "ee237bd_pushed_origin_main_workflow_runs_inspected_all_success",
+    "remote_verification": "dcb438e_last_fully_green_code_origin_main_flutter_ci_32215931187_security_32215931122_build_matrix_32215931162; 8f0b790_cancelled_run_32217128522_preserved",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
@@ -128,9 +128,18 @@
     "github_actions_dcb438e": "docs/evidence/github-actions/dcb438e.md",
     "smart_import_local_quality": "62_tests_analyzer_web_release_bootstrap_workflow_validation_json_and_diff_check_passed",
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
-    "android_sdk_setup_research": "docs/evidence/android-sdk-setup-research.txt"
+    "android_sdk_setup_research": "docs/evidence/android-sdk-setup-research.txt",
+    "phase6_execution_plan": "docs/PHASE6_EXECUTION_PLAN.md",
+    "linux_workflow_local_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_passed_static_validation"
   },
   "blockers": [
+    {
+      "id": "LINUX_HOSTED_DEPENDENCY_STALL",
+      "severity": "devops_hosted_verification_blocker",
+      "evidence": "Build Matrix run 32217128522 for 8f0b790 remained in Install Linux desktop dependencies from 2026-08-19T04:49:16Z until it was cancelled; Linux and dependent artifact validation were cancelled while other jobs succeeded.",
+      "required_action": "Use the hardened bounded apt step, rerun the Build Matrix, inspect diagnostics, and retain the cancelled-run evidence without treating it as green.",
+      "automatable_after_prerequisite": true
+    },
     {
       "id": "NATIVE_RUNNER_PREREQUISITES",
       "severity": "platform_verification_blocker",

@@ -53,9 +53,39 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
       - name: Install Linux desktop dependencies
+        timeout-minutes: 15
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev libmpv-dev libepoxy-dev
+          set -Eeuo pipefail
+          packages=(clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev libmpv-dev libepoxy-dev)
+          diagnostics() {
+            echo '--- Linux runner diagnostics ---'
+            uname -a || true
+            cat /etc/os-release || true
+            df -h || true
+            echo '--- apt sources ---'
+            grep -RhsE '^(deb|Types:|URIs:|Suites:|Components:)' /etc/apt/sources.list /etc/apt/sources.list.d 2>/dev/null | head -80 || true
+            echo '--- apt package policy ---'
+            apt-cache policy "${packages[@]}" || true
+            echo '--- apt logs ---'
+            sudo tail -n 80 /var/log/apt/term.log 2>/dev/null || true
+            sudo tail -n 80 /var/log/apt/history.log 2>/dev/null || true
+          }
+          trap 'status=$?; diagnostics; exit "$status"' ERR
+          diagnostics
+          apt_options=(
+            -o Acquire::Retries=3
+            -o Acquire::http::Timeout=30
+            -o Acquire::https::Timeout=30
+            -o DPkg::Lock::Timeout=60
+          )
+          timeout 8m sudo apt-get update -y "${apt_options[@]}"
+          timeout 8m sudo apt-get install -y --no-install-recommends "${apt_options[@]}" "${packages[@]}"
+          for package in "${packages[@]}"; do
+            dpkg-query -W -f='${Status}\\n' "$package" | grep -Fxq 'install ok installed'
+          done
+          echo 'Linux desktop dependencies verified as installed.'
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:

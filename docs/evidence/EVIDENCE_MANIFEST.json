@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "phase5_provider_management",
+  "updated_milestone": "phase6_linux_workflow_hardening",
   "entries": [
     {
       "id": "phase-baseline",
@@ -21,6 +21,16 @@
       "id": "device-smoke-matrix",
       "path": "docs/evidence/DEVICE_SMOKE_MATRIX.md",
       "status": "explicit-not-tested-boundaries"
+    },
+    {
+      "id": "phase6-execution-plan",
+      "path": "docs/PHASE6_EXECUTION_PLAN.md",
+      "status": "active-plan-derived-from-authority"
+    },
+    {
+      "id": "cancelled-linux-stall-8f0b790",
+      "path": "docs/evidence/github-actions/8f0b790.md",
+      "status": "cancelled-not-green"
     },
     {
       "id": "provider-management-local-quality",

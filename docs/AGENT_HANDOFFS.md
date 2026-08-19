@@ -108,3 +108,18 @@ The follow-up evidence commit `ee237bd` passed Flutter CI run `32212355212`, Sec
 | Blockers | Authorized Xtream/MAG remote validation, production MAG compatibility, native/browser playback, Web persistence assets/runtime, device smoke, signing, release, and full parity remain unverified |
 | Commit | Pending provider-management milestone commit and required push → wait → inspect CI gate |
 | Next task | Build the provider-manager UI, then continue catalogue/library/player integration and runtime evidence while preserving separate build/runtime/device/release statuses |
+
+
+## Handoff — Phase 6 Linux workflow hardening
+
+| Field | Record |
+|---|---|
+| Authority | Attached Phase 6 specification: return to `dcb438e` and move toward runtime product execution |
+| Baseline | `dcb438e` remains the last fully green code state; Flutter CI `32215931187`, Security `32215931122`, and Build Matrix `32215931162` passed |
+| Historical boundary | `8f0b790` is documented in `docs/evidence/github-actions/8f0b790.md` as cancelled, not green; Linux stalled in `Install Linux desktop dependencies` and dependent artifact validation was cancelled |
+| Owner | DevOps/Platform Agent (`AGENT_11_DEVOPS_ENGINEER`) with QA and Documentation review |
+| Implementation | `.github/workflows/flutter-build.yml` now uses a 15-minute step timeout, `DEBIAN_FRONTEND=noninteractive`, bounded `apt-get` update/install commands, retries, HTTP(S) and dpkg-lock timeouts, runner/package diagnostics, and explicit `dpkg-query` verification |
+| Local verification | Workflow structure validator, extracted Linux shell `bash -n`, artifact-script syntax, JSON validation, and `git diff --check` passed |
+| Hosted verification | Pending the required push → wait → inspect cycle for the hardened workflow; no Linux runtime/device/release claim is made |
+| Security boundary | Node.js 24-compatible CodeQL v4, Gitleaks v3, checkout v7, upload-artifact v7, and download-artifact v8 remain intact; no security job is disabled |
+| Next action | Commit the workflow/governance milestone, push once, inspect Flutter CI, Security, Build Matrix, and all artifacts, then fix and repeat until all required workflows are green |

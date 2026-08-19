@@ -41,3 +41,8 @@
 [1]: https://pub.dev/packages/drift "Drift package documentation and cross-platform feature set"
 [2]: https://pub.dev/packages/drift_flutter "drift_flutter database opening and Web asset requirements"
 [3]: https://pub.dev/packages/flutter_secure_storage "flutter_secure_storage platform behavior, Web limitations, and native prerequisites"
+
+
+## ADR-010 — Deterministic Linux hosted dependency installation
+
+**Decision:** retain Linux as a required Build Matrix target and harden its dependency-install step with a bounded workflow timeout, noninteractive apt configuration, bounded repository/network/lock waits, transient-repository retries, runner/package diagnostics on failure, and explicit installed-package verification. **Reason:** the cancelled `8f0b790` Build Matrix run stalled indefinitely in `Install Linux desktop dependencies`; removing Linux or weakening the matrix would violate the Phase 6 authority. **Status:** workflow hardening is locally syntax- and structure-verified; hosted verification is pending the next push gate. The cancelled run remains historical evidence and is not treated as green.

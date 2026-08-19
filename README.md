@@ -19,9 +19,9 @@ This repository is the active Flutter migration target. The original Python impl
 | Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
 | Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; Smart Import/setup is wired, while provider manager, catalogue actions, libraries, and player surface remain incomplete |
 | Verified locally | Formatting, `flutter analyze`, 62 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks passed after provider-management changes |
-| Hosted CI state | Prior provider/Smart Import commits passed Flutter CI, Security, Build Matrix, and artifact validation; the provider-management commit must pass the same three-workflow gate before this milestone is remotely verified |
+| Hosted CI state | `dcb438e` is the last fully green code state: Flutter CI `32215931187`, Security `32215931122`, and Build Matrix `32215931162` all passed; `8f0b790` is preserved as a cancelled evidence run, not a green gate; Phase 6 Linux workflow hardening is now under verification |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Provider manager UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, mobile/desktop lifecycle, Web persistence runtime, device smoke, hosted verification for the current milestone, parity, signing, and release |
+| Not yet complete | Linux workflow hardening hosted verification, provider manager UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, mobile/desktop lifecycle, Web persistence runtime, device smoke, parity, signing, and release |
 
 ## Core protocols and boundaries
 
@@ -37,7 +37,7 @@ The project preserves protocol-specific behavior rather than reducing providers 
 
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Smart Import and capability-aware provider setup are implemented; the next integration milestone is the provider manager followed by real catalogue interactions, player surface/controls, persistence-backed favorites/history, Web persistence runtime, and platform lifecycle behavior.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Smart Import and capability-aware provider setup are implemented; Phase 6 first hardens the Linux hosted gate because the prior evidence-only push stalled during dependency installation. The next product integration milestone remains the provider manager followed by real catalogue interactions, player surface/controls, persistence-backed favorites/history, Web persistence runtime, and platform lifecycle behavior.
 
 ## CI/CD and hosted verification
 
