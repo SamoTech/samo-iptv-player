@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "phase6_linux_apt_process_control_repair_pending_hosted_verification",
+  "updated_milestone": "phase6_linux_apt_process_control_repair_hosted_verified",
   "entries": [
     {
       "id": "phase-baseline",
@@ -91,6 +91,11 @@
       "id": "github-actions-9733dcc",
       "path": "docs/evidence/github-actions/9733dcc.md",
       "status": "cancelled-linux-apt-process-control-repair-required"
+    },
+    {
+      "id": "github-actions-4bdefef",
+      "path": "docs/evidence/github-actions/4bdefef.md",
+      "status": "verified-green"
     },
     {
       "id": "provider-management-local-quality",
