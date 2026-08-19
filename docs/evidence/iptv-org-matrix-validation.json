@@ -1,0 +1,309 @@
+{
+  "checked_at": "2026-08-19T11:42:00.519835+00:00",
+  "lists": [
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 38,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/categories/public.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "category_public",
+      "playlist_bytes_checked": 9481,
+      "playlist_url": "https://iptv-org.github.io/iptv/categories/public.m3u",
+      "probes": [
+        {
+          "access_control_allow_origin": "*",
+          "content_type": "application/vnd.apple.mpegurl",
+          "final_url_host": "directes-tv-int.3catdirectes.cat",
+          "host": "directes-tv-int.3catdirectes.cat",
+          "location": false,
+          "scheme": "https",
+          "status": 200,
+          "title": "3Cat C\u00e0meres del temps (1080p)",
+          "url": "https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8"
+        },
+        {
+          "error": "ReadTimeout",
+          "host": "directes-tv-cat.3catdirectes.cat",
+          "scheme": "https",
+          "title": "3Cat Exclusiu 1 (1080p) [Geo-blocked]",
+          "url": "https://directes-tv-cat.3catdirectes.cat/live-content/oca1-hls/master.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/categories/public.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 942,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "category_news",
+      "playlist_bytes_checked": 215209,
+      "playlist_url": "https://iptv-org.github.io/iptv/categories/news.m3u",
+      "probes": [
+        {
+          "access_control_allow_origin": "*",
+          "content_type": "application/x-mpegURL",
+          "final_url_host": "2gblive.akamaized.net",
+          "host": "2gblive.akamaized.net",
+          "location": false,
+          "scheme": "https",
+          "status": 200,
+          "title": "2GB Sydney (1080p)",
+          "url": "https://2gblive.akamaized.net/hls/live/2033805/2GB/index.m3u8"
+        },
+        {
+          "access_control_allow_origin": "*",
+          "content_type": "application/x-mpegURL",
+          "final_url_host": "3awlive.akamaized.net",
+          "host": "3awlive.akamaized.net",
+          "location": false,
+          "scheme": "https",
+          "status": 200,
+          "title": "3AW Melbourne (1080p)",
+          "url": "https://3awlive.akamaized.net/hls/live/2032295/3AW/index.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/categories/news.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 18,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/categories/weather.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "category_weather",
+      "playlist_bytes_checked": 4133,
+      "playlist_url": "https://iptv-org.github.io/iptv/categories/weather.m3u",
+      "probes": [
+        {
+          "error": "ReadTimeout",
+          "host": "directes-tv-int.3catdirectes.cat",
+          "scheme": "https",
+          "title": "3Cat C\u00e0meres del temps (1080p)",
+          "url": "https://directes-tv-int.3catdirectes.cat/live-content/beauties-hls/master.m3u8"
+        },
+        {
+          "error": "ReadTimeout",
+          "host": "aegis-cloudfront-1.tubi.video",
+          "scheme": "https",
+          "title": "ABC 9 Manchester NH (WMUR-TV) (720p)",
+          "url": "https://aegis-cloudfront-1.tubi.video/b77ffe96-c5d1-43a7-8687-306ff244d725/playlist.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/categories/weather.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 314,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/countries/uk.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "country_gb",
+      "playlist_bytes_checked": 73779,
+      "playlist_url": "https://iptv-org.github.io/iptv/countries/uk.m3u",
+      "probes": [
+        {
+          "error": "ReadTimeout",
+          "host": "jmp2.uk",
+          "scheme": "https",
+          "title": "5 Cops",
+          "url": "https://jmp2.uk/plu-5d2c571faeb3e2738ae27933.m3u8"
+        },
+        {
+          "error": "ReadTimeout",
+          "host": "103.213.31.109",
+          "scheme": "http",
+          "title": "Aaj Tak (1080p)",
+          "url": "http://103.213.31.109:90/AajtakHD/playlist.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/countries/uk.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 1452,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/countries/us.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "country_us",
+      "playlist_bytes_checked": 323886,
+      "playlist_url": "https://iptv-org.github.io/iptv/countries/us.m3u",
+      "probes": [
+        {
+          "access_control_allow_origin": "http://pluto.tv",
+          "content_type": null,
+          "final_url_host": "stitcher-ipv4.pluto.tv",
+          "host": "jmp2.uk",
+          "location": true,
+          "scheme": "https",
+          "status": 405,
+          "title": "00s Replay",
+          "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8"
+        },
+        {
+          "access_control_allow_origin": "*",
+          "content_type": "application/vnd.apple.mpegurl",
+          "final_url_host": "3abn.bozztv.com",
+          "host": "3abn.bozztv.com",
+          "location": false,
+          "scheme": "https",
+          "status": 200,
+          "title": "3ABN Dare To Dream Network",
+          "url": "https://3abn.bozztv.com/3abn2/d2d_live/smil:d2d_live.smil/playlist.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/countries/us.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 294,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/countries/de.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "country_de",
+      "playlist_bytes_checked": 69023,
+      "playlist_url": "https://iptv-org.github.io/iptv/countries/de.m3u",
+      "probes": [
+        {
+          "error": "ReadTimeout",
+          "host": "123tv-mx1.flex-cdn.net",
+          "scheme": "https",
+          "title": "1-2-3 TV (270p)",
+          "url": "https://123tv-mx1.flex-cdn.net/index.m3u8"
+        },
+        {
+          "access_control_allow_origin": "*",
+          "content_type": "text/html",
+          "final_url_host": "zdf-hls-18.akamaized.net",
+          "host": "zdf-hls-18.akamaized.net",
+          "location": false,
+          "scheme": "https",
+          "status": 403,
+          "title": "3sat (720p) [Geo-blocked]",
+          "url": "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/countries/de.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 2973,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/languages/eng.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "language_english",
+      "playlist_bytes_checked": 679978,
+      "playlist_url": "https://iptv-org.github.io/iptv/languages/eng.m3u",
+      "probes": [
+        {
+          "access_control_allow_origin": "http://pluto.tv",
+          "content_type": null,
+          "final_url_host": "stitcher-ipv4.pluto.tv",
+          "host": "jmp2.uk",
+          "location": true,
+          "scheme": "https",
+          "status": 405,
+          "title": "00s Replay",
+          "url": "https://jmp2.uk/plu-62ba60f059624e000781c436.m3u8"
+        },
+        {
+          "error": "ReadTimeout",
+          "host": "cdn.freevisiontv.co.za",
+          "scheme": "https",
+          "title": "1KZN TV (576p)",
+          "url": "https://cdn.freevisiontv.co.za/sttv/smil:1kzn.stream.smil/playlist.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 459,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/languages/fra.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "language_french",
+      "playlist_bytes_checked": 101993,
+      "playlist_url": "https://iptv-org.github.io/iptv/languages/fra.m3u",
+      "probes": [
+        {
+          "access_control_allow_origin": null,
+          "content_type": "text/html",
+          "final_url_host": "cdn-globecast.akamaized.net",
+          "host": "cdn-globecast.akamaized.net",
+          "location": false,
+          "scheme": "https",
+          "status": 403,
+          "title": "2M Monde (360p)",
+          "url": "https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8"
+        },
+        {
+          "access_control_allow_origin": null,
+          "content_type": null,
+          "final_url_host": "d2qh3gh0k5vp3v.cloudfront.net",
+          "host": "d2qh3gh0k5vp3v.cloudfront.net",
+          "location": false,
+          "scheme": "https",
+          "status": 404,
+          "title": "2M Monde +1 (1080p)",
+          "url": "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/languages/fra.m3u"
+    },
+    {
+      "content_type": "audio/x-mpegurl",
+      "entry_count": 2235,
+      "final_host": "iptv-org.github.io",
+      "final_url": "https://iptv-org.github.io/iptv/languages/spa.m3u",
+      "host": "iptv-org.github.io",
+      "http_status": 200,
+      "list_id": "language_spanish",
+      "playlist_bytes_checked": 471961,
+      "playlist_url": "https://iptv-org.github.io/iptv/languages/spa.m3u",
+      "probes": [
+        {
+          "access_control_allow_origin": "*",
+          "content_type": "application/vnd.apple.mpegurl",
+          "final_url_host": "3abn.bozztv.com",
+          "host": "3abn.bozztv.com",
+          "location": false,
+          "scheme": "https",
+          "status": 200,
+          "title": "3ABN Latino",
+          "url": "https://3abn.bozztv.com/3abn2/Lat_live/smil:Lat_live.smil/playlist.m3u8"
+        },
+        {
+          "error": "ReadTimeout",
+          "host": "rds3.desdeparaguay.net",
+          "scheme": "https",
+          "title": "4Dm\u00e1sNoticias TV (1080p) [Not 24/7]",
+          "url": "https://rds3.desdeparaguay.net/4dmasnoticiastv/4dmasnoticiastv/playlist.m3u8"
+        }
+      ],
+      "url": "https://iptv-org.github.io/iptv/languages/spa.m3u"
+    }
+  ],
+  "policy": {
+    "credentials_used": false,
+    "external_opt_in_only": true,
+    "max_playlist_bytes": 2097152,
+    "max_probes_per_list": 2,
+    "media_bodies_downloaded": false
+  },
+  "summary": {
+    "http_success_lists": 9,
+    "list_count": 9,
+    "lists_with_entries": 9
+  }
+}

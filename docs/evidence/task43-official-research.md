@@ -27,3 +27,16 @@ The official README describes iptv-org as a collection of publicly available cha
 At `2026-08-19T10:43:55Z`, the public-category playlist responded with HTTP 200, `audio/x-mpegurl`, 9,481 bounded bytes, and 38 `#EXTINF` entries. Five representative HLS endpoints were probed without downloading media bodies: two returned HTTP 200 with HLS content types, while three were HTTP 403 and marked geo-blocked in the playlist. This confirms the list is suitable for parser/transport/error-path testing, but not that every listed stream is globally playable.
 
 Validation output is stored in `docs/evidence/iptv-org-public-validation.json`. The temporary full playlist snapshot used for parsing is not intended for product bundling; the stable sample reference is the official public-category URL.
+
+## Expanded multi-list validation — 2026-08-19 UTC
+
+The official iptv-org README identifies `https://iptv-org.github.io/iptv/index.m3u` as the main playlist and directs users to `PLAYLISTS.md` for split category, language, and country lists. The official playlist index exposes the URL families used below; counts and endpoint responses are time-dependent.
+
+The bounded matrix validator checked nine official URLs: public, news, and weather categories; United Kingdom, United States, and Germany country lists; and English, French, and Spanish language lists. With a 2 MiB playlist cap and two `HEAD` probes per list, all nine playlist requests returned HTTP 200 and all nine parsed into entries. Parsed counts were 38, 942, 18, 314, 1,452, 294, 2,973, 459, and 2,235 respectively. Stream probes observed 200, 405, 403, 404, and bounded timeout outcomes depending on the external endpoint. These are request-level observations only; no media bodies or credentials were used, and no decoded-frame or universal HLS claim follows from them.
+
+The complete machine-readable result is `docs/evidence/iptv-org-matrix-validation.json`, and the user-facing opt-in policy is `docs/SAMPLE_PLAYLISTS.md`. The application continues to store only external URLs rather than bundling the playlists.
+
+Official sources:
+
+- https://github.com/iptv-org/iptv
+- https://raw.githubusercontent.com/iptv-org/iptv/master/PLAYLISTS.md

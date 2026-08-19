@@ -74,6 +74,7 @@
     "task42_local_quality": "docs/evidence/task42-local-quality.md_71_tests_analyzer_web_release_bootstrap_automation_json_artifact_script_and_diff_check_passed",
     "task43_local_quality": "docs/evidence/task43-local-quality.md_72_tests_drift_assets_browser_persistence_controlled_web_playback_and_iptv_org_validation",
     "task44_local_quality": "docs/evidence/task44-local-quality.md_lifecycle_capability_audit_web_measurements_and_explicit_native_not_tested_statuses",
+    "iptv_org_matrix": "docs/evidence/iptv-org-matrix-validation.json_nine_official_category_country_language_lists_bounded_metadata_probes_no_credentials_or_media_bodies",
     "github_actions_evidence": "docs/evidence/github-actions/8f70f80.md_flutter_ci_32245914042_success_security_32245914066_success_build_matrix_32245913992_in_progress_linux_job_96046253215_artifact_validation_queued; prior_evidence_preserved",
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "retry_local_gate": "json_workflow_shell_format_analyzer_62_tests_web_bootstrap_diff_all_passed",

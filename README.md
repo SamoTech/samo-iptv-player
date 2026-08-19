@@ -37,7 +37,7 @@ The project preserves protocol-specific behavior rather than reducing providers 
 
 ## Sample playlist for testing
 
-An opt-in external M3U sample is documented in [`docs/SAMPLE_PLAYLISTS.md`](docs/SAMPLE_PLAYLISTS.md): [`https://iptv-org.github.io/iptv/categories/public.m3u`](https://iptv-org.github.io/iptv/categories/public.m3u). It is useful for bounded parser, provider-registration, category, health, error-path, and playback experiments. Availability is not guaranteed; individual channels may be geo-blocked or unavailable, and SamoTech IPTV Player does not bundle or control the destination streams.
+Opt-in external M3U samples are documented in [`docs/SAMPLE_PLAYLISTS.md`](docs/SAMPLE_PLAYLISTS.md), including a bounded nine-list category/country/language matrix and its recorded results in [`docs/evidence/iptv-org-matrix-validation.json`](docs/evidence/iptv-org-matrix-validation.json). The public-category URL [`https://iptv-org.github.io/iptv/categories/public.m3u`](https://iptv-org.github.io/iptv/categories/public.m3u) remains the primary sample for parser, provider-registration, category, health, error-path, and playback experiments. Availability is not guaranteed; individual channels may be geo-blocked or unavailable, and SamoTech IPTV Player does not bundle or control the destination streams.
 
 ## Responsive application foundation
 

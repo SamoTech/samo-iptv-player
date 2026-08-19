@@ -138,6 +138,11 @@
       "status": "bounded-current-external-list-validation"
     },
     {
+      "id": "iptv-org-matrix-validation",
+      "path": "docs/evidence/iptv-org-matrix-validation.json",
+      "status": "bounded-nine-list-category-country-language-external-validation"
+    },
+    {
       "id": "sample-playlists",
       "path": "docs/SAMPLE_PLAYLISTS.md",
       "status": "opt-in-external-sample-explicit-limitations"

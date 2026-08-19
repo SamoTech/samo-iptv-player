@@ -147,6 +147,7 @@
     "task42_local_quality": "docs/evidence/task42-local-quality.md_71_tests_playback_history_sink_and_web_release_local_gate_passed",
     "task43_local_quality": "docs/evidence/task43-local-quality.md_72_tests_drift_assets_browser_persistence_and_controlled_web_playback_passed",
     "task44_local_quality": "docs/evidence/task44-local-quality.md_lifecycle_capability_audit_web_measurements_and_explicit_native_not_tested_statuses",
+    "iptv_org_matrix": "docs/evidence/iptv-org-matrix-validation.json_nine_official_category_country_language_lists_two_mib_bound_two_head_probes_no_credentials_or_media_bodies",
     "task44_device_smoke_matrix": "docs/evidence/DEVICE_SMOKE_MATRIX.md_bounded_web_runtime_native_not_tested_release_not_verified",
     "task43_browser_findings": "docs/evidence/task43-browser-findings.md_iptv_org_registration_catalogue_and_controlled_playback_observations",
     "task43_official_research": "docs/evidence/task43-official-research.md_drift_media_kit_and_iptv_org_sources",

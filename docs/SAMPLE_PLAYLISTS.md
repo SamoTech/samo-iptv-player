@@ -1,15 +1,36 @@
 # Sample Playlists
 
-SamoTech IPTV Player does not bundle a production IPTV service or claim that third-party streams are universally available. The following URL is an **opt-in external test sample** for M3U parsing, provider registration, category rendering, health checks, error handling, and controlled playback experiments:
+SamoTech IPTV Player does not bundle a production IPTV service or claim that third-party streams are universally available. The URLs below are **opt-in external test samples** for M3U parsing, provider registration, category rendering, health checks, error handling, and controlled playback experiments. They are not bundled into the application and are not evidence of a commercial IPTV service.
 
-```text
-https://iptv-org.github.io/iptv/categories/public.m3u
-```
+The official [iptv-org repository](https://github.com/iptv-org/iptv) describes itself as a collection of publicly available IPTV channel links and states that it stores no video files.[1] The official playlist index publishes separate category, language, and country playlist URLs.[2] The destination streams are external and may be geo-blocked, offline, rate-limited, require browser/provider-specific behavior, or be subject to rights restrictions outside SamoTech IPTV Player’s control.
 
-The URL is published by [iptv-org](https://github.com/iptv-org/iptv), whose official README describes it as a collection of publicly available channel links and states that the repository stores no video files. The repository identifies its own contribution/license boundary as CC0, but the destination streams are external and may be geo-blocked, offline, rate-limited, or subject to rights restrictions outside the control of SamoTech IPTV Player.
+## Bounded validation matrix
 
-The public-category list was bounded-tested on 2026-08-19 UTC. It returned HTTP 200 with `audio/x-mpegurl`, 38 entries, and 9,481 bytes. Five representative HLS endpoints were probed without downloading media bodies; two returned HTTP 200 and three returned HTTP 403, including entries explicitly labeled geo-blocked. These results are a timestamped test observation, not a lasting availability guarantee.
+The following nine URLs were checked on **2026-08-19 UTC** by `scripts/validate_iptv_org_matrix.py`. The validator used no credentials, read at most 2 MiB of each M3U playlist, probed at most two stream URLs per list with bounded `HEAD` requests, followed redirects, and never downloaded media bodies. HTTP 200 for a playlist or stream endpoint means only that the HTTP request returned successfully; it does not prove decoded playback.
 
-To test the sample, open **Settings → Smart Import**, paste the URL, run **Detect source**, review the displayed M3U proposal, and choose **Validate and add**. Use the list only where its external stream destinations are lawful and authorized for your location and use case. No credentials are required by the playlist URL itself.
+| Scope | List | URL | Playlist HTTP | Parsed entries | Bounded probe observation |
+|---|---|---|---:|---:|---|
+| Category | Public | [`categories/public.m3u`](https://iptv-org.github.io/iptv/categories/public.m3u) | 200 | 38 | One sampled endpoint returned 200 in the expanded run; earlier public-only evidence recorded 403/geo-blocked results as well |
+| Category | News | [`categories/news.m3u`](https://iptv-org.github.io/iptv/categories/news.m3u) | 200 | 942 | 200, 200 |
+| Category | Weather | [`categories/weather.m3u`](https://iptv-org.github.io/iptv/categories/weather.m3u) | 200 | 18 | Bounded probes timed out; not classified as playback failure |
+| Country | United Kingdom | [`countries/uk.m3u`](https://iptv-org.github.io/iptv/countries/uk.m3u) | 200 | 314 | Bounded probes timed out; one earlier run returned 405 for HEAD |
+| Country | United States | [`countries/us.m3u`](https://iptv-org.github.io/iptv/countries/us.m3u) | 200 | 1,452 | 405, 200; 405 indicates method behavior, not decoded playback |
+| Country | Germany | [`countries/de.m3u`](https://iptv-org.github.io/iptv/countries/de.m3u) | 200 | 294 | 403 |
+| Language | English | [`languages/eng.m3u`](https://iptv-org.github.io/iptv/languages/eng.m3u) | 200 | 2,973 | One sampled endpoint returned 405 for HEAD |
+| Language | French | [`languages/fra.m3u`](https://iptv-org.github.io/iptv/languages/fra.m3u) | 200 | 459 | 403, 404 |
+| Language | Spanish | [`languages/spa.m3u`](https://iptv-org.github.io/iptv/languages/spa.m3u) | 200 | 2,235 | 200 and one bounded probe timeout in the first run; no decoded frame claim |
 
-The bounded validation command and recorded results are maintained in [`docs/evidence/iptv-org-public-validation.json`](evidence/iptv-org-public-validation.json) and [`docs/evidence/task43-official-research.md`](evidence/task43-official-research.md). The application does not copy the external playlist into the product bundle.
+This matrix is a **sample of the official index**, not an exhaustive check of every category, country, language, subdivision, or city list. Counts and endpoint responses are time-dependent. A list can parse successfully while individual channels are unavailable, geo-blocked, or incompatible with a particular playback backend.
+
+## How to use the samples
+
+To exercise one sample, open **Settings → Smart Import**, paste the URL, run **Detect source**, review the displayed M3U proposal, and choose **Validate and add**. Then inspect the provider catalogue, category filtering, health result, and error state. Use a sample only where its external stream destinations are lawful and authorized for your location and use case. No credentials are required by these playlist URLs themselves.
+
+For playback investigation, use the controlled same-origin MP4 fixture as the baseline. Do not depend exclusively on iptv-org streams. The current evidence distinguishes successful M3U parsing and provider/catalogue registration from HLS manifest/segment/codec/browser playback; an HTTP 200 response or a player route is not a decoded-frame result.
+
+The reproducible matrix output is maintained in [`docs/evidence/iptv-org-matrix-validation.json`](evidence/iptv-org-matrix-validation.json). The original public-category evidence remains in [`docs/evidence/iptv-org-public-validation.json`](evidence/iptv-org-public-validation.json), and the official-source research is in [`docs/evidence/task43-official-research.md`](evidence/task43-official-research.md). The application does not copy any external playlist into the product bundle.
+
+## References
+
+[1]: https://github.com/iptv-org/iptv "iptv-org official repository README"
+[2]: https://raw.githubusercontent.com/iptv-org/iptv/master/PLAYLISTS.md "iptv-org official playlist index"
