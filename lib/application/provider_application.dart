@@ -107,6 +107,17 @@ final class ProviderApplicationService {
   }) async {
     validateProvider(configuration);
     await _ensurePersistence();
+    final providerId = configuration.identity.value;
+    final alreadyRegistered = registry.find(providerId) != null;
+    final alreadyPersisted = await persistence.transaction(
+      (tx) async =>
+          tx.providers.any((entry) => entry.provider.id == providerId),
+    );
+    if (alreadyRegistered || alreadyPersisted) {
+      throw const ProviderProtocolFailure(
+        'A provider with this identity is already registered.',
+      );
+    }
     final adapter = factory.create(configuration);
     registry.register(adapter);
     try {
@@ -226,6 +237,9 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
         phase: ProviderApplicationPhase.ready,
         providers: _service.providers,
         activeProviderId: configuration.identity.value,
+        capabilities: _service.getProviderCapabilities(
+          configuration.identity.value,
+        ),
         clearError: true,
       );
     });

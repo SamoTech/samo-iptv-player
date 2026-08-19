@@ -70,3 +70,15 @@ A handoff does not mark a feature complete. Completion is recorded only in `FLUT
 | Manifest | Version `0.1.5+1`; six non-empty packages; exact bytes and SHA256 values recorded in `docs/evidence/github-actions/78f0d1a.md` |
 | Acceptance boundary | Hosted compilation and artifact integrity are verified. Runtime playback, Web persistence, device smoke tests, signing/notarization, store publication, and parity remain open. |
 | Next task | Implement Smart Import and capability-aware provider setup, then continue responsive application integration with local and hosted gates after every push. |
+
+## Handoff — Phase 4 Smart Import and provider setup
+
+| Field | Record |
+|---|---|
+| Scope | Smart Import detect → classify → review → validate → add → health workflow and capability-aware provider setup |
+| Implemented | `lib/application/smart_import.dart`; real HTTP M3U/Xtream transports with timeout/response-size bounds; evidence-bounded MAG transport; `M3uProviderAdapter`; `HttpProviderFactory`; duplicate identity protection; Riverpod factory composition; responsive setup dialog wired from Settings |
+| Provider fields | M3U/M3U8 URL; Xtream server/username/password; MAG/Stalker portal/MAC. Unsupported fields are not shown for the selected type. |
+| Local evidence | 58 tests passed; analyzer clean; Web release/bootstrap passed; widget test opens Smart Import and detects a pasted M3U URL; MockClient tests cover transport limits and real M3U factory path. |
+| Security boundary | Credentials remain in memory until adapter authentication succeeds; no credentials are written before validation/authentication. URL requests have explicit timeouts and response-size limits. |
+| Blockers | No real IPTV credentials were used. Authorized Xtream/MAG remote validation, production MAG compatibility, provider catalogue persistence, playback dispatch, Web persistence, device runtime, and full integration/performance tests remain open. |
+| Required next action | Commit and push this milestone, wait for Flutter CI/Security/Build Matrix, inspect every job and artifact, fix any hosted failure, then continue provider switching/catalogue/EPG/library integration. |

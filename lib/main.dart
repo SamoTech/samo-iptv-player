@@ -4,6 +4,7 @@ import 'package:media_kit/media_kit.dart';
 
 import 'application/application.dart';
 import 'infrastructure/drift_database.dart';
+import 'infrastructure/network_transports.dart';
 import 'infrastructure/secure_storage.dart';
 import 'presentation/iptv_shell.dart';
 
@@ -14,6 +15,7 @@ void main() {
   runApp(
     ProviderScope(
       overrides: [
+        providerFactoryProvider.overrideWithValue(HttpProviderFactory()),
         persistenceStoreProvider.overrideWithValue(
           DriftPersistenceStore(AppDatabase.defaults()),
         ),

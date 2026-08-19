@@ -61,21 +61,22 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "analyzer": "passed_no_issues",
-    "tests": "46_passed",
-    "web_release_build": "passed_non_empty_build_web",
+    "tests": "58_passed",
+    "web_release_build": "passed_non_empty_build_web_after_smart_import",
     "diff_check": "passed",
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
+    "smart_import_local_quality": "58_tests_analyzer_web_release_bootstrap_workflow_validation_passed",
     "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md",
-    "hosted_failure_loop": "78f0d1a_security_ci_build_matrix_artifact_validation_passed",
-    "remote_verification": "78f0d1a_pushed_origin_main_workflow_runs_inspected"
+    "hosted_failure_loop": "78f0d1a_security_ci_build_matrix_artifact_validation_passed_next_smart_import_push_pending",
+    "remote_verification": "78f0d1a_pushed_origin_main_workflow_runs_inspected_smart_import_changes_local_only"
   },
   "blockers": [
     {
-      "id": "NATIVE_AND_WEB_RUNTIME_FIXTURES",
+      "id": "SMART_IMPORT_RUNTIME_BOUNDARIES",
       "status": "known",
-      "reason": "78f0d1a hosted platform builds and artifact existence/checksum/manifest validation passed; native/browser runtime playback, Web persistence, signing, and device smoke evidence remain unverified.",
-      "continuation": "Run controlled native/browser playback and Web persistence fixtures; keep signing and distribution claims blocked until credentials and runtime evidence exist."
+      "reason": "Smart Import detection, application add, HTTP transport limits, and M3U factory fixtures pass locally; authorized Xtream/MAG remote validation, runtime playback, Web persistence, and device smoke evidence remain unverified.",
+      "continuation": "Use synthetic/authorized fixtures for Xtream/MAG, then run controlled native/browser playback and Web persistence checks; keep signing and distribution claims blocked until credentials and runtime evidence exist."
     },
     {
       "id": "NATIVE_RUNNER_PREREQUISITES",

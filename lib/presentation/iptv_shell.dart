@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/application.dart';
+import 'provider_setup_dialog.dart';
 
 enum IptvDestination {
   liveTv,
@@ -250,11 +251,15 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           '${providerState.providers.length} provider(s) registered in the current session.',
         ),
       ),
-      const ListTile(
-        leading: Icon(Icons.upload_file),
-        title: Text('Smart Import'),
-        subtitle: Text(
-          'M3U/XMLTV source contracts are verified; import workflow is the next application task.',
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.upload_file),
+          title: const Text('Smart Import'),
+          subtitle: const Text(
+            'Paste, detect, review, validate, add, and health-check M3U, Xtream, or evidence-bounded MAG/Stalker sources.',
+          ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => showProviderSetupDialog(context, ref),
         ),
       ),
       const ListTile(

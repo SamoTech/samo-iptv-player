@@ -1,0 +1,13 @@
+External research used for the hosted Android CI repair (2026-08-19)
+
+Source: https://github.com/android-actions/setup-android
+The official android-actions/setup-android action documents that it accepts a `packages` input for SDK packages, accepts Android SDK licenses, and adds cmdline-tools/sdkmanager and platform-tools to PATH. The action's documented example uses `android-actions/setup-android@v4`.
+
+Source: https://github.com/marketplace/actions/setup-android-sdk-for-self-hosted-runners
+The setup-android marketplace documentation notes that Android API level 37 and later use minor versions in SDK Manager and gives `37.0` as the SDK version form. It also says GitHub-hosted runners already include Android SDK components, while the action can install requested platforms. This informed the workflow change from an assumed raw `sdkmanager platforms;android-37` command to `android-actions/setup-android@v4` with `packages: 'platforms;android-37.0'`.
+
+Hosted evidence that motivated the repair:
+- fb756c9 run 32201027372 failed because flutter_secure_storage 11.0.0 requires compileSdk/API 37 while the project used 36.
+- 235f96b run 32202045301 failed because an assumed `sdkmanager` command was not on PATH.
+- f871c67 run 32202486760 failed because the raw SDK manager could not find package `platforms;android-37`.
+- 7192ecd run 32203009254 passed after using the documented setup action and API 37.0 package form.

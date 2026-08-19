@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "phase4_hosted_ci_build_security_artifact_validation_passed",
+  "last_verified_milestone": "phase4_smart_import_provider_setup_local_quality_passed",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -25,7 +25,7 @@
     "flutter_project_bootstrap": "complete_scaffold_verified_web",
     "domain": "complete_initial_slice",
     "provider_contract": "in_progress_registry_factory_generation_guard_and_application_controller",
-    "provider_application": "in_progress_riverpod_registration_validation_switch_health_capabilities_persistence_hooks",
+    "provider_application": "in_progress_riverpod_registration_validation_switch_health_capabilities_duplicate_identity_and_smart_import_hooks",
     "catalog_application": "in_progress_riverpod_live_vod_series_epg_search_verified",
     "m3u": "in_progress_parser_source_mapper_tests",
     "m3u8_hls": "in_progress_structured_master_media_parser_tests",
@@ -37,8 +37,8 @@
     "safe_logging": "verified_redaction_canaries",
     "playback": "in_progress_state_machine_and_media_kit_1_2_6_adapter_compile_verified",
     "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
-    "responsive_ui": "in_progress_responsive_material3_shell_widget_verified",
-    "smart_import": "pending",
+    "responsive_ui": "in_progress_responsive_material3_shell_smart_import_provider_setup_widget_verified",
+    "smart_import": "in_progress_detect_classify_review_validate_add_health_real_m3u_xtream_and_mag_boundary",
     "ci_cd": "in_progress_hosted_flutter_ci_security_build_matrix_artifact_validation_passed_on_78f0d1a",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
   },
@@ -46,7 +46,7 @@
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_46_tests",
+    "flutter_tests": "passed_58_tests",
     "provider_application_tests": "passed",
     "catalog_application_tests": "passed",
     "epg_application_tests": "passed",
@@ -58,7 +58,7 @@
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed",
     "media_kit_adapter": "analyzer_and_web_compile_only",
-    "web_release_build": "passed_non_empty_build_web",
+    "web_release_build": "passed_non_empty_build_web_after_smart_import",
     "diff_check": "passed_for_automation_changes",
     "platform_builds": "hosted_78f0d1a_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed"
   },
@@ -80,6 +80,7 @@
     "drift": "2.34.3",
     "drift_flutter": "0.3.1",
     "flutter_secure_storage": "11.0.0",
+    "http": "1.6.0",
     "media_kit": "1.2.6",
     "media_kit_video": "2.0.1",
     "media_kit_libs_video": "1.0.7",
@@ -119,7 +120,9 @@
     "github_actions_fb756c9": "docs/evidence/github-actions/fb756c9.md",
     "github_actions_cbb2f32": "docs/evidence/github-actions/cbb2f32.md",
     "github_actions_7192ecd": "docs/evidence/github-actions/7192ecd.md",
-    "github_actions_78f0d1a": "docs/evidence/github-actions/78f0d1a.md"
+    "github_actions_78f0d1a": "docs/evidence/github-actions/78f0d1a.md",
+    "smart_import_local_quality": "58_tests_analyzer_web_release_bootstrap_and_workflow_validation_passed",
+    "android_sdk_setup_research": "docs/evidence/android-sdk-setup-research.txt"
   },
   "blockers": [
     {
