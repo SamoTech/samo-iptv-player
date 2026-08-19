@@ -1,0 +1,159 @@
+name: Vercel Flutter Web validation and health
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: ['vercel.deployment.success']
+  workflow_dispatch:
+    inputs:
+      deployment_url:
+        description: Optional Vercel URL for an explicit health recheck
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-flutter-web-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.0'
+
+jobs:
+  validate-source:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    name: Validate Flutter Web source and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Validate formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build Web release
+        run: flutter build web --release
+
+      - name: Validate built Web assets and Vercel configuration
+        run: |
+          set -Eeuo pipefail
+          test -s build/web/index.html
+          test -s build/web/flutter_bootstrap.js
+          test -s build/web/main.dart.js
+          test -s build/web/sqlite3.wasm
+          test -s build/web/drift_worker.js
+          test -s vercel.json
+          jq -e '.outputDirectory == "build/web" and .buildCommand == "bash scripts/vercel_build.sh" and (.rewrites[0].destination == "/index.html")' vercel.json >/dev/null
+          grep -Fq 'Cross-Origin-Opener-Policy' vercel.json
+          grep -Fq 'Cross-Origin-Embedder-Policy' vercel.json
+          grep -Fq 'Content-Type' vercel.json
+
+      - name: Validate repository automation
+        run: python3 scripts/validate_repository_automation.py
+
+      - name: Publish source validation summary
+        run: |
+          {
+            echo '## Vercel source validation'
+            echo
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo '- Flutter format, analyzer, tests, Web release, required assets, Vercel config, and workflow governance: passed'
+            echo '- Deployment boundary: native Vercel Git integration deploys the same repository commit automatically'
+            echo '- Public URL and HTTP health: reported by the Vercel deployment-success callback workflow'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  health-check:
+    if: github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && inputs.deployment_url != '')
+    name: Verify actual Vercel deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact callback commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Resolve Vercel deployment URL
+        id: resolve-url
+        env:
+          CALLBACK_URL: ${{ github.event.client_payload.url }}
+          INPUT_URL: ${{ inputs.deployment_url }}
+        run: |
+          set -Eeuo pipefail
+          DEPLOYMENT_URL="${CALLBACK_URL:-${INPUT_URL:-}}"
+          test -n "$DEPLOYMENT_URL" || { echo 'Vercel deployment callback did not include a URL.' >&2; exit 1; }
+          case "$DEPLOYMENT_URL" in
+            https://*.vercel.app|https://*/*) ;;
+            *) echo 'Health check requires an HTTPS deployment URL.' >&2; exit 1 ;;
+          esac
+          printf 'deployment_url=%s\n' "$DEPLOYMENT_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Run Vercel HTTP and SPA health check
+        env:
+          DEPLOYMENT_URL: ${{ steps.resolve-url.outputs.deployment_url }}
+          BUILD_VERSION: ${{ github.ref_name }}
+        run: |
+          set -Eeuo pipefail
+          python3 scripts/validate_web_deployment.py "$DEPLOYMENT_URL" \
+            --commit "$GITHUB_SHA" \
+            --workflow-run "$GITHUB_RUN_ID" \
+            --build-version "$BUILD_VERSION" \
+            --output "web-deployment-${GITHUB_SHA}.json"
+
+      - name: Write deployment evidence artifact
+        env:
+          DEPLOYMENT_URL: ${{ steps.resolve-url.outputs.deployment_url }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p deployment-evidence
+          cp "web-deployment-${GITHUB_SHA}.json" deployment-evidence/
+          cat > "deployment-evidence/${GITHUB_SHA}.md" <<EOF
+          # Vercel Deployment Evidence — ${GITHUB_SHA}
+
+          - Commit: \`${GITHUB_SHA}\`
+          - GitHub workflow run: ${GITHUB_RUN_ID}
+          - Vercel URL: ${DEPLOYMENT_URL}
+          - Environment: development/test runtime; not a production release
+          - Machine-readable result: [web-deployment-${GITHUB_SHA}.json](web-deployment-${GITHUB_SHA}.json)
+          - Browser/runtime/HLS limitations: recorded by the health checker; HTTP status and static assets do not prove browser bootstrap, persistence, device behavior, native runtime, or decoded-frame HLS.
+          EOF
+
+      - name: Publish deployment summary
+        env:
+          DEPLOYMENT_URL: ${{ steps.resolve-url.outputs.deployment_url }}
+        run: |
+          {
+            echo '## Vercel Flutter Web deployment health'
+            echo
+            echo "- Commit: \`$GITHUB_SHA\`"
+            echo "- Deployment URL: $DEPLOYMENT_URL"
+            echo '- Status: actual HTTPS HTTP/assets/header/SPA health check passed'
+            echo '- Boundary: development/test environment only; not a production release'
+            echo '- Browser, persistence, physical-device, native, and decoded-frame HLS claims remain separate'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload deployment evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: vercel-web-deployment-${{ github.sha }}
+          path: deployment-evidence/

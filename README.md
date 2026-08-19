@@ -1,6 +1,6 @@
 # Samo IPTV Player
 
-[![License](https://img.shields.io/github/license/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/blob/main/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/commits/main) [![Web deployment](https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-web-deploy.yml/badge.svg)](https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-web-deploy.yml) [![Commit activity](https://img.shields.io/github/commit-activity/t/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/graphs/commit-activity) [![Stars](https://img.shields.io/github/stars/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/stargazers) [![Forks](https://img.shields.io/github/forks/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/network/members) [![Issues](https://img.shields.io/github/issues/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/issues) [![Pull requests](https://img.shields.io/github/issues-pr/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/pulls)
+[![License](https://img.shields.io/github/license/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/blob/main/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/commits/main) [![Vercel Web validation](https://github.com/SamoTech/samo-iptv-player/actions/workflows/vercel-deploy.yml/badge.svg)](https://github.com/SamoTech/samo-iptv-player/actions/workflows/vercel-deploy.yml) [![Commit activity](https://img.shields.io/github/commit-activity/t/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/graphs/commit-activity) [![Stars](https://img.shields.io/github/stars/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/stargazers) [![Forks](https://img.shields.io/github/forks/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/network/members) [![Issues](https://img.shields.io/github/issues/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/issues) [![Pull requests](https://img.shields.io/github/issues-pr/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/pulls)
 
 > A provider-agnostic, cross-platform IPTV application migration from the original Python/PySide6/libVLC product to Flutter/Dart.
 
@@ -21,11 +21,11 @@ This repository is the active Flutter migration target. The original Python impl
 | Verified locally | Formatting, `flutter analyze`, 80 Flutter tests, Web release/bootstrap with Drift assets and deployment headers, local HTTP health, workflow structure, artifact validator, JSON status, bounded iptv-org validation, and diff checks pass for Tasks 50–56; see `docs/evidence/task50-51-local-deployment.md` and `docs/evidence/task55-56-hls-deterministic.md` |
 | Hosted CI state | Prior hosted-green evidence is preserved; intermediate pushes are not workflow-wait checkpoints, and the final Todo-list commit will wait for and inspect all required workflows |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Cloudflare project/secrets and public URL, phone-browser loop, native runtime/device evidence, final parity closure, signing, and release; universal HLS compatibility remains unclaimed despite positive controlled Web MP4 playback |
+| Not yet complete | Vercel project/deployment URL and runtime evidence, phone-browser loop, native runtime/device evidence, final parity closure, signing, and release; universal HLS compatibility remains unclaimed despite positive controlled Web MP4 playback |
 
 ## Web app — test now
 
-The repository contains a zero-touch GitHub Actions workflow that builds Flutter Web, validates the Drift/WASM assets and security headers, deploys to Cloudflare Pages, emits the deployed URL and exact commit metadata, and runs an HTTP health check. **A public test URL is not published yet** because the repository owner must configure the Cloudflare Pages project and the following GitHub Actions values: the `CLOUDFLARE_ACCOUNT_ID` secret, the scoped `CLOUDFLARE_API_TOKEN` secret, and the `CLOUDFLARE_PAGES_PROJECT` variable. No URL is invented while that prerequisite is blocked. Once configured, pushing to `main` is the only deployment trigger; no manual artifact upload is part of the workflow. Local deployment evidence is recorded in [`docs/evidence/task50-51-local-deployment.md`](docs/evidence/task50-51-local-deployment.md).
+The active architecture is a Vercel Git-linked development/test runtime. A GitHub push triggers Vercel’s automatic deployment from the repository; Vercel runs the pinned Flutter source build through `scripts/vercel_build.sh`, serves `build/web` with `vercel.json` security headers and SPA routing, and emits a deployment-success callback for the automatic HTTP/asset/SPA health check. **A public Vercel URL is not published yet** because the Git-linked Vercel project has not completed its first verified deployment. No URL is invented. This runtime is intended for phone-browser testing and HLS investigation, not a production release. See [`docs/WEB_DEPLOYMENT_DECISION.md`](docs/WEB_DEPLOYMENT_DECISION.md), [`docs/evidence/vercel-official-research.md`](docs/evidence/vercel-official-research.md), and [`docs/FLUTTER_MIGRATION_TODO.md`](docs/FLUTTER_MIGRATION_TODO.md). The former Cloudflare workflow remains preserved under [`docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml`](docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml) as superseded historical evidence.
 
 ## HLS investigation status
 
@@ -53,7 +53,7 @@ Opt-in external M3U samples are documented in [`docs/SAMPLE_PLAYLISTS.md`](docs/
 
 ## CI/CD and hosted verification
 
-The repository contains four workflows:
+The repository contains five active workflows:
 
 | Workflow | Purpose |
 |---|---|
@@ -61,7 +61,7 @@ The repository contains four workflows:
 | `.github/workflows/security.yml` | CodeQL for GitHub Actions workflow files, dependency review on pull requests, and full-history Gitleaks |
 | `.github/workflows/flutter-build.yml` | Android, Web, Linux, Windows, macOS, and unsigned iOS hosted builds |
 | `.github/workflows/flutter-release.yml` | Version gate, reusable build, artifact validation, checksums, release manifest, and conditional GitHub Release publication |
-| `.github/workflows/flutter-web-deploy.yml` | Zero-touch Flutter Web build, Cloudflare Pages deployment, exact-commit URL summary, and post-deployment health check |
+| `.github/workflows/vercel-deploy.yml` | Flutter source validation on pushes and automatic actual-Vercel HTTP/asset/SPA health checking on deployment-success callbacks |
 
 The workflows use `actions/checkout@v7`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`, `gitleaks/gitleaks-action@v3`, and `github/codeql-action@v4`, which target the Node.js 24 action runtime. These versions require an Actions runner at or above `v2.327.1`; GitHub-hosted runners satisfy this prerequisite. The warning-resolution cycle is recorded in [`docs/evidence/github-actions/2cc9e68.md`](docs/evidence/github-actions/2cc9e68.md), [`docs/evidence/github-actions/22ac002.md`](docs/evidence/github-actions/22ac002.md), and [`docs/evidence/github-actions/dcb438e.md`](docs/evidence/github-actions/dcb438e.md). Per the current execution policy, intermediate pushes are not workflow-wait checkpoints; the final Todo-list commit will wait for and inspect Flutter CI, Security, Build Matrix, and dependent artifact validation. A workflow existing or starting is not treated as verification.
 

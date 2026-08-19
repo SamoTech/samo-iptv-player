@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "tasks50_51_local_web_deployment_and_task55_hls_evidence_verified",
+  "last_verified_milestone": "tasks61_63_vercel_architecture_and_local_build_verified",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -11,7 +11,7 @@
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
     "linux": "build_verified_on_eb86386_runtime_device_release_unverified_linux_workflow_hardening_hosted_green",
-    "web": "release_bundle_drift_assets_headers_and_local_http_health_verified_bounded_chromium_persistence_and_media_kit_mp4_runtime_verified_hls_unresolved_public_deployment_blocked",
+    "web": "release_bundle_drift_assets_headers_local_http_health_and_vercel_build_script_verified_hls_unresolved_public_vercel_deployment_and_browser_runtime_pending",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
   "features": {
@@ -42,7 +42,7 @@
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
     "ci_cd": "verified_ef47d6e_flutter_ci_security_build_matrix_artifact_validation_green_product_runtime_device_release_and_task43_acceptance_open",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending",
-    "web_deployment": "verified_repository_workflow_headers_spa_fallback_local_build_and_http_health; cloudflare_project_and_public_url_blocked",
+    "web_deployment": "vercel_selected_native_git_integration_vercel_json_flutter_build_script_and_health_checker_local_verified; public_project_url_runtime_and_callback_health_pending; cloudflare_historical_superseded",
     "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_and_parser_boundary; end_to_end_hls_decode_and_native_runtime_unverified",
     "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary"
   },
@@ -116,7 +116,7 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "task43_flutter_format_analyze_72_tests_web_release_bootstrap_drift_assets_automation_json_artifact_script_and_diff_checks_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_current_one_file_audit_tasks50_51_local_verified_cloudflare_hls_native_and_final_parity_open",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_current_audit_requires_vercel_public_url_hls_native_and_final_parity_evidence",
     "remote_verification": "final_8f70f80_flutter_ci_32245914042_success_security_32245914066_success_build_matrix_32245913992_in_progress_linux_job_96046253215_artifact_validation_queued; prior_e9457dc_green_preserved",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
@@ -158,12 +158,15 @@
     "external_project_research": "docs/EXTERNAL_PROJECT_RESEARCH.md",
     "external_reference_browser_findings": "docs/evidence/external-reference-browser-findings.md",
     "linux_workflow_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_update_install_retry_process_group_kill_hosted_green_4bdefef_after_977ebbd_ca76e8a_9733dcc",
-    "task50_51_local_web_deployment": "docs/evidence/task50-51-local-deployment.md_passed_80_tests_web_release_required_assets_headers_local_http_health",
+    "task50_51_local_web_deployment": "docs/evidence/task50-51-local-deployment.md_passed_80_tests_web_release_required_assets_headers_local_http_health_historical_cloudflare_contract",
     "hls_compatibility_matrix": "docs/evidence/HLS_COMPATIBILITY_MATRIX.md_parser_fixture_boundary_external_sample_unresolved",
     "hls_platform_matrix": "docs/evidence/HLS_PLATFORM_MATRIX.md_web_mp4_verified_hls_unresolved_native_not_verified",
     "hls_final_findings": "docs/evidence/HLS_FINAL_FINDINGS.md_answers_required_questions_no_universal_hls_claim",
     "task55_56_hls_deterministic": "docs/evidence/task55-56-hls-deterministic.md_targeted_32_and_full_80_tests_passed",
-    "task54_diagnostics": "docs/evidence/task54-diagnostics.md_settings_panel_safe_state_and_80_tests_passed"
+    "task54_diagnostics": "docs/evidence/task54-diagnostics.md_settings_panel_safe_state_and_80_tests_passed",
+    "vercel_official_research": "docs/evidence/vercel-official-research.md_official_git_vercel_json_rewrites_and_cli_findings",
+    "vercel_local_configuration": "docs/WEB_DEPLOYMENT_DECISION.md_vercel.json_scripts/vercel_build.sh_scripts/validate_web_deployment.py_.github/workflows/vercel-deploy.yml_local_80_test_build_passed",
+    "cloudflare_historical": "docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml_preserved_superseded"
   },
   "blockers": [
     {
@@ -203,9 +206,16 @@
     },
     {
       "id": "CLOUDFLARE_PAGES_CONFIGURATION",
+      "severity": "historical_superseded",
+      "evidence": "The authoritative continuation supersedes Cloudflare Pages with Vercel; the prior workflow is preserved under docs/evidence/historical/cloudflare/.",
+      "required_action": "Do not use Cloudflare for the active deployment path.",
+      "automatable_after_prerequisite": false
+    },
+    {
+      "id": "VERCEL_PROJECT_AND_PUBLIC_DEPLOYMENT",
       "severity": "public_web_deployment_blocker",
-      "evidence": "Repository workflow and local health check are implemented, but no Cloudflare Pages project or configured GitHub Actions account/token/project values are available in the current session.",
-      "required_action": "Repository owner must configure CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN secrets plus CLOUDFLARE_PAGES_PROJECT variable, then permit the main-branch workflow to deploy.",
+      "evidence": "Vercel team access is available and no SamoTech project existed at inspection; the Git-linked project must be created and its first deployment must provide an actual HTTPS URL before public health/browser claims.",
+      "required_action": "Create or reuse the Git-linked Vercel project, trigger automatic main deployment, capture project/deployment identity, and run the actual URL health check.",
       "automatable_after_prerequisite": true
     }
   ]

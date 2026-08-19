@@ -1,0 +1,137 @@
+name: Flutter Web Development Deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: flutter-web-deployment-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.0'
+
+jobs:
+  deploy:
+    name: Build and deploy Web development preview
+    runs-on: ubuntu-latest
+    environment:
+      name: web-development
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - name: Check out exact commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Validate deployment configuration
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo 'Missing CLOUDFLARE_ACCOUNT_ID Actions secret.' >&2; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Missing CLOUDFLARE_API_TOKEN Actions secret.' >&2; exit 1; }
+          test -n "$CLOUDFLARE_PAGES_PROJECT" || { echo 'Missing CLOUDFLARE_PAGES_PROJECT repository variable.' >&2; exit 1; }
+          case "$CLOUDFLARE_PAGES_PROJECT" in
+            *[!A-Za-z0-9_-]*) echo 'CLOUDFLARE_PAGES_PROJECT contains unsupported characters.' >&2; exit 1 ;;
+          esac
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Validate formatting
+        run: test -z "$(flutter format --output=none --set-exit-if-changed lib test 2>&1)"
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build Web release
+        run: flutter build web --release
+
+      - name: Validate built Web assets and headers configuration
+        run: |
+          set -Eeuo pipefail
+          test -s build/web/index.html
+          test -s build/web/flutter_bootstrap.js
+          test -s build/web/main.dart.js
+          test -s build/web/sqlite3.wasm
+          test -s build/web/drift_worker.js
+          test -s build/web/_headers
+          test -s build/web/_redirects
+          grep -Fq 'Cross-Origin-Opener-Policy: same-origin' build/web/_headers
+          grep -Fq 'Cross-Origin-Embedder-Policy: require-corp' build/web/_headers
+          grep -Fq 'Content-Type: application/wasm' build/web/_headers
+
+      - name: Validate repository automation
+        run: python3 scripts/validate_repository_automation.py
+
+      - name: Validate deployment metadata
+        env:
+          BUILD_VERSION: ${{ github.ref_name }}
+        run: |
+          set -Eeuo pipefail
+          printf 'commit=%s\nworkflow_run=%s\nbuild_version=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$BUILD_VERSION" > deployment-metadata.txt
+          cat deployment-metadata.txt
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify public deployment
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          BUILD_VERSION: ${{ github.ref_name }}
+        run: |
+          set -Eeuo pipefail
+          test -n "$DEPLOYMENT_URL" || { echo 'Wrangler did not return a deployment URL.' >&2; exit 1; }
+          python3 scripts/validate_web_deployment.py "$DEPLOYMENT_URL" \
+            --commit "$GITHUB_SHA" \
+            --workflow-run "$GITHUB_RUN_ID" \
+            --build-version "$BUILD_VERSION" \
+            --output "web-deployment-${GITHUB_SHA}.json"
+
+      - name: Publish deployment summary
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          DEPLOYMENT_ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+        run: |
+          {
+            echo '## Web Development Preview'
+            echo
+            echo "- Commit: \\`$GITHUB_SHA\\`"
+            echo "- Workflow run: $GITHUB_RUN_ID"
+            echo "- Deployment URL: $DEPLOYMENT_URL"
+            if test -n "$DEPLOYMENT_ALIAS_URL"; then echo "- Alias URL: $DEPLOYMENT_ALIAS_URL"; fi
+            echo '- Status: HTTP/assets/header health check passed'
+            echo '- Boundary: development/test environment only; not a production release'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload deployment evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-deployment-${{ github.sha }}
+          path: |
+            deployment-metadata.txt
+            web-deployment-${{ github.sha }}.json

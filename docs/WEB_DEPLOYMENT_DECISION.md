@@ -1,54 +1,62 @@
 # Web Deployment Decision
 
-## Decision status
+## Current decision
 
-**Selected architecture:** GitHub Actions → Flutter Web release build → Cloudflare Pages Direct Upload through Wrangler.  
-**Purpose:** Development/test Web preview for remote phone-browser runtime feedback.  
-**Production status:** Not a production release, not a signed release, not a commercial IPTV service, and not final migration acceptance.
+**Selected platform:** Vercel
+**Purpose:** Public Flutter Web development/runtime environment for phone-browser testing and HLS investigation.
+**Deployment source:** GitHub repository `SamoTech/samo-iptv-player`.
+**Deployment mode:** Automatic Vercel Git integration on repository pushes.
+**Production release:** **NOT claimed.**
+**Final migration:** **NOT claimed.**
 
-## Why this architecture fits
+This Vercel decision supersedes the earlier Cloudflare Pages decision for the active deployment path. The previous Cloudflare configuration, workflow, local header contract, and evidence remain in the repository as historical evidence and are not silently deleted or rewritten.
 
-The deployment must be GitHub-driven, automatic on pushes to `main`, manually dispatchable, publicly reachable over HTTPS, able to serve Flutter’s SPA assets and Drift’s Web assets, and able to preserve `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. Cloudflare Pages supports a repository `_headers` file for custom response headers and Wrangler Direct Upload from GitHub Actions.[1] The workflow will deploy the exact checked-out commit, publish the Wrangler deployment URL in the workflow summary, and run a post-deployment HTTP check against the root, Flutter bootstrap, JavaScript, WASM, and Drift worker assets.
+## Architecture selection
 
-The repository currently has no configured GitHub Pages site, no Cloudflare project metadata, no Vercel or Netlify configuration, and no usable evidence that the required Cloudflare credentials/project variable are available. Therefore implementation can be prepared and validated locally, but successful deployment remains blocked until the repository receives the required external configuration through GitHub Actions secrets/variables. No URL is invented.
+The required runtime chain is:
 
-## Options evaluated
+> GitHub push → Vercel Git deployment → pinned Flutter Web build → Vercel static output → public HTTPS URL → health check → browser/HLS feedback loop.
 
-| Approach | Fit and tradeoffs | Cost | Setup complexity |
-|---|---|---:|---:|
-| Cloudflare Pages Direct Upload | Supports `_headers`, SPA/static assets, HTTPS Pages URLs, Wrangler GitHub Action, deployment URL output, and branch/preview deployments. Requires a Pages project plus `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and a project-name variable. | Provider plan dependent; no repository-side cost claim | Medium |
-| Vercel | Supports custom response headers and GitHub-driven deployments through Vercel configuration. Requires a Vercel project/token or external integration, neither of which is configured here. | Provider plan dependent; no repository-side cost claim | Medium |
-| GitHub Pages | Public repositories can deploy through a custom GitHub Actions workflow and GitHub Pages supports standard MIME types. However, the official documentation states that custom MIME types cannot be specified per repository, and the repository has no evidence that Pages can preserve the required COOP/COEP response headers. Under the authoritative specification, this cannot be the final Drift runtime host unless deployed header checks prove otherwise. | GitHub Actions is free for public repositories within applicable limits | Low for static hosting, unacceptable until headers are proven |
+The AI Team evaluated three routes:
 
-Cloudflare Pages is selected because it directly supports the required header configuration and the official CI path. Vercel remains a viable fallback if Cloudflare credentials/project setup is unavailable. GitHub Pages remains a lighter static-hosting comparison, but it is not selected for the final runtime because the required headers must be verified rather than assumed.
+| Approach | Fit and tradeoffs | Credential/setup boundary |
+|---|---|---|
+| Native Vercel Git integration with repository build script | Selected. Vercel automatically deploys GitHub pushes and provides preview/production deployment URLs. A repository-owned script installs the pinned Flutter SDK, runs formatting/analyzer/tests, builds Web, and emits `build/web`; `vercel.json` declares the output, headers, and SPA rewrite. | Requires Vercel Git access to the repository and a linked Vercel project; no Vercel token is stored in GitHub source or repository secrets. |
+| GitHub Actions → Vercel CLI prebuilt deployment | Viable fallback. GitHub Actions can run `vercel build` and `vercel deploy --prebuilt`, which gives CI control over build/test and deployment. | Requires owner-configured `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` GitHub secrets. Current GitHub API access cannot enumerate Actions secret names (HTTP 403), so this is not the primary route. |
+| Hybrid Git integration plus CLI deployment | Unnecessary duplication for this development runtime. It would create competing deploy triggers and two sources of deployment truth. | Rejected unless native Vercel Git cannot build the pinned Flutter source. |
 
-## Required external prerequisites
+Native Vercel Git integration is selected because it satisfies automatic GitHub synchronization without depending on inaccessible GitHub Actions secret metadata. The repository still retains GitHub Actions validation for formatting, analyzer, tests, Web asset checks, governance, and security boundaries. The deployment itself remains Vercel-owned and automatic.
 
-An owner or repository administrator must create a Cloudflare Pages project, record its project name in the repository variable `CLOUDFLARE_PAGES_PROJECT`, and add the following GitHub Actions secrets without placing them in source files:
+## Vercel build contract
 
-| Name | Purpose |
-|---|---|
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account identifier used by Wrangler |
-| `CLOUDFLARE_API_TOKEN` | Scoped Cloudflare API token with Pages Edit permission |
-| `CLOUDFLARE_PAGES_PROJECT` | Repository variable naming the existing Pages project |
+The repository root contains `vercel.json` and `scripts/vercel_build.sh`. The Vercel build script downloads the pinned Flutter 3.47.0 Linux SDK into a build cache when absent, runs `flutter pub get`, formatting validation, analyzer, the complete test suite, and `flutter build web --release`. It validates `index.html`, Flutter bootstrap, `main.dart.js`, `sqlite3.wasm`, `drift_worker.js`, and the Vercel configuration before Vercel serves `build/web`.
 
-The official Cloudflare guide documents the Pages Edit token permission and the account/project parameters for `wrangler pages deploy`.[1] The workflow deliberately fails with a clear configuration error when these values are unavailable; it does not print secrets and does not fabricate deployment success.
+The Vercel configuration uses a custom build command and output directory rather than assuming Flutter is a first-class Vercel framework preset. The configuration supplies COOP, COEP, nosniff, referrer, frame-protection, and WASM MIME headers. It also supplies a catch-all `/index.html` rewrite for Flutter client-side navigation. Static asset requests are verified separately against the actual deployment because configuration files alone are not evidence.
 
-## Runtime and rollback behavior
+## Runtime and environment policy
 
-Every push to `main` runs the Web build and deployment workflow. `workflow_dispatch` supports a controlled redeployment of the checked-out branch. The deployment command uses the exact `GITHUB_SHA`; the health-check evidence records commit, workflow run, build version, URL, timestamp, HTTP status, required headers, assets, and limitations under `docs/evidence/web-deployment/<commit>.md` when deployment succeeds.
+The linked Vercel project is a **development/test runtime**. Preview deployments are appropriate for branch/testing work; the `main` branch deployment may be used as the public development URL only after the Vercel project’s production branch and deployment result are verified. Neither a Vercel deployment nor a `.vercel.app` URL is a commercial production release, signing result, store publication, or final migration acceptance.
 
-Cloudflare Pages retains deployment history and provides deployment URLs. Rollback is therefore a controlled redeployment of a previously verified commit through the same workflow; no manual artifact upload or modified local build is permitted. Until the first successful deployment has been verified, README must not contain a fabricated URL.
+The actual URL, deployment ID if available, commit SHA, workflow/project identity, HTTP status, assets, headers, SPA fallback, browser result, and limitations must be recorded under `docs/evidence/web-deployment/<commit>.md`. No URL may be invented or copied from an unrelated project.
 
-## Header and asset policy
+## Security boundary
 
-`web/_headers` applies COOP, COEP, `X-Content-Type-Options`, referrer policy, and frame protection to static responses, and explicitly declares `application/wasm` for `.wasm` assets. `web/_redirects` provides the Flutter SPA fallback. The deployed health checker verifies `/`, `/flutter_bootstrap.js`, `/main.dart.js`, `/sqlite3.wasm`, and `/drift_worker.js`, including status, content type, and response headers.
+No Vercel token, organization ID, project ID, provider credential, IPTV password, cookie, authorization header, signed URL, or private provider URL may be committed. Vercel hosting the Flutter application does not solve CORS for third-party HLS providers. No arbitrary IPTV proxy, credential-forwarding endpoint, or SSRF-prone stream proxy will be introduced. HLS remains an evidence investigation; media_kit remains the first backend and no fallback is added without a demonstrated compatibility gap.
 
-This deployment task does not close native runtime, physical-device smoke, profile-mode performance, universal HLS, signing, release, or final parity. It creates a development runtime environment for investigating those remaining boundaries.
+## Historical superseded decision
+
+The earlier Cloudflare Pages architecture is preserved in the repository history and in the prior evidence files. Its active status is now:
+
+> **SUPERSEDED BY VERCEL — historical only; do not use Cloudflare Pages, Wrangler, or CLOUDFLARE_* configuration for the active deployment path.**
+
+The historical Cloudflare workflow and files remain useful for auditability and are not evidence of a Vercel deployment.
 
 ## References
 
-[1]: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ "Cloudflare Pages Direct Upload with continuous integration"
-[2]: https://developers.cloudflare.com/pages/configuration/headers/ "Cloudflare Pages custom response headers"
-[3]: https://github.com/cloudflare/wrangler-action "Official Cloudflare Wrangler GitHub Action"
-[4]: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site "GitHub Pages site creation and MIME-type guidance"
+[1]: https://vercel.com/docs/git/vercel-for-github "Vercel for GitHub automatic deployments and deployment metadata"
+[2]: https://vercel.com/docs/project-configuration/vercel-json "Vercel static configuration: build command, output directory, headers, and rewrites"
+[3]: https://vercel.com/docs/routing/rewrites "Vercel rewrites"
+[4]: https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404 "Vercel SPA fallback and routing verification guidance"
+[5]: https://vercel.com/docs/cli/deploy "Vercel CLI deployment"
+[6]: https://docs.flutter.dev/deployment/web "Flutter Web release deployment guidance"
+[7]: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ "Historical Cloudflare Pages direct upload reference"

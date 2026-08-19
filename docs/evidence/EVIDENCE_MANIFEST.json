@@ -241,6 +241,21 @@
       "id": "task55-56-hls-deterministic",
       "path": "docs/evidence/task55-56-hls-deterministic.md",
       "status": "verified-targeted-32-and-full-80-tests-parser-mime-transport-header-boundary"
+    },
+    {
+      "id": "vercel-official-research",
+      "path": "docs/evidence/vercel-official-research.md",
+      "status": "verified-official-git-integration-vercel-json-rewrites-cli-and-flutter-build-boundary"
+    },
+    {
+      "id": "vercel-local-configuration",
+      "path": "docs/WEB_DEPLOYMENT_DECISION.md;vercel.json;scripts/vercel_build.sh;scripts/validate_web_deployment.py;.github/workflows/vercel-deploy.yml",
+      "status": "verified-local-80-tests-web-build-assets-headers-spa-config-and-health-checker-implementation"
+    },
+    {
+      "id": "cloudflare-historical-superseded",
+      "path": "docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml",
+      "status": "preserved-historical-superseded-by-vercel"
     }
   ]
 }
