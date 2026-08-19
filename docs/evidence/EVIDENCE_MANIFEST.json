@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "task42_details_checkpoint_hosted_verified_acceptance_open",
+  "updated_milestone": "task42_epg_checkpoint_hosted_verified_acceptance_open",
   "entries": [
     {
       "id": "phase-baseline",
@@ -100,6 +100,11 @@
     {
       "id": "github-actions-0f43d39",
       "path": "docs/evidence/github-actions/0f43d39.md",
+      "status": "verified-green-checkpoint"
+    },
+    {
+      "id": "github-actions-ce4169d",
+      "path": "docs/evidence/github-actions/ce4169d.md",
       "status": "verified-green-checkpoint"
     },
     {
