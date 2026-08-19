@@ -67,11 +67,11 @@
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
     "smart_import_local_quality": "58_tests_analyzer_web_release_bootstrap_workflow_validation_passed",
-    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md",
-    "smart_import_hosted_quality": "4d3968e_ci_security_build_matrix_artifact_validation_all_success",
+    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md_ee237bd.md",
+    "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success",
     "retry_local_gate": "json_workflow_shell_format_analyzer_58_tests_web_bootstrap_diff_all_passed",
     "hosted_failure_loop": "4d3968e_security_ci_build_matrix_artifact_validation_passed",
-    "remote_verification": "4d3968e_pushed_origin_main_workflow_runs_inspected_all_success"
+    "remote_verification": "ee237bd_pushed_origin_main_workflow_runs_inspected_all_success"
   },
   "blockers": [
     {
