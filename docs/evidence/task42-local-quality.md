@@ -2,7 +2,7 @@
 
 ## Implemented in this increment
 
-The existing catalogue application layer now carries provider-scoped categories, channels, movies, series, seasons, episodes, and EPG state. Catalogue loads use the Task 41 provider-generation guard whenever an active provider exists, while preserving direct application fixture compatibility when no provider is active. The responsive shell now triggers real adapter-backed Live TV, category, Movies, and Series loads after an active provider is available.
+The existing catalogue application layer now carries provider-scoped categories, channels, movies, series, seasons, episodes, and EPG state. Live TV, Movies, and Series surfaces expose category dropdowns that reload the active provider through the adapter with a selected category or the all-categories state. Catalogue loads use the Task 41 provider-generation guard whenever an active provider exists, while preserving direct application fixture compatibility when no provider is active. The responsive shell now triggers real adapter-backed Live TV, category, Movies, and Series loads after an active provider is available.
 
 Canonical Movie details and Series details dialogs are now reachable from catalogue rows. Series details loads seasons and episodes through the existing guarded catalogue controller and renders explicit provider-returned empty/error states. The EPG destination now consumes provider-backed EPG entries for the first loaded active-provider channel through the existing adapter boundary; no programme data is manufactured.
 
@@ -24,4 +24,4 @@ A new `LibraryApplicationService` and Riverpod controllers now use the existing 
 
 ## Remaining Task 42 acceptance work
 
-Task 42 is **not yet complete**. Remaining work includes richer categories UI/filtering, provider-backed EPG refresh/cache and multi-channel context, episode playback-boundary dispatch, complete persistence reload tests on the Drift adapter, explicit retry/error/unsupported-capability states for every catalogue surface, richer history/resume integration with playback events, and the final security/architecture/documentation/hosted gate. Playback runtime, Web persistence runtime, device, release, and final parity remain outside this milestone and must not be claimed.
+Task 42 is **not yet complete**. Remaining work includes richer category sorting/pagination, provider-backed EPG refresh/cache and multi-channel context, episode playback-boundary dispatch, complete persistence reload tests on the Drift adapter, explicit retry/error/unsupported-capability states for every catalogue surface, richer history/resume integration with playback events, and the final security/architecture/documentation/hosted gate. Playback runtime, Web persistence runtime, device, release, and final parity remain outside this milestone and must not be claimed.

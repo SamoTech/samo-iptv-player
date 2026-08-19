@@ -29,6 +29,7 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
   IptvDestination _destination = IptvDestination.liveTv;
   String? _requestedProviderId;
   final Set<IptvDestination> _requestedLoads = {};
+  String? _selectedCategoryId;
 
   @override
   Widget build(BuildContext context) {
@@ -142,6 +143,13 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
         return _catalogPage(
           context,
           title: 'Live TV',
+          categories: catalogState.categories,
+          selectedCategoryId: _selectedCategoryId,
+          onCategorySelected: (categoryId) => _selectCategory(
+            providerState.activeProviderId!,
+            IptvDestination.liveTv,
+            categoryId,
+          ),
           query: catalogState.query,
           onSearch: ref.read(catalogControllerProvider.notifier).search,
           children: [
@@ -165,6 +173,13 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
         return _catalogPage(
           context,
           title: 'Movies',
+          categories: catalogState.categories,
+          selectedCategoryId: _selectedCategoryId,
+          onCategorySelected: (categoryId) => _selectCategory(
+            providerState.activeProviderId!,
+            IptvDestination.movies,
+            categoryId,
+          ),
           query: catalogState.query,
           onSearch: ref.read(catalogControllerProvider.notifier).search,
           children: [
@@ -189,6 +204,13 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
         return _catalogPage(
           context,
           title: 'Series',
+          categories: catalogState.categories,
+          selectedCategoryId: _selectedCategoryId,
+          onCategorySelected: (categoryId) => _selectCategory(
+            providerState.activeProviderId!,
+            IptvDestination.series,
+            categoryId,
+          ),
           query: catalogState.query,
           onSearch: ref.read(catalogControllerProvider.notifier).search,
           children: [
@@ -295,11 +317,40 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
     );
   }
 
+  Future<void> _selectCategory(
+    String providerId,
+    IptvDestination destination,
+    String? categoryId,
+  ) async {
+    setState(() => _selectedCategoryId = categoryId);
+    try {
+      final controller = ref.read(catalogControllerProvider.notifier);
+      switch (destination) {
+        case IptvDestination.liveTv:
+          await controller.loadLive(providerId, categoryId: categoryId);
+        case IptvDestination.movies:
+          await controller.loadMovies(providerId, categoryId: categoryId);
+        case IptvDestination.series:
+          await controller.loadSeries(providerId, categoryId: categoryId);
+        case IptvDestination.epg:
+        case IptvDestination.favorites:
+        case IptvDestination.history:
+        case IptvDestination.settings:
+          break;
+      }
+    } on AppFailure {
+      // The catalogue controller exposes the typed failure state.
+    }
+  }
+
   Widget _catalogPage(
     BuildContext context, {
     required String title,
     required List<Widget> children,
     required String empty,
+    List<Category> categories = const [],
+    String? selectedCategoryId,
+    ValueChanged<String?>? onCategorySelected,
     String query = '',
     ValueChanged<String>? onSearch,
   }) {
@@ -307,6 +358,26 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
       padding: const EdgeInsets.all(24),
       children: [
         Text(title, style: Theme.of(context).textTheme.headlineMedium),
+        if (categories.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          DropdownButton<String?>(
+            value: selectedCategoryId,
+            isExpanded: true,
+            hint: const Text('All categories'),
+            items: [
+              const DropdownMenuItem<String?>(
+                value: null,
+                child: Text('All categories'),
+              ),
+              for (final category in categories)
+                DropdownMenuItem<String?>(
+                  value: category.id,
+                  child: Text(category.name),
+                ),
+            ],
+            onChanged: onCategorySelected,
+          ),
+        ],
         if (onSearch != null) ...[
           const SizedBox(height: 16),
           TextField(
