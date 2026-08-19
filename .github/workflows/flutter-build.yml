@@ -90,7 +90,12 @@ jobs:
             echo "APT update attempt ${attempt} failed; retrying once for transient hosted-mirror failures."
             sleep 5
           done
-          test "$updated" -eq 1
+          if test "$updated" -ne 1; then
+            echo 'APT index refresh did not complete; checking whether the hosted runner has resolvable cached candidates before continuing.'
+            for package in "${packages[@]}"; do
+              apt-cache show "$package" >/dev/null
+            done
+          fi
           installed=0
           for attempt in 1 2; do
             echo "Installing Linux desktop dependencies (attempt ${attempt}/2)."
