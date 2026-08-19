@@ -109,6 +109,10 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           case IptvDestination.liveTv:
             await controller.loadCategories(providerId);
             await controller.loadLive(providerId);
+            final channels = ref.read(catalogControllerProvider).channels;
+            if (channels.isNotEmpty) {
+              await controller.loadEpg(providerId, channels.first.id);
+            }
           case IptvDestination.movies:
             await controller.loadMovies(providerId);
           case IptvDestination.series:
@@ -206,7 +210,8 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           empty: 'Register a provider to load Series.',
         );
       case IptvDestination.epg:
-        final entries = ref.watch(epgControllerProvider).entries;
+        _ensureCatalogueLoaded(providerState, IptvDestination.liveTv);
+        final entries = catalogState.epg;
         return _catalogPage(
           context,
           title: 'EPG',
@@ -218,7 +223,9 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                 subtitle: Text('${entry.startsAt} – ${entry.endsAt}'),
               ),
           ],
-          empty: 'Load an authorized local XMLTV source to show EPG entries.',
+          empty: providerState.activeProviderId == null
+              ? 'Activate a provider to load EPG entries.'
+              : 'The active provider returned no EPG entries for the loaded channel.',
         );
       case IptvDestination.favorites:
         _ensureLibraryLoaded(providerState, IptvDestination.favorites);
