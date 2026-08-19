@@ -24,6 +24,8 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   late final VideoController _videoController;
   late final MediaKitPlaybackEngine _engine;
   late final PlaybackController _playback;
+  late final AppLifecycleListener _lifecycleListener;
+  var _disposed = false;
   AppFailure? _error;
 
   @override
@@ -41,6 +43,12 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
         }
       },
     );
+    _lifecycleListener = AppLifecycleListener(
+      onInactive: _pauseForLifecycle,
+      onHide: _pauseForLifecycle,
+      onPause: _pauseForLifecycle,
+      onDetach: _pauseForLifecycle,
+    );
     unawaited(_openAndPlay());
   }
 
@@ -53,8 +61,15 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     }
   }
 
+  void _pauseForLifecycle() {
+    if (_disposed) return;
+    unawaited(_run(_playback.pause));
+  }
+
   @override
   void dispose() {
+    _disposed = true;
+    _lifecycleListener.dispose();
     unawaited(_playback.dispose());
     super.dispose();
   }

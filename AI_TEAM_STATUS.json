@@ -3,8 +3,8 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Phase 6 return to last green state and runtime product execution with permanent hosted-gate enforcement",
   "status": "in_progress",
-  "current_milestone": "task43_web_runtime_persistence_and_controlled_playback_local_gate",
-  "current_task": "TASK44_LIFECYCLE_DEVICE_SMOKE_AND_PERFORMANCE_VALIDATION",
+  "current_milestone": "task44_lifecycle_device_smoke_and_performance_local_gate",
+  "current_task": "TASK47_FINAL_PARITY_CLOSURE_AND_ONE_FILE_AUDIT",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -58,6 +58,7 @@
     "phase6_linux_devops": "done_eb86386_hosted_linux_dependency_hardening_green",
     "task42_execution_plan": "done_docs/evidence/task42-execution-plan.md_catalogue_library_epg_details_categories_epg_and_resume_integration",
     "task43_runtime_web_persistence": "done_docs/evidence/task43-local-quality.md_docs/evidence/task43-browser-findings.md_controlled_web_playback_and_drift_reload_verified_native_and_universal_hls_pending",
+    "task44_lifecycle_device_performance": "done_docs/evidence/task44-local-quality.md_docs/evidence/DEVICE_SMOKE_MATRIX.md_lifecycle_pause_dispose_implemented_native_device_and_profile_performance_not_tested",
     "phase6_external_research": "done_read_only_full_inventory_focused_code_issue_license_dependency_security_review_and_readme_acknowledgement"
   },
   "evidence": {
@@ -72,6 +73,7 @@
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
     "task42_local_quality": "docs/evidence/task42-local-quality.md_71_tests_analyzer_web_release_bootstrap_automation_json_artifact_script_and_diff_check_passed",
     "task43_local_quality": "docs/evidence/task43-local-quality.md_72_tests_drift_assets_browser_persistence_controlled_web_playback_and_iptv_org_validation",
+    "task44_local_quality": "docs/evidence/task44-local-quality.md_lifecycle_capability_audit_web_measurements_and_explicit_native_not_tested_statuses",
     "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md_ee237bd.md_2cc9e68.md_22ac002.md_dcb438e.md_8f0b790.md_059acb6.md_eb86386.md",
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "retry_local_gate": "json_workflow_shell_format_analyzer_62_tests_web_bootstrap_diff_all_passed",
