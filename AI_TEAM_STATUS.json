@@ -55,7 +55,7 @@
     "task_17_iptv_ui": "in_progress_responsive_shell_smart_import_wired_provider_manager_ui_pending",
     "task_18_document_governance": "in_progress_initial_controls_created",
     "task_19_ci_release": "in_progress_dcb438e_flutter_ci_security_build_matrix_all_green_8f0b790_cancelled_linux_stall_phase6_hardening_local_verified_hosted_pending",
-    "phase6_linux_devops": "in_progress_inspected_8f0b790_stall_hardened_timeout_noninteractive_diagnostics_package_verification_local_static_gate_passed"
+    "phase6_linux_devops": "in_progress_8f0b790_stall_inspected_059acb6_hosted_linux_package_verification_failed_dpkg_format_repaired_local_hosted_retry_pending"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -68,7 +68,7 @@
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
     "smart_import_local_quality": "62_tests_analyzer_web_release_bootstrap_workflow_validation_json_and_diff_check_passed",
-    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md_ee237bd.md_2cc9e68.md_22ac002.md_dcb438e.md",
+    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md_ee237bd.md_2cc9e68.md_22ac002.md_dcb438e.md_8f0b790.md_059acb6.md",
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "retry_local_gate": "json_workflow_shell_format_analyzer_62_tests_web_bootstrap_diff_all_passed",
     "hosted_failure_loop": "4d3968e_security_ci_build_matrix_artifact_validation_passed",
@@ -79,7 +79,7 @@
       "id": "LINUX_HOSTED_DEPENDENCY_STALL",
       "status": "active",
       "reason": "Build Matrix run 32217128522 for 8f0b790 stalled in Install Linux desktop dependencies and was cancelled; Linux and dependent artifact validation did not reach a terminal success.",
-      "continuation": "Run the locally validated bounded apt/diagnostic workflow hardening through the hosted gate and retain the cancelled run as historical evidence."
+      "continuation": "Repair the dpkg-query format failure from 059acb6, then run the complete hosted gate and retain both cancelled and failed historical evidence."
     },
     {
       "id": "SMART_IMPORT_RUNTIME_BOUNDARIES",

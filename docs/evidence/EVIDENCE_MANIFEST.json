@@ -33,6 +33,16 @@
       "status": "cancelled-not-green"
     },
     {
+      "id": "linux-hardening-failed-059acb6",
+      "path": "docs/evidence/github-actions/059acb6.md",
+      "status": "failed-repair-required"
+    },
+    {
+      "id": "phase6-linux-research",
+      "path": "docs/evidence/phase6-linux-research.md",
+      "status": "official-and-trusted-sources-recorded"
+    },
+    {
       "id": "provider-management-local-quality",
       "path": "docs/evidence/provider-management-local-quality.md",
       "status": "verified"

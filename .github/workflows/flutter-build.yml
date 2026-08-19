@@ -83,7 +83,7 @@ jobs:
           timeout 8m sudo apt-get update -y "${apt_options[@]}"
           timeout 8m sudo apt-get install -y --no-install-recommends "${apt_options[@]}" "${packages[@]}"
           for package in "${packages[@]}"; do
-            dpkg-query -W -f='${Status}\\n' "$package" | grep -Fxq 'install ok installed'
+            dpkg-query -W -f='${Status}\n' "$package" | grep -Fxq 'install ok installed'
           done
           echo 'Linux desktop dependencies verified as installed.'
       - name: Set up Flutter

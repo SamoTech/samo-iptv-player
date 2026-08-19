@@ -130,7 +130,8 @@
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "android_sdk_setup_research": "docs/evidence/android-sdk-setup-research.txt",
     "phase6_execution_plan": "docs/PHASE6_EXECUTION_PLAN.md",
-    "linux_workflow_local_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_passed_static_validation"
+    "github_actions_059acb6": "docs/evidence/github-actions/059acb6.md",
+    "linux_workflow_local_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_passed_static_validation; 059acb6_hosted_package_verification_failure_repaired_local"
   },
   "blockers": [
     {
