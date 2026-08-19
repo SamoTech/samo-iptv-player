@@ -13,15 +13,15 @@ This repository is the active Flutter migration target. The original Python impl
 | Flutter toolchain | Flutter 3.47.0 stable / Dart 3.13.0 |
 | Generated targets | Android, iOS, Windows, macOS, Linux, Web |
 | Architecture | Feature-first Clean Architecture with Riverpod state/dependency management |
-| Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, provider-scoped catalogue loads, library/history controllers, local search, persistence hooks, and stale-result guards verified in synthetic tests |
+| Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, provider-scoped catalogue loads, category filtering, details navigation, library/history controllers, local search, typed playback-history persistence hooks, and stale-result guards verified in synthetic tests |
 | IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
 | Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
 | Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
-| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, favorite toggles, and provider-scoped library/history surfaces are integrated; details, full EPG refresh/cache, and player surface remain incomplete |
-| Verified locally | Formatting, `flutter analyze`, 70 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks pass for the current Task 42 increment; see `docs/evidence/task42-local-quality.md` |
-| Hosted CI state | Task 41 hosted-green evidence is recorded at `e9457dc`; Task 42 current application changes are locally verified and hosted code gating remains pending |
+| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, category filters, movie/series details, favorite toggles, provider-scoped library/history surfaces, and provider-backed EPG current/next context are integrated; full EPG refresh/cache and player surface remain incomplete |
+| Verified locally | Formatting, `flutter analyze`, 71 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks pass for the a045334 Task 42 increment; see `docs/evidence/task42-local-quality.md` |
+| Hosted CI state | Task 41 hosted-green evidence is recorded at `e9457dc`; the a045334 Task 42 increment is locally verified, and hosted workflow inspection is intentionally reserved for the final Todo-list commit |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Task 42 details/deep navigation, full EPG refresh/cache/context, complete playback-event history/resume integration, real playback runtime, Web persistence runtime, mobile/desktop/Web lifecycle, device smoke, performance, parity, signing, and release |
+| Not yet complete | Task 43 controlled playback runtime and Web persistence assets/browser verification, Task 44 lifecycle/device/performance evidence, final parity closure, signing, and release; media_kit runtime remains compile-only until controlled fixtures are available |
 
 ## Core protocols and boundaries
 
@@ -37,7 +37,7 @@ The project preserves protocol-specific behavior rather than reducing providers 
 
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`. Task 42 currently integrates provider-backed catalogue loading, provider-scoped favorites/history, favorite toggles, and timezone-safe EPG current/next selection; details, full EPG cache/refresh, playback-event resume, runtime playback, Web persistence runtime, device, release, and final parity remain open.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`, and Task 42 is locally closed at `a045334` with provider-backed catalogue loading, category filters, movie/series details, provider-scoped favorites/history, typed playback-history sink events, favorite toggles, and timezone-safe EPG current/next selection. Task 43 remains responsible for controlled runtime playback and Web persistence verification; device, lifecycle, performance, release, and final parity remain open.
 
 ## CI/CD and hosted verification
 
@@ -50,7 +50,7 @@ The repository contains four workflows:
 | `.github/workflows/flutter-build.yml` | Android, Web, Linux, Windows, macOS, and unsigned iOS hosted builds |
 | `.github/workflows/flutter-release.yml` | Version gate, reusable build, artifact validation, checksums, release manifest, and conditional GitHub Release publication |
 
-The workflows use `actions/checkout@v7`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`, `gitleaks/gitleaks-action@v3`, and `github/codeql-action@v4`, which target the Node.js 24 action runtime. These versions require an Actions runner at or above `v2.327.1`; GitHub-hosted runners satisfy this prerequisite. The warning-resolution cycle is recorded in [`docs/evidence/github-actions/2cc9e68.md`](docs/evidence/github-actions/2cc9e68.md), [`docs/evidence/github-actions/22ac002.md`](docs/evidence/github-actions/22ac002.md), and [`docs/evidence/github-actions/dcb438e.md`](docs/evidence/github-actions/dcb438e.md). Every pushed milestone must wait for GitHub Actions, inspect all required jobs, record results under [`docs/evidence/github-actions/`](docs/evidence/github-actions/), fix failures, push again, and rerun the workflows. A workflow existing or starting is not treated as verification.
+The workflows use `actions/checkout@v7`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`, `gitleaks/gitleaks-action@v3`, and `github/codeql-action@v4`, which target the Node.js 24 action runtime. These versions require an Actions runner at or above `v2.327.1`; GitHub-hosted runners satisfy this prerequisite. The warning-resolution cycle is recorded in [`docs/evidence/github-actions/2cc9e68.md`](docs/evidence/github-actions/2cc9e68.md), [`docs/evidence/github-actions/22ac002.md`](docs/evidence/github-actions/22ac002.md), and [`docs/evidence/github-actions/dcb438e.md`](docs/evidence/github-actions/dcb438e.md). Per the current execution policy, intermediate pushes are not workflow-wait checkpoints; the final Todo-list commit will wait for and inspect Flutter CI, Security, Build Matrix, and dependent artifact validation. A workflow existing or starting is not treated as verification.
 
 ## Local verification
 
