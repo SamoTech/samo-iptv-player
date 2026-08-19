@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "in_progress",
-  "last_verified_milestone": "protocol_aware_models_provider_resolution_health_diagnostics_local_91_tests_web_build_verified_runtime_frame_evidence_pending",
+  "status": "in_progress_protocol_aware_playback_runtime_evidence_pending",
+  "last_verified_milestone": "protocol_aware_phase_final_audit_local_gate_pass_runtime_frame_evidence_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -119,7 +119,7 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "task43_flutter_format_analyze_72_tests_web_release_bootstrap_drift_assets_automation_json_artifact_script_and_diff_checks_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_final_d65a70f_hosted_gate_audit_complete_overall_migration_in_progress",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md",
     "remote_verification": "d65a70f_final_todo_checkpoint_six_github_records_success_vercel_dpl_3SXFrjNWjHDcBktn94GB3QLpjwmD_ready_http_health_pass_browser_startup_shell_recorded",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",

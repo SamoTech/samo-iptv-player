@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "protocol_aware_reconciliation_local_gate_pass_runtime_frame_evidence_pending",
+  "updated_milestone": "protocol_aware_final_one_file_audit_written_local_gate_pass_hosted_final_inspection_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -300,7 +300,7 @@
     {
       "id": "final-one-file-audit-d65a70f",
       "path": "docs/FINAL_AUDIT_REPORT.md",
-      "status": "complete-task75-audit-overall-migration-in-progress-exact-blockers-recorded"
+      "status": "protocol-aware-final-one-file-audit-local-gate-pass-hosted-final-inspection-pending"
     },
     {
       "id": "protocol-audit",

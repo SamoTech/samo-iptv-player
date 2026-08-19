@@ -2,9 +2,9 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "in_progress_protocol_aware_phase",
-  "current_milestone": "protocol_aware_playback_models_provider_resolution_health_diagnostics_verified_runtime_evidence_pending",
-  "current_task": "P06_media_kit_runtime_verification_and_P07_P08_decoded_frame_acceptance",
+  "status": "final_audit_recorded_overall_migration_in_progress",
+  "current_milestone": "protocol_aware_phase_final_audit_recorded",
+  "current_task": "P24_final_one_file_audit_complete_runtime_evidence_pending",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -90,7 +90,8 @@
     "P17": "DONE_native_matrix_boundaries",
     "P18": "DONE_health_diagnostics",
     "P19": "IN_PROGRESS_deterministic_fixtures",
-    "P20": "IN_PROGRESS_protocol_tests_decoded_frame_pending"
+    "P20": "IN_PROGRESS_protocol_tests_decoded_frame_pending",
+    "P24": "DONE_final_one_file_audit"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -101,7 +102,7 @@
     "web_release_build": "passed_non_empty_build_web_with_drift_wasm_worker_player_surface_and_deployment_assets",
     "diff_check": "passed",
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_final_d65a70f_hosted_gate_audit_complete_overall_migration_in_progress",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md",
     "task42_local_quality": "docs/evidence/task42-local-quality.md_71_tests_analyzer_web_release_bootstrap_automation_json_artifact_script_and_diff_check_passed",
     "task43_local_quality": "docs/evidence/task43-local-quality.md_72_tests_drift_assets_browser_persistence_controlled_web_playback_and_iptv_org_validation",
     "task44_local_quality": "docs/evidence/task44-local-quality.md_lifecycle_capability_audit_web_measurements_and_explicit_native_not_tested_statuses",

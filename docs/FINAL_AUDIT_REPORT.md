@@ -1,178 +1,171 @@
 # SamoTech IPTV Player Flutter Migration
-## Final One-File Audit Report — Vercel Deployment and HLS Continuation
+## Final One-File Audit Report — Protocol-Aware Playback Phase
 
 **Repository:** [`SamoTech/samo-iptv-player`](https://github.com/SamoTech/samo-iptv-player)
-**Audited hosted checkpoint:** `d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a` (`chore(todo): prepare final hosted verification checkpoint`)
+
+**Authoritative specification:** `/home/ubuntu/upload/pasted_content.txt`, re-read in full before this phase.
+
+**Implementation checkpoint:** `0760ad5` (`feat(playback): add protocol-aware stream resolution and evidence`). The final audit commit is the Git commit that adds this report; Git history is authoritative for its exact SHA.
+
 **Audit date:** 2026-08-19 UTC
-**Active Web architecture:** Vercel Git integration with repository-owned Flutter build and health validation
+
+**Active Web architecture:** Vercel Git integration with repository-owned Flutter build and health validation.
+
 **Verified development URL:** [`https://samo-iptv-player.vercel.app`](https://samo-iptv-player.vercel.app)
-**Final status:** **IN PROGRESS — not a commercial production release, not migration-complete, and no universal HLS claim**
+
+**Overall status:** **IN PROGRESS — protocol-aware architecture implemented and locally verified; decoded-frame acceptance, native runtime/device evidence, performance, signing, release, and universal HLS support remain unverified.**
 
 ## Executive conclusion
 
-The repository contains a genuine Flutter application targeting Android, iOS, Windows, macOS, Linux, and Web. Earlier migration work remains preserved, including canonical domain models, provider-scoped catalogue/library integration, Drift Web assets, lifecycle-aware playback disposal, controlled Web MP4 playback, deterministic IPTV protocol tests, external iptv-org sample classification, and read-only research acknowledgements for Kiddac EStalker/XStreamity and IPTVnator.
+The repository now contains a protocol-aware playback architecture that preserves the existing IPTV core while separating provider/control-plane protocols from actual media protocols. The implemented flow is:
 
-The active Web deployment path is now **Vercel**, superseding the earlier Cloudflare design while preserving Cloudflare files as historical evidence. Vercel project `samo-iptv-player` (`prj_jMUCikOT9Y5ybBPNfzfljt0xCydY`) is Git-linked to `SamoTech/samo-iptv-player`. The final checkpoint deployment `dpl_3SXFrjNWjHDcBktn94GB3QLpjwmD` reached `READY`; the public HTTP/static/SPA health checker returned `PASS`; the final checkpoint browser showed the Flutter shell; and the final hosted GitHub gate completed successfully.
+> **ProviderAdapter → StreamResolver → ResolvedStream → StreamProtocolDetector → PlaybackCapabilityResolver → PlaybackBackendSelector → PlaybackEngine → PlaybackController → VideoSurface/AudioOutput**
 
-The migration must nevertheless remain **IN PROGRESS**. Drift reload persistence was not proven through a provider create/load/reload cycle. HLS parser, MIME, transport, and synthetic fixture evidence is not application decoded-frame evidence. Web HLS end-to-end decoding, public HLS root-cause isolation, native runtime/device testing, signing, and commercial release acceptance remain open.
+M3U is treated as a playlist/container, not as HLS. Xtream and MAG/Stalker remain provider/control-plane protocols; the actual resolved stream is classified independently. M3U, Xtream, and bounded MAG/Stalker flows now attach canonical `ResolvedStream` metadata before the existing media_kit playback boundary. User-Agent and Referer metadata remain limited to safe transport fields. Raw passwords, tokens, MAC identities, cookies, signed URLs, and credential-bearing URI user-info are not stored in `ResolvedStream` or emitted by its diagnostic representation.
 
-> **BUILD VERIFIED ≠ RUNTIME VERIFIED ≠ DEVICE VERIFIED ≠ RELEASE VERIFIED.**
+The implementation is evidence-bounded. The capability resolver selects media_kit as the primary candidate where it is an evidence-backed candidate, returns `PARTIAL` or `NOT_VERIFIED` where runtime proof is incomplete, and returns no backend for Web RTSP, RTMP, RTP, UDP, and SRT. The Web result for those protocols is an explicit unavailable-platform outcome, not a generic playback failure. No IPTV proxy, credential-forwarding proxy, SSRF-prone stream proxy, open CORS relay, or speculative fallback backend was added.
+
+The new deterministic local MPEG-TS fixture passed FFmpeg/ffprobe and localhost `video/mp2t` transport checks. The controlled HLS fixture retains its prior manifest/segment transport evidence. Neither path produced a new application decoded-frame observation in this sandbox. A prior controlled Web MP4 fixture remains the bounded `VERIFIED` baseline. Therefore the project does not claim universal HLS, MPEG-TS application playback, native protocol playback, or commercial release readiness.
+
+> **BUILD VERIFIED ≠ RUNTIME VERIFIED ≠ DEVICE VERIFIED ≠ DECODED-FRAME VERIFIED ≠ RELEASE VERIFIED.**
 
 ## 1. Required workflow and specification interpretation
 
-The requested workflow was followed: **READ → PLAN → EXECUTE → VERIFY → FIX → RE-VERIFY → AUDIT → 1 FILE REPORT**. The attached authoritative specification was read completely, converted into dependency-ordered Tasks 61–75, and executed sequentially wherever the environment and authorization boundary allowed. Existing Tasks 1–60 and their evidence were preserved.
+The requested workflow was followed for this continuation: **READ → PLAN → EXECUTE → VERIFY → FIX → RE-VERIFY → AUDIT → 1 FILE REPORT**. The full authoritative specification and its closing first-execution constraints were re-read. The original Python/PySide6/libVLC implementation and the restored Flutter checkout were audited before code changes. The repository was restored from GitHub at the prior authoritative checkpoint `29bf7fe` before implementation began.
 
-The active specification requires zero-touch Git-driven public Web deployment, exact runtime evidence, COOP/COEP-compatible headers, a public-browser feedback loop, controlled HLS root-cause analysis, explicit Web/native separation, no invented URLs, no real IPTV credentials or unauthorized services, no generic proxy workaround, and no claim that buffering, HTTP 200, parser success, or an opened player equals decoded playback.
+The implementation preserved the existing IPTV core: M3U/M3U8 parsing, Xtream mappings and resolution, bounded MAG/Stalker handling, XMLTV/EPG, Live TV, VOD, Series, Favorites, History, provider management, Smart Import, and the existing `PlaybackEngine` abstraction. The external Kiddac EStalker, Kiddac XStreamity, and IPTVnator projects remain read-only references acknowledged in the README; no code was copied.
 
-## 2. Ordered task audit
+The specification’s security boundaries were retained. No real IPTV credentials or unauthorized services were used. External IPTV lists were not treated as universal playback proof. The project remains a development/test application and no public production release was created.
 
-| Tasks | Status | Evidence-backed result |
-|---:|---|---|
-| 1–47 | Prior evidence preserved | Flutter bootstrap, domain/application/infrastructure/presentation layers, provider/catalogue/library/EPG/favorites/history flows, CI/build governance, Smart Import, lifecycle, and prior platform/build evidence remain in the repository. Earlier platform runtime, device, signing, and release boundaries remain explicit. |
-| 48–51 | DONE at historical Cloudflare/local boundary | Repository/auth inspection, deployment preparation, local server header fix, 80-test Web gate, and local HTTP health evidence are preserved. Cloudflare is historical and no longer active. |
-| 52–53 | SUPERSEDED_BY_VERCEL | The original Cloudflare credential/project blocker is preserved as historical evidence. The active public deployment requirement was completed through the Vercel Git-linked path in Tasks 64–66. |
-| 54 | DONE | Safe Settings diagnostics panel and sanitized HLS diagnostic taxonomy are implemented; browser diagnostics rendered and the local suite passed 80 tests. Sensitive provider data is not exposed. |
-| 55 | DONE_WITH_BOUNDARY | HLS compatibility/platform/final findings matrices are complete. Deterministic parser and diagnostic boundaries are verified; application HLS decoded-frame and native runtime remain open. |
-| 56 | DONE | Deterministic M3U→M3U8 discovery, parser, MIME, transport error, and User-Agent/Referer metadata tests pass; full suite is 80 tests. |
-| 57–60 | OPEN/PREVIOUSLY BOUNDED | Controlled HLS runtime acceptance, ordered backend decision closure, phone-browser/runtime feedback, and final prior reconciliation remain open where their evidence was not available. Their current boundaries are incorporated into Tasks 67–75. |
-| 61 | DONE | Repository, Git state, Vercel access, existing deployment files, workflows, status metadata, and evidence inventory inspected. Vercel team and no-existing-project state recorded before project creation. |
-| 62 | DONE | Official Vercel Git integration, `vercel.json`, rewrite/header, CLI/build, and Flutter/static hosting guidance recorded in `docs/evidence/vercel-official-research.md`; native Git integration selected. |
-| 63 | DONE | `vercel.json`, `scripts/vercel_build.sh`, Vercel workflow, SPA rewrite, security headers, WASM MIME, and health checker implemented and locally verified. A hosted safe-directory failure and opaque assertion failure were fixed with evidence-backed iterations. |
-| 64 | DONE | Git-linked Vercel project created in the authenticated SamoTech team; automatic main deployment reached Ready. |
-| 65 | DONE | Final Vercel health returned `status: PASS`: HTTPS, HTML, Flutter bootstrap, `main.dart.js`, `sqlite3.wasm`, `drift_worker.js`, HLS/WASM MIME contract, COOP, COEP, nosniff, referrer, frame protection, and SPA route probes passed. |
-| 66 | DONE_WITH_BOUNDARY | Public browser startup, Live TV shell, Settings, Diagnostics, Provider Manager, and Smart Import rendering were observed without a fatal console exception. Smart Import text detection and credentialed provider creation were not claimed because the available text bridge did not update Flutter state and no credentials were used. |
-| 67 | BLOCKED_RUNTIME_INPUT | Deployed Drift assets are present, but provider create/load/reload persistence was not proven. No authorized provider credentials were available, and the public browser automation text bridge did not deliver the synthetic fixture into Flutter application state. |
-| 68 | PARTIAL_TRANSPORT_ONLY | A local synthetic H.264/AAC HLS fixture was generated, ffprobe-validated, served with explicit playlist/segment MIME and controlled CORS, and fetched successfully. Samo application demux/decode/decoded-frame evidence and native runtime evidence are absent. |
-| 69 | BLOCKED_AUTHORIZED_FIXTURE | Public HLS root-cause isolation across manifest, variant, segment, CORS, MIME, codec, MSE/media_kit, authentication, geo, and provider stages requires an authorized application fixture path. No generic proxy or unsupported fallback was added. |
-| 70 | DONE | Static security boundary passed: no tracked `.vercel`/`.env` files, no deployment secret values, no auth-bearing proxy patterns, required Vercel headers/rewrite valid, no credentials in diagnostics, and no unrestricted IPTV proxy. |
-| 71 | DONE_PRE_AUDIT | README, Vercel decision, Todo, migration status, AI-team status, evidence manifest, playback decision, HLS findings, deployment evidence, and browser evidence reconciled. This report is the reserved final audit artifact. |
-| 72 | DONE | README contains the actual verified development URL and deployment identity only after successful deployment; it makes no commercial production-release claim. |
-| 73 | DONE | Machine-readable and Markdown deployment evidence exists for the failed repair loop, successful 116f65a deployment, and final d65a70f hosted checkpoint. |
-| 74 | DONE | Final checkpoint d65a70f received six successful GitHub records, including Flutter CI, Security, Build Matrix/artifact validation, and three Vercel validation/health records. Final Vercel deployment reached Ready and final public health passed. |
-| 75 | DONE | This report is the final one-file audit. It records completed work, verification, changes, exact blockers, remaining actions, and final status without declaring unsupported completion. |
+## 2. Ordered protocol-aware task audit
+
+| Task | Status | Evidence-backed result |
+|---|---|---|
+| P01 | DONE | Original Python/PySide6/libVLC and current Flutter provider/media paths were audited. Findings are in `build/PROTOCOL_AUDIT_FINDINGS.md`; the required matrix is `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`. |
+| P02 | DONE | Canonical `ResolvedStream` was added to `lib/domain/models.dart` with URI, media protocol/container, stream type, provider/content identity, safe transport metadata, optional track/auth/capability fields, and security classification. Credential-bearing URI rejection and redaction tests pass. |
+| P03 | DONE | `StreamProtocol` and `StreamProtocolDetector` classify HTTP, HTTPS, HLS/M3U8, MPEG-TS, RTSP, RTMP, RTP, UDP, SRT, and M3U list/container semantics. Common progressive containers are classified from trusted URI hints. |
+| P04 | DONE | `PlaybackCapabilities` records protocol/platform/backend/status and media capability fields. Statuses are evidence-backed and do not infer runtime support from method existence. Official research is saved in `docs/evidence/media-kit-official-research.md`. |
+| P05 | DONE | `PlaybackBackendResolver` and `PlaybackBackendSelector` return typed backend selections. Web special transports return `UNSUPPORTED` with no backend; native special transports remain `NOT_VERIFIED`; HLS is `PARTIAL` until an application frame is observed; only the controlled Web MP4 path is `VERIFIED`. |
+| P06 | IN PROGRESS | media_kit remains the primary candidate. Official package/browser/platform research and API inspection are complete, but target-specific decoded-frame evidence is incomplete for the new protocol rows. |
+| P07 | NOT VERIFIED | HLS parser, manifest, variant, segment, MIME, and local transport evidence exist. A new application HLS decoded frame was not observed, so end-to-end HLS acceptance remains open. |
+| P08 | PARTIAL | Direct MPEG-TS generation, ffprobe validation, localhost HTTP transport, `video/mp2t`, status 200, and non-empty bytes pass. Flutter/media_kit application decoded-frame evidence is absent. |
+| P09 | DONE WITH LIMITATION | RTSP is detected and routed to an explicit Web `UNSUPPORTED` outcome. Native platforms are `NOT_VERIFIED` in the available environment. |
+| P10 | DONE WITH LIMITATION | RTMP is detected; Web is `UNSUPPORTED`, native support is `NOT_VERIFIED`, and no speculative parser/backend was added. |
+| P11 | DONE WITH LIMITATION | RTP/UDP boundaries, browser restrictions, local-network considerations, and no-proxy security posture are documented. Web is `UNSUPPORTED`; native support is `NOT_VERIFIED`. |
+| P12 | DONE WITH LIMITATION | SRT is detected and classified without a fake backend. Web is `UNSUPPORTED`; native support is `NOT_VERIFIED`. |
+| P13 | DONE | Xtream resolution now produces a canonical `ResolvedStream` for the actual constructed media URL, including MPEG-TS classification for the synthetic `ts` path. Credentials are not exposed by the canonical diagnostic representation. |
+| P14 | DONE WITH LIMITATION | Bounded MAG/Stalker resolution now attaches canonical media metadata after the validated portal transport returns. Production portal compatibility remains explicitly unverified. |
+| P15 | DONE | M3U provider resolution classifies each entry independently and forwards safe parsed User-Agent/Referer metadata. M3U is not classified as HLS merely because it is a playlist. |
+| P16 | DONE WITH LIMITATION | Web protocol/platform rows, browser transport boundaries, Web build status, local shell startup, HLS partial status, and special-transport unavailability are documented in the protocol matrix. |
+| P17 | DONE WITH LIMITATION | Android, iOS, Windows, macOS, and Linux rows separate build, runtime, device, decoded-frame, and release status. Missing SDKs/runners/devices are recorded rather than inferred away. |
+| P18 | DONE | `StreamHealthState` includes the required resolving, manifest, variant, segment, buffering, demuxing, decoding, playing, no-frame, network/auth/CORS/codec/protocol/backend/provider/geo/timeout states. `PlaybackDiagnostic` carries protocol, backend, stage, retryability, platform, timestamp, commit, app version, and safe message fields. Controller transitions and failure classification are tested. |
+| P19 | IN PROGRESS | Existing HLS fixture, MIME/CORS/redirect/header/error tests and new MPEG-TS fixture generator are deterministic and authorized. Application codec-mismatch and target runtime fixtures remain incomplete. |
+| P20 | IN PROGRESS | Detector, model, resolver, provider integration, health, diagnostic, credential-redaction, and unsupported-Web tests pass. Decoded-frame acceptance tests remain runtime-bound. |
+| P21 | DONE WITH LIMITATION | Web local browser shell startup passed. Flutter doctor/device evidence records one Linux device, no Android SDK, no iOS/Windows/macOS runner, and incomplete Linux native dependencies. Native runtime/device smoke remains unverified. |
+| P22 | IN PROGRESS | Fixture ffprobe and localhost transport timing were recorded only as fixture/tool observations. Application playback latency, CPU/GPU/memory, buffering, and battery metrics remain blocked by missing target decoded-frame runtime evidence. |
+| P23 | DONE | README, feature parity, backend decision, Todo, migration status, AI-team status, evidence manifest, device smoke matrix, protocol matrix, fixture evidence, and platform evidence were reconciled. |
+| P24 | DONE | This report is the final protocol-phase one-file audit. It records completed tasks, verification, changes, blockers, remaining actions, and final status. |
 
 ## 3. Changes made
 
 | Area | Changes |
 |---|---|
-| Vercel deployment | Added root `vercel.json`, repository-owned `scripts/vercel_build.sh`, active `.github/workflows/vercel-deploy.yml`, SPA fallback, COOP/COEP/security headers, WASM MIME, source/build validation, automatic deployment callback validation, and public health checking. |
-| Deployment migration | Replaced Cloudflare as the active architecture with Vercel Git integration. Preserved the former Cloudflare workflow under `docs/evidence/historical/cloudflare/` as explicit superseded history. |
-| Deployment health | Extended `scripts/validate_web_deployment.py` for actual URL metadata, assets, MIME, security headers, SPA routes, and machine-readable limitations. Captured the initial hosted failures, targeted repairs, successful Ready deployment, and final health. |
-| Browser evidence | Captured final shell startup and detailed public Settings, Diagnostics, Provider Manager, Smart Import, and no-fatal-console observations. Input, persistence, HLS, device, and native boundaries remain explicit. |
-| HLS engineering | Added official FFmpeg/RFC/media_kit research, `scripts/generate_hls_fixture.sh`, `scripts/serve_hls_fixture.py`, synthetic H.264/AAC fixture evidence, local transport/MIME/CORS evidence, and updates to the compatibility matrix, final findings, and playback backend decision. |
-| Diagnostics and tests | Preserved the safe HLS taxonomy, Settings diagnostics panel, deterministic discovery/MIME/transport/header tests, and the final 80-test suite. |
-| Governance and documentation | Reconciled `README.md`, `FLUTTER_MIGRATION_TODO.md`, `MIGRATION_STATUS.json`, `AI_TEAM_STATUS.json`, `EVIDENCE_MANIFEST.json`, `WEB_DEPLOYMENT_DECISION.md`, `PLAYBACK_BACKEND_DECISION.md`, HLS findings, and this report. |
+| Canonical media model | Added `ResolvedStream`, safe transport/auth metadata, stream capabilities, media container/codec models, provider protocol separation, security classifications, credential-bearing URI rejection, and origin-only diagnostic URI redaction. |
+| Protocol detection | Added `StreamProtocol`, `StreamProtocolDetector`, M3U-vs-HLS distinction, actual M3U entry classification, HLS/MPEG-TS MIME/extension recognition, and special transport scheme detection. |
+| Capability/backend resolution | Added `PlaybackCapabilities`, `PlaybackBackendSelection`, `PlaybackBackendSelector`, `PlaybackCapabilityResolver`, and `PlaybackBackendResolver`. The resolver is explicit about `VERIFIED`, `PARTIAL`, `NOT_VERIFIED`, and `UNSUPPORTED` outcomes. |
+| Provider integration | M3U, Xtream, and bounded MAG/Stalker adapters now attach canonical stream metadata. M3U safe User-Agent/Referer metadata is forwarded to the resolved stream. media_kit consumes the canonical URI/headers when present and preserves legacy fallback behavior. |
+| Playback diagnostics | Added the full stream-health taxonomy and `PlaybackDiagnostic`; extended `PlaybackState` and `PlaybackController` with health/diagnostic transitions and safe failure classification. |
+| Fixtures | Added `scripts/generate_mpegts_fixture.sh` for a synthetic H.264/AAC direct MPEG-TS fixture. The existing HLS fixture and localhost server remain controlled and repository-owned. |
+| Tests | Added protocol detector, credential redaction, provider/media separation, capability/backend, provider integration, health, diagnostics, Web unsupported, native unverified, and Web evidence-boundary tests. |
+| Documentation | Added `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`, official media_kit research, protocol fixture/platform/performance evidence, updated device smoke matrix, backend decision, README, feature parity matrix, Todo, migration status, AI-team status, and evidence manifest. |
+| Security posture | No proxy, relay, credential forwarding, arbitrary IPTV fetch endpoint, or raw credential logging was introduced. A static scan found no widget-level URL protocol branches. |
 
 ## 4. Verification results
 
 ### 4.1 Final local gate
 
-The final local gate passed in `/home/ubuntu/samo-iptv-player`:
+The final local gate passed after the protocol-aware implementation and documentation reconciliation:
 
 ```text
-dart format lib test                         PASS; 53 files, 0 changed
+dart format lib test                         PASS; 59 files, 0 changed
 flutter analyze                              PASS; no issues
-flutter test                                 PASS; 80 tests
+flutter test                                 PASS; 91 tests
 flutter build web --release                  PASS
-Flutter Web assets                           PASS; bootstrap, main.dart.js, sqlite3.wasm, drift_worker.js
-Vercel/HLS script syntax                     PASS
-Repository automation validation              PASS; 5 workflows valid
-Artifact script syntax                        PASS
-Migration/AI/evidence JSON                   PASS
-Controlled HLS fixture                        PASS; H.264/AAC, 3 segments, ffprobe
-Vercel configuration/security checks          PASS
- git diff --check                             PASS
+repository automation validation              PASS; 5 workflow files valid
+MIGRATION_STATUS.json                        PASS; jq validation
+AI_TEAM_STATUS.json                          PASS; jq validation
+EVIDENCE_MANIFEST.json                       PASS; jq validation
+MPEG-TS fixture script syntax                PASS; bash -n
+git diff --check                             PASS
 ```
 
-The Web build emitted Flutter’s standard non-fatal WASM dry-run advisory and completed successfully. Full local details are in `docs/evidence/vercel-local-gate-116f65a.md`.
+The Web build is an artifact result, not a decoded-frame result. The local Web browser smoke subsequently rendered the Samo IPTV Player shell, Live TV navigation, catalogue search, provider-registration prompt, and the expected navigation destinations. No provider credentials or external playback action was attempted.
 
-### 4.2 Final hosted gate
+### 4.2 Protocol and fixture verification
 
-For exact SHA `d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a`, the following six GitHub records completed successfully:
-
-| Workflow | Run ID | Result |
-|---|---:|---|
-| Flutter CI | 32258125161 | SUCCESS |
-| Security | 32258125263 | SUCCESS |
-| Flutter Build Matrix | 32258125160 | SUCCESS; Android APK/AAB, Web, Linux, Windows, macOS, unsigned iOS, artifact/checksum validation |
-| Vercel Flutter Web validation and health | 32258125294 | SUCCESS |
-| Vercel Flutter Web validation and health | 32258426659 | SUCCESS |
-| Vercel Flutter Web validation and health | 32258785997 | SUCCESS |
-
-Only this final Todo-list checkpoint was waited on and inspected. Intermediate hosted runs were not treated as checkpoints.
-
-### 4.3 Final Vercel runtime
-
-The final deployment identity is:
-
-| Field | Result |
-|---|---|
-| Vercel project | `samo-iptv-player` (`prj_jMUCikOT9Y5ybBPNfzfljt0xCydY`) |
-| Team | `SamoTech's projects` (`team_ANIj6VuKVOFW91ObGKAr5HIZ`) |
-| Deployment | `dpl_3SXFrjNWjHDcBktn94GB3QLpjwmD` |
-| Commit | `d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a` |
-| Deployment URL | `https://samo-iptv-player-3eerjhfp4-samotechs-projects.vercel.app` |
-| Stable development URL | `https://samo-iptv-player.vercel.app` |
-| State | `READY`; development/test runtime only |
-
-The final public health checker returned `PASS`. Root HTML, Flutter bootstrap, `main.dart.js`, `sqlite3.wasm`, and `drift_worker.js` returned HTTP 200. WASM MIME and required COOP/COEP/nosniff/referrer/frame headers passed. SPA probes for Live TV, Movies, Series, EPG, Favorites, History, Provider Management, Smart Import, and Player returned HTTP 200 HTML. The machine-readable result is `docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a.json`.
-
-The final browser check showed the initial blank bootstrap viewport followed by the visible Live TV shell, search field, navigation rail, and truthful no-provider message. The detailed Settings/Diagnostics/Provider Manager/Smart Import rendering evidence is preserved in `docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md`; final d65 startup evidence is in `docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a-browser.md`.
-
-### 4.4 HLS and playback status
-
-| Stage | Result | Meaning |
+| Evidence | Result | Exact boundary |
 |---|---|---|
-| M3U/M3U8 discovery/parser | PASS | Deterministic parser and URL-resolution coverage; not playback proof |
-| MIME/transport/error/header tests | PASS | Manifest/TS/fMP4 classification, bounded transport, 3xx/5xx classification, and explicit User-Agent/Referer metadata mapping |
-| Synthetic HLS fixture generation | PASS | Six-second local H.264/AAC VOD playlist, three MPEG-TS segments, ffprobe-valid streams |
-| Synthetic HLS HTTP transport | PASS | Playlist MIME, segment MIME, controlled CORS, manifest references, and non-empty bytes |
-| Samo Web MP4 | PASS | Prior controlled decoded-frame baseline |
-| Samo Web HLS decoded frame | NOT VERIFIED | No application HLS decoded frame observed |
-| Native HLS decoded frame | NOT VERIFIED | No Android, iOS, Windows, macOS, or Linux runtime/device evidence |
-| iptv-org HLS samples | EXTERNAL/UNRESOLVED | 403/geo-blocking/buffering observations are not global Samo HLS failure evidence |
-| Fallback backend | NOT JUSTIFIED | No demonstrated media_kit compatibility gap from an authorized application fixture |
+| Protocol model/detector/backend tests | PASS | Pure deterministic logic and safe metadata behavior; not media decode proof |
+| M3U provider resolution | PASS | Per-entry HLS/MPEG-TS classification and safe transport metadata; no universal provider availability claim |
+| Xtream provider resolution | PASS | Synthetic control-plane resolution to actual MPEG-TS media URL; no real credentials |
+| MAG/Stalker provider resolution | PASS WITH LIMITATION | Synthetic bounded lab resolution; production portal compatibility remains false/unverified |
+| HLS fixture | PASS | H.264/AAC playlist, segments, MIME, controlled CORS, parser and transport evidence; no new application frame |
+| Direct MPEG-TS fixture | PASS | H.264/AAC MPEG-TS file, ffprobe validation, local `video/mp2t`, HTTP 200, 154,912 bytes; no application frame |
+| Web MP4 baseline | VERIFIED BOUNDED | Prior controlled Web MP4 decoded-frame evidence remains limited to that exact fixture path |
+| Web HLS | PARTIAL | Manifest/segment/transport evidence; application decoded frame not observed |
+| Web RTSP/RTMP/RTP/UDP/SRT | UNSUPPORTED | Browser/platform transport boundary; no proxy or relay |
+| Native HLS/MPEG-TS/special transports | NOT VERIFIED | No target-specific decoded-frame/device evidence in this environment |
 
-The root-cause investigation remains split across manifest classification, variant selection, URL resolution, HTTP headers, CORS, redirects/TLS, MIME, codecs/demux, segment delivery, authentication/session headers, signed URLs/cookies, geo/provider availability, browser capability/MSE, and media_kit Web/native behavior. No generic proxy, credential-forwarding service, or unsupported fallback was introduced.
+### 4.3 Platform status
 
-### 4.5 Platform status
+| Platform | Build | Runtime/startup | Protocol decoded frame | Device/runner | Release |
+|---|---|---|---|---|---|
+| Web | PASS; local Web release bundle | PASS; local shell startup | Controlled MP4 baseline only; HLS/MPEG-TS not verified; special transports unsupported | Chromium sandbox only | Development/test only |
+| Android | Prior hosted artifact build PASS | NOT VERIFIED | No protocol-specific frame | Android SDK/device absent locally | Signing/release not verified |
+| iOS | Prior hosted unsigned validation PASS | NOT VERIFIED | No protocol-specific frame | macOS runner/device unavailable locally | Signing/release not verified |
+| Windows | Prior hosted artifact build PASS | NOT VERIFIED | No protocol-specific frame | Windows runner/device unavailable locally | Signing/release not verified |
+| macOS | Prior hosted artifact build PASS | NOT VERIFIED | No protocol-specific frame | macOS runner/device unavailable locally | Signing/release not verified |
+| Linux | Local native toolchain blocked; prior hosted build evidence preserved | Device enumerated, application not executed | MPEG-TS transport only; no application frame | clang/CMake/Ninja/GTK unavailable locally | Release not verified |
 
-| Platform | Build | Runtime | Device | Release |
-|---|---|---|---|---|
-| Android | Final hosted matrix PASS | NOT TESTED | NOT TESTED | No; unsigned/unpublished |
-| iOS | Final unsigned hosted validation PASS | NOT TESTED | NOT TESTED; signing unavailable | No |
-| Windows | Final hosted build PASS | NOT TESTED | NOT TESTED; Windows host unavailable | No |
-| macOS | Final hosted build PASS | NOT TESTED | NOT TESTED; macOS/Xcode unavailable | No |
-| Linux | Final hosted build PASS with dependency hardening | NOT TESTED locally | NOT TESTED | No |
-| Web | Final hosted build and HTTP health PASS | Shell/Settings/Diagnostics/Provider Manager/Smart Import rendering observed; Drift reload and HLS not verified | Phone-browser loop not completed | Development/test URL only; no production release |
+### 4.4 Prior hosted deployment evidence
+
+The prior final hosted checkpoint `d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a` remains preserved as the authoritative pre-protocol deployment checkpoint. Its six GitHub records completed successfully, its Vercel deployment reached `READY`, and its public HTTP/static/SPA health passed. The protocol implementation was locally verified before this final audit commit. Per the execution policy, intermediate pushes were not treated as workflow checkpoints; only the final audit/Todo commit is to be inspected for hosted feedback.
 
 ## 5. Exact blockers and remaining actions
 
 | Blocker | Exact reason | Required next action |
 |---|---|---|
-| Drift Web persistence | No provider create/load/reload cycle was completed; no authorized provider credential was available and the available browser text-editing bridge did not update Flutter application state with the synthetic fixture. | Run a real phone browser or Flutter-compatible input harness with a synthetic/authorized fixture, then verify create, reload, and persistence without logging secrets. |
-| Smart Import runtime input | Dialog rendering passed, but source detection and `Validate and add` were not submitted because the input bridge did not deliver text to Flutter and no real credentialed source may be used. | Use a controlled browser input path or an authorized fixture; record detection/classification and add behavior separately. |
-| Application HLS decode | Local fixture generation and HTTP transport passed, but the Samo media backend did not produce an HLS decoded frame. | Connect the controlled fixture through a verified application input path and evidence provider resolution, manifest, variant, segments, demux/decode, and decoded frame. |
-| Public HLS root cause | No authorized public HLS fixture was available to isolate CORS, headers, MIME, redirects, codec, MSE/media_kit, authentication, geo, or provider stages. | Use authorized fixtures and the safe diagnostic taxonomy; do not add a generic proxy or claim unsupported fallback. |
-| Native runtime/device evidence | The sandbox cannot provide Android/iOS/Windows/macOS devices or all target-native prerequisites. Hosted builds are not runtime/device evidence. | Execute target-specific runtime, device, playback, lifecycle, surface, subtitle, recovery, and performance tests on authorized runners/devices. |
-| Phone-browser loop | Public Web deployment is verified, but a real physical-phone test was not executed in this environment. | Open the stable Vercel development URL on a phone and record startup, responsive layout, Settings, Smart Import, persistence, and playback observations. |
-| Release/signing | No commercial production release, store publication, signing, notarization, or distribution acceptance was requested or evidenced. | Configure owner-controlled signing and distribution gates only when explicitly authorized; keep the current URL development/test-only. |
-| Earlier migration parity | Existing prior Todo rows still carry broader native UX, device, release, and parity boundaries. | Continue the dependency-ordered Todo List; do not mark the migration complete from this Web/HLS continuation. |
+| Application HLS decoded frame | HLS manifest, variant, segment, MIME, and transport evidence do not prove that the Samo application demuxed, decoded, and rendered a frame. | Run the actual application against an authorized controlled HLS fixture and capture provider resolution, manifest, variant, segments, demux, decoder initialization, and decoded-frame evidence. |
+| Application MPEG-TS decoded frame | Direct MPEG-TS fixture and localhost transport passed, but no Flutter/media_kit application decoded frame was observed. | Run the application against the controlled MPEG-TS fixture on an available target and record a decoded frame before marking the row VERIFIED. |
+| Native runtime/device evidence | The current sandbox lacks Android SDK, iOS/macOS/Windows runners/devices, and required Linux native development packages. | Execute target-specific runtime, device, lifecycle, video-surface, subtitle, recovery, and protocol smoke on authorized runners/devices. |
+| media_kit per-protocol capability proof | Package/API evidence identifies the backend candidate, but target-specific runtime proof is incomplete for HLS, MPEG-TS, RTSP, RTMP, RTP, UDP, and SRT. | Produce target-specific decoded-frame or explicit unsupported evidence for each matrix row; do not promote package availability to support. |
+| Protocol fixture completeness | HLS and MPEG-TS transport fixtures exist; codec-mismatch and full target-runtime fixture cases remain incomplete. | Add only deterministic authorized negative fixtures needed by the matrix, with sanitized logs and no generic proxy. |
+| Application performance | Fixture/tool transport timing exists, but no application playback latency/resource measurement is valid without an observed frame. | Measure startup-to-frame, buffering, CPU/GPU/memory, and resource behavior per target after runtime access exists. |
+| Existing migration parity | Prior migration rows still include native UX, storage reload, signing, release, and other boundaries. | Continue the dependency-ordered Todo list after this protocol phase; do not mark the overall migration complete. |
 
 ## 6. Final status
 
-The final hosted checkpoint is **GREEN for the verified CI/build/security/Vercel HTTP/static contract**. The public development URL is real and may be used for further testing:
+The protocol-aware playback architecture is **implemented and locally verified** through the model, detector, capability/backend, provider integration, diagnostics, deterministic fixture, test, documentation, and Web build gates. The overall migration remains **IN PROGRESS** because application decoded-frame evidence is not established for controlled HLS or direct MPEG-TS, native runtime/device evidence is unavailable, protocol-specific media_kit support is not fully verified, application performance is not measured, and signing/release acceptance is not complete.
 
-> [`https://samo-iptv-player.vercel.app`](https://samo-iptv-player.vercel.app)
+The project makes the following explicit claims only:
 
-The overall migration is **IN PROGRESS**. The repository does not claim provider persistence, phone-browser completion, native runtime support, decoded HLS playback, universal HLS compatibility, signing, store publication, or a commercial production release. The exact evidence and limitations are recorded in the attached deployment, browser, HLS, status, and manifest artifacts.
+1. Provider/control-plane protocols are separated from media protocols before backend selection.
+2. M3U is not treated as HLS, and each resolved M3U entry is classified independently.
+3. Web RTSP, RTMP, RTP, UDP, and SRT are explicit unsupported-platform outcomes, not generic playback failures.
+4. The controlled Web MP4 baseline is bounded to the documented fixture evidence.
+5. HLS and MPEG-TS transport/parser/fixture evidence is not promoted to decoded-frame success.
+6. No real credentials, unauthorized services, arbitrary IPTV proxy, or open CORS relay was used.
+7. No public production release or universal platform-support claim was made.
 
 ## References
 
-[1]: https://vercel.com/docs/git/vercel-for-github "Vercel for GitHub"
-[2]: https://vercel.com/docs/project-configuration/vercel-json "Vercel project configuration"
-[3]: https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404 "Vercel SPA rewrite guidance"
-[4]: https://ffmpeg.org/ffmpeg-formats.html "FFmpeg formats and HLS muxer"
-[5]: https://datatracker.ietf.org/doc/html/rfc8216 "RFC 8216 — HTTP Live Streaming"
-[6]: https://github.com/media-kit/media-kit "media_kit repository and usage"
-[7]: https://docs.flutter.dev/platform-integration/web/wasm "Flutter WebAssembly guidance"
+[1]: https://github.com/media-kit/media-kit "media_kit repository and usage guidance"
+[2]: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats "MDN media container and codec guidance"
+[3]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS "MDN CORS guidance"
+[4]: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers "MDN media container guidance"
+[5]: https://docs.flutter.dev/install/archive "Flutter SDK archive and release metadata"
+[6]: https://docs.flutter.dev/install/manual "Flutter manual installation guidance"
+[7]: https://docs.flutter.dev/platform-integration/linux/setup "Flutter Linux toolchain guidance"
+[8]: https://ffmpeg.org/ffmpeg-formats.html "FFmpeg formats and MPEG-TS/HLS muxing guidance"
+[9]: https://datatracker.ietf.org/doc/html/rfc8216 "RFC 8216 — HTTP Live Streaming"
+[10]: https://github.com/SamoTech/samo-iptv-player "SamoTech IPTV Player repository"
