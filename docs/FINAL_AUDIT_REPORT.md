@@ -3,8 +3,8 @@
 
 **Author:** Manus AI
 **Repository:** [`SamoTech/samo-iptv-player`](https://github.com/SamoTech/samo-iptv-player)
-**Audited repository HEAD:** `f83decb` (`test(iptv-org): validate category country and language lists`)
-**Working tree:** Contains the uncommitted Web deployment, HLS diagnostics, evidence, metadata, and documentation increment being audited
+**Audited repository HEAD:** `bb2419d` (`feat(deploy+hls): add web deployment workflow and hls investigation`)
+**Working tree:** Clean after the pushed continuation increment; the report records local evidence and external blockers
 **Audit date:** 2026-08-19 UTC
 **Final status:** **IN PROGRESS — not release-ready and not migration-complete**
 
