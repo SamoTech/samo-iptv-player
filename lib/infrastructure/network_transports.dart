@@ -10,35 +10,47 @@ import '../domain/models.dart';
 import 'mag.dart';
 import 'm3u.dart';
 import 'xtream.dart';
+import 'safe_http_transport.dart';
 
 final class HttpM3uSourceLoader implements M3uSourceLoader {
   HttpM3uSourceLoader({
     http.Client? client,
+    SafeHttpTransport? transport,
     this.timeout = const Duration(seconds: 20),
     this.maxBytes = 50 * 1024 * 1024,
-  }) : _client = client ?? http.Client();
+  }) : _transport = transport ?? SafeHttpTransport(client: client);
 
-  final http.Client _client;
+  final SafeHttpTransport _transport;
   final Duration timeout;
   final int maxBytes;
 
   @override
   Future<String> load(Uri source) async {
     try {
-      final response = await _client.get(source).timeout(timeout);
-      if (response.statusCode < 200 || response.statusCode >= 300) {
+      final response = await _transport.send(
+        HttpTransportRequest(
+          method: 'GET',
+          uri: source,
+          timeout: timeout,
+          maxBytes: maxBytes,
+          maxRetries: 0,
+          followRedirects: false,
+        ),
+      );
+      if (!response.isSuccess) {
         throw ProviderNetworkFailure(
           'M3U source returned HTTP ${response.statusCode}.',
         );
       }
-      if (response.bodyBytes.length > maxBytes) {
-        throw ProviderNetworkFailure(
-          'M3U source exceeds the configured response-size limit.',
-        );
-      }
       return utf8.decode(response.bodyBytes);
+    } on HttpTransportFailure catch (error) {
+      throw ProviderNetworkFailure(
+        'M3U source request failed (${error.kind}; ${error.requestId}).',
+      );
     } on AppFailure {
       rethrow;
+    } on FormatException catch (error) {
+      throw ProviderProtocolFailure('M3U source was not valid UTF-8: $error');
     } catch (error) {
       throw ProviderNetworkFailure('M3U source request failed: $error');
     }
@@ -46,10 +58,13 @@ final class HttpM3uSourceLoader implements M3uSourceLoader {
 }
 
 final class HttpXtreamTransport implements XtreamTransport {
-  HttpXtreamTransport({http.Client? client, this.maxBytes = 5 * 1024 * 1024})
-    : _client = client ?? http.Client();
+  HttpXtreamTransport({
+    http.Client? client,
+    SafeHttpTransport? transport,
+    this.maxBytes = 5 * 1024 * 1024,
+  }) : _transport = transport ?? SafeHttpTransport(client: client);
 
-  final http.Client _client;
+  final SafeHttpTransport _transport;
   final int maxBytes;
 
   @override
@@ -58,19 +73,27 @@ final class HttpXtreamTransport implements XtreamTransport {
     Duration timeout = const Duration(seconds: 15),
   }) async {
     try {
-      final response = await _client.get(endpoint).timeout(timeout);
-      if (response.statusCode < 200 || response.statusCode >= 300) {
+      final response = await _transport.send(
+        HttpTransportRequest(
+          method: 'GET',
+          uri: endpoint,
+          timeout: timeout,
+          maxBytes: maxBytes,
+          maxRetries: 0,
+          followRedirects: false,
+        ),
+      );
+      if (!response.isSuccess) {
         throw ProviderNetworkFailure(
           'Xtream endpoint returned HTTP ${response.statusCode}.',
         );
       }
-      if (response.bodyBytes.length > maxBytes) {
-        throw ProviderNetworkFailure(
-          'Xtream response exceeds the configured response-size limit.',
-        );
-      }
-      if (response.body.trim().isEmpty) return const <String, Object?>{};
-      return jsonDecode(response.body);
+      if (response.bodyBytes.isEmpty) return const <String, Object?>{};
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    } on HttpTransportFailure catch (error) {
+      throw ProviderNetworkFailure(
+        'Xtream request failed (${error.kind}; ${error.requestId}).',
+      );
     } on AppFailure {
       rethrow;
     } on FormatException catch (error) {
@@ -241,10 +264,16 @@ final class M3uProviderAdapter implements IptvProviderAdapter {
       throw const ProviderProtocolFailure('M3U channel was not found.');
     }
     final sourceStream = channel.first.stream!;
+    final sourceUrl = sourceStream.url;
+    if (sourceUrl == null) {
+      throw const ProviderProtocolFailure(
+        'M3U stream has not been resolved to a media URL.',
+      );
+    }
     final metadata = playlist.transportMetadata[sourceStream.id];
     final stream = Stream(
       id: sourceStream.id,
-      url: sourceStream.url,
+      url: sourceUrl,
       userAgent: metadata?.userAgent ?? sourceStream.userAgent,
       referer: metadata?.referer ?? sourceStream.referer,
     );

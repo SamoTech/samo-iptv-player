@@ -117,15 +117,10 @@ final class Category {
 }
 
 final class Stream {
-  const Stream({
-    required this.id,
-    required this.url,
-    this.userAgent,
-    this.referer,
-  });
+  const Stream({required this.id, this.url, this.userAgent, this.referer});
 
   final String id;
-  final Uri url;
+  final Uri? url;
   final String? userAgent;
   final String? referer;
 
@@ -143,6 +138,16 @@ final class Stream {
       referer: referer?.trim().isEmpty == true ? null : referer?.trim(),
     );
   }
+
+  factory Stream.unresolved({
+    required String id,
+    String? userAgent,
+    String? referer,
+  }) => Stream(
+    id: _required(id, 'id'),
+    userAgent: userAgent?.trim().isEmpty == true ? null : userAgent?.trim(),
+    referer: referer?.trim().isEmpty == true ? null : referer?.trim(),
+  );
 }
 
 final class Channel {
@@ -153,6 +158,12 @@ final class Channel {
     this.categoryId,
     this.logoUrl,
     this.stream,
+    this.tvgUrl,
+    this.tvgCountry,
+    this.tvgLanguage,
+    this.catchup,
+    this.catchupSource,
+    this.isRadio = false,
   });
 
   final String id;
@@ -161,6 +172,15 @@ final class Channel {
   final String? categoryId;
   final Uri? logoUrl;
   final Stream? stream;
+  final Uri? tvgUrl;
+  final String? tvgCountry;
+  final String? tvgLanguage;
+  final String? catchup;
+  final Uri? catchupSource;
+  final bool isRadio;
+
+  Uri? get epgUrl => tvgUrl;
+  bool get radio => isRadio;
 }
 
 final class Movie {

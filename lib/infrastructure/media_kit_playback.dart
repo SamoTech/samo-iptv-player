@@ -58,6 +58,12 @@ final class MediaKitPlaybackEngine
       ),
     );
     final resolved = media.resolvedStream;
+    final sourceUri = resolved?.uri ?? media.stream.url;
+    if (sourceUri == null) {
+      throw const PlaybackFailure(
+        'Playback cannot open an unresolved provider stream.',
+      );
+    }
     final headers =
         resolved?.transport.safeHeaders ??
         <String, String>{
@@ -68,7 +74,7 @@ final class MediaKitPlaybackEngine
     _currentMedia = media;
     await player.open(
       Media(
-        (resolved?.uri ?? media.stream.url).toString(),
+        sourceUri.toString(),
         httpHeaders: headers.isEmpty ? null : headers,
       ),
       play: false,

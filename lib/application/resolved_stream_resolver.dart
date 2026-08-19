@@ -1,4 +1,5 @@
 import '../domain/models.dart';
+import '../core/failures.dart';
 import 'stream_protocol.dart';
 
 StreamType streamTypeForItemType(String itemType) =>
@@ -26,13 +27,19 @@ final class ResolvedStreamResolver {
     StreamSecurityClassification security =
         StreamSecurityClassification.providerResolved,
   }) {
+    final uri = stream.url;
+    if (uri == null) {
+      throw const ProviderProtocolFailure(
+        'The provider stream has not been resolved yet.',
+      );
+    }
     final detection = detector.detect(
-      stream.url,
+      uri,
       contentType: contentType,
       isPlaylist: isPlaylist,
     );
     return ResolvedStream(
-      uri: stream.url,
+      uri: uri,
       protocol: detection.protocol,
       mediaContainer: detection.container,
       streamType: streamType,

@@ -115,7 +115,13 @@ final class WebHlsPlaybackEngine
         stage: StreamHealthState.connecting,
       ),
     );
-    final uri = (media.resolvedStream?.uri ?? media.stream.url).toString();
+    final sourceUri = media.resolvedStream?.uri ?? media.stream.url;
+    if (sourceUri == null) {
+      throw const PlaybackFailure(
+        'Playback cannot open an unresolved provider stream.',
+      );
+    }
+    final uri = sourceUri.toString();
     if (!useHls) {
       video.src = uri;
       video.load();

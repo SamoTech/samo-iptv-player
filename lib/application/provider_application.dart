@@ -263,6 +263,16 @@ final class ProviderApplicationService {
     await registry.switchTo(providerId);
   }
 
+  Future<void> activateProvider(String providerId) =>
+      switchProvider(providerId);
+
+  Future<void> disconnectProvider(String providerId) async {
+    final adapter = _adapter(providerId);
+    await adapter.logout();
+    await sessionStore.delete(providerId);
+    registry.deactivate(providerId);
+  }
+
   Future<void> deactivateProvider(String providerId) async {
     if (registry.find(providerId) == null) {
       throw const ProviderProtocolFailure(

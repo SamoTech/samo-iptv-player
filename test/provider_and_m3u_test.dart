@@ -139,11 +139,32 @@ void main() {
       expect(result.channels.first.name, 'News, Global');
       expect(result.channels.first.categoryId, 'World');
       expect(result.channels.last.name, 'Café テレビ');
-      expect(result.streams.first.url.path, '/live/news.m3u8');
+      expect(result.streams.first.url!.path, '/live/news.m3u8');
       final headers =
           result.transportMetadata[result.streams.first.id]!.safeHeaders;
       expect(headers['User-Agent'], 'Synthetic UA');
       expect(headers['Referer'], 'https://ref.example.test');
+    });
+
+    test('normalizes EPG, radio, locale, and catch-up attributes', () {
+      final result = parser.parse(
+        '\ufeff#EXTM3U\n'
+        '#EXTINF:-1 tvg-url="https://guide.example.test/xmltv" radio="true" tvg-country="TR" tvg-language="tr" catchup="append" catchup-source="https://archive.example.test/{start}",Radio News\n'
+        'https://media.example.test/radio.mp3\n',
+        providerId: 'p',
+      );
+      final channel = result.channels.single;
+      expect(channel.tvgUrl, Uri.parse('https://guide.example.test/xmltv'));
+      expect(channel.epgUrl, channel.tvgUrl);
+      expect(channel.isRadio, isTrue);
+      expect(channel.radio, isTrue);
+      expect(channel.tvgCountry, 'TR');
+      expect(channel.tvgLanguage, 'tr');
+      expect(channel.catchup, 'append');
+      expect(
+        channel.catchupSource,
+        Uri.parse('https://archive.example.test/{start}'),
+      );
     });
 
     test(

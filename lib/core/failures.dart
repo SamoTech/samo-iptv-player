@@ -61,3 +61,24 @@ final class TimeoutFailure extends AppFailure {
   const TimeoutFailure([String message = 'The operation timed out.'])
     : super('timeout', message);
 }
+
+final class OperationCancelledFailure extends AppFailure {
+  const OperationCancelledFailure([
+    String message = 'The operation was cancelled.',
+  ]) : super('cancelled', message);
+}
+
+final class HttpTransportFailure extends AppFailure {
+  const HttpTransportFailure({
+    required this.requestId,
+    required this.kind,
+    required this.retryable,
+    this.statusCode,
+    String message = 'The HTTP transport request failed.',
+  }) : super('http_transport', message);
+
+  final String requestId;
+  final String kind;
+  final bool retryable;
+  final int? statusCode;
+}

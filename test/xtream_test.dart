@@ -99,6 +99,14 @@ void main() {
           ],
         },
       };
+      transport.responses['get_vod_info'] = {
+        'info': {'name': 'Synthetic Movie'},
+        'movie_data': {'stream_id': '20'},
+      };
+      transport.responses['get_simple_data_table'] = {
+        'stream_id': '10',
+        'tags': ['news'],
+      };
       transport.responses['get_short_epg'] = [
         {
           'id': 'epg-1',
@@ -122,6 +130,16 @@ void main() {
       expect((await adapter.getSeasons('30')).single.number, 1);
       expect((await adapter.getEpisodes('30:season:1')).single.title, 'Pilot');
       expect((await adapter.getEpg('10')).single.title, 'Synthetic Programme');
+      expect((await adapter.getVodInfo('xtream:20'))['movie_data'], isA<Map>());
+      expect(
+        (await adapter.getSimpleDataTable('xtream:10'))['stream_id'],
+        '10',
+      );
+      expect(
+        transport.lastRequest?.queryParameters['action'],
+        'get_simple_data_table',
+      );
+      expect(transport.lastRequest?.queryParameters['stream_id'], '10');
 
       final resolved = await adapter.resolveStream(
         PlaybackRequest(
@@ -133,7 +151,7 @@ void main() {
           ),
         ),
       );
-      expect(resolved.stream.url.path, '/live/user/pass/10.ts');
+      expect(resolved.stream.url!.path, '/live/user/pass/10.ts');
       expect(resolved.resolvedStream?.protocol, StreamProtocol.mpegTs);
       expect(resolved.resolvedStream?.providerIdentity, 'xtream');
       expect(resolved.resolvedStream.toString(), isNot(contains('pass')));

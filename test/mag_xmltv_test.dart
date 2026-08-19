@@ -89,7 +89,7 @@ void main() {
         stream: channel.stream!,
       ),
     );
-    expect(resolved.stream.url.host, 'media.example.test');
+    expect(resolved.stream.url!.host, 'media.example.test');
     expect(resolved.resolvedStream?.protocol, StreamProtocol.mpegTs);
     expect(resolved.resolvedStream?.providerIdentity, 'mag');
     expect(adapter.isProductionCompatibilityVerified, isFalse);

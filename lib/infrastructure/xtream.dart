@@ -55,10 +55,7 @@ final class XtreamTranslator {
   Channel channel(Map<String, Object?> raw, String providerId) {
     final id = _required(raw, 'stream_id');
     final name = _required(raw, 'name');
-    final placeholder = Stream.create(
-      id: 'live:$id',
-      url: 'https://unresolved.invalid/live/$id',
-    );
+    final placeholder = Stream.unresolved(id: 'live:$id');
     return Channel(
       id: '$providerId:$id',
       providerId: providerId,
@@ -83,10 +80,7 @@ final class XtreamTranslator {
       artworkUrl: _optionalHttpUrl(
         raw['stream_icon'] ?? raw['movie_image'] ?? raw['cover_big'],
       ),
-      stream: Stream.create(
-        id: 'movie:$id:$extension',
-        url: 'https://unresolved.invalid/movie/$id',
-      ),
+      stream: Stream.unresolved(id: 'movie:$id:$extension'),
     );
   }
 
@@ -167,10 +161,7 @@ final class XtreamTranslator {
           seasonId: '$seriesId:season:$seasonNumber',
           number: number,
           title: title,
-          stream: Stream.create(
-            id: 'episode:$id:$extension',
-            url: 'https://unresolved.invalid/episode/$id',
-          ),
+          stream: Stream.unresolved(id: 'episode:$id:$extension'),
         ),
       );
     }
@@ -393,6 +384,36 @@ final class XtreamAdapter implements IptvProviderAdapter {
     return _mapList('get_series', translator.series, parameters: parameters);
   }
 
+  Future<Map<String, Object?>> getVodInfo(String vodId) async {
+    final response = await _request(
+      _builder.playerApi(
+        action: 'get_vod_info',
+        parameters: {'vod_id': _contentId(vodId)},
+      ),
+    );
+    if (response is! Map) {
+      throw const ProviderProtocolFailure(
+        'Xtream VOD information response was invalid.',
+      );
+    }
+    return response.cast<String, Object?>();
+  }
+
+  Future<Map<String, Object?>> getSimpleDataTable(String streamId) async {
+    final response = await _request(
+      _builder.playerApi(
+        action: 'get_simple_data_table',
+        parameters: {'stream_id': _contentId(streamId)},
+      ),
+    );
+    if (response is! Map) {
+      throw const ProviderProtocolFailure(
+        'Xtream simple data table response was invalid.',
+      );
+    }
+    return response.cast<String, Object?>();
+  }
+
   Future<List<Season>> getSeriesSeasons(String seriesId) async {
     final response = await _request(
       _builder.playerApi(
@@ -518,6 +539,11 @@ final class XtreamAdapter implements IptvProviderAdapter {
     _credentials = null;
     accountInfo = null;
     serverInfo = null;
+  }
+
+  String _contentId(String value) {
+    final prefix = '${provider.id}:';
+    return value.startsWith(prefix) ? value.substring(prefix.length) : value;
   }
 
   DateTime? _unixTimestamp(Object? raw) {

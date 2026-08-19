@@ -202,10 +202,7 @@ final class MagAdapter implements IptvProviderAdapter {
           providerId: provider.id,
           name: name,
           categoryId: record['category_id']?.toString(),
-          stream: Stream.create(
-            id: 'mag:$id',
-            url: 'https://unresolved.invalid/mag/$id',
-          ),
+          stream: Stream.unresolved(id: 'mag:$id'),
         ),
       );
     }
