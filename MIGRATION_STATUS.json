@@ -38,12 +38,12 @@
     "playback": "in_progress_state_machine_history_sink_media_kit_web_controlled_fixture_verified_native_and_universal_hls_pending",
     "platform_playback": "in_progress_media_kit_web_controlled_fixture_verified_native_device_and_universal_hls_pending_lifecycle_pause_dispose_implemented",
     "responsive_ui": "in_progress_responsive_material3_shell_provider_manager_catalogue_details_library_favorites_history_categories_epg_context_player_surface_and_lifecycle_web_verified_native_pending",
-    "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_verified_runtime_pending",
+    "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
     "ci_cd": "verified_ef47d6e_flutter_ci_security_build_matrix_artifact_validation_green_product_runtime_device_release_and_task43_acceptance_open",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending",
-    "web_deployment": "vercel_selected_native_git_integration_vercel_json_flutter_build_script_and_health_checker_local_verified; public_project_url_runtime_and_callback_health_pending; cloudflare_historical_superseded",
-    "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_and_parser_boundary; end_to_end_hls_decode_and_native_runtime_unverified",
+    "web_deployment": "vercel_selected_native_git_integration_project_ready_http_assets_headers_spa_health_pass_browser_shell_diagnostics_boundary_verified; persistence_phone_browser_and_hls_runtime_pending; cloudflare_historical_superseded",
+    "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_parser_boundary_and_controlled_local_fixture_transport; application_end_to_end_hls_decode_and_native_runtime_unverified",
     "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary"
   },
   "tests": {
@@ -116,8 +116,8 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "task43_flutter_format_analyze_72_tests_web_release_bootstrap_drift_assets_automation_json_artifact_script_and_diff_checks_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_current_audit_requires_vercel_public_url_hls_native_and_final_parity_evidence",
-    "remote_verification": "final_8f70f80_flutter_ci_32245914042_success_security_32245914066_success_build_matrix_32245913992_in_progress_linux_job_96046253215_artifact_validation_queued; prior_e9457dc_green_preserved",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_current_audit_requires_drift_reload_phone_browser_hls_native_and_final_parity_evidence",
+    "remote_verification": "final_8f70f80_flutter_ci_32245914042_success_security_32245914066_success_build_matrix_32245913992_in_progress_linux_job_96046253215_artifact_validation_queued; Vercel_dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj_ready_http_health_pass_browser_boundary_recorded",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
@@ -161,12 +161,17 @@
     "task50_51_local_web_deployment": "docs/evidence/task50-51-local-deployment.md_passed_80_tests_web_release_required_assets_headers_local_http_health_historical_cloudflare_contract",
     "hls_compatibility_matrix": "docs/evidence/HLS_COMPATIBILITY_MATRIX.md_parser_fixture_boundary_external_sample_unresolved",
     "hls_platform_matrix": "docs/evidence/HLS_PLATFORM_MATRIX.md_web_mp4_verified_hls_unresolved_native_not_verified",
-    "hls_final_findings": "docs/evidence/HLS_FINAL_FINDINGS.md_answers_required_questions_no_universal_hls_claim",
+    "hls_final_findings": "docs/evidence/HLS_FINAL_FINDINGS.md_answers_required_questions_no_universal_hls_claim_controlled_fixture_and_transport_update",
     "task55_56_hls_deterministic": "docs/evidence/task55-56-hls-deterministic.md_targeted_32_and_full_80_tests_passed",
     "task54_diagnostics": "docs/evidence/task54-diagnostics.md_settings_panel_safe_state_and_80_tests_passed",
     "vercel_official_research": "docs/evidence/vercel-official-research.md_official_git_vercel_json_rewrites_and_cli_findings",
     "vercel_local_configuration": "docs/WEB_DEPLOYMENT_DECISION.md_vercel.json_scripts/vercel_build.sh_scripts/validate_web_deployment.py_.github/workflows/vercel-deploy.yml_local_80_test_build_passed",
-    "cloudflare_historical": "docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml_preserved_superseded"
+    "cloudflare_historical": "docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml_preserved_superseded",
+    "hls_official_research": "docs/evidence/hls-official-research.md_ffmpeg_rfc8216_media-kit",
+    "hls_controlled_fixture": "docs/evidence/hls-fixture-116f65a.md_scripts/generate_hls_fixture.sh_ffprobe_h264_aac_three_segments",
+    "hls_transport": "docs/evidence/hls-transport-116f65a.md_scripts/serve_hls_fixture.py_playlist_segment_mime_cors_bytes_no_app_frame",
+    "vercel_public_deployment": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.md_json_ready_http_health_pass",
+    "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_shell_settings_diagnostics_provider_manager_smart_import_rendered_input_persistence_hls_pending"
   },
   "blockers": [
     {
@@ -200,8 +205,8 @@
     {
       "id": "CONTROLLED_MEDIA_FIXTURES",
       "severity": "playback_verification_blocker",
-      "evidence": "media_kit adapter compilation and Web bundle succeed, but no authorized controlled HLS/media fixture has been played on native or browser targets.",
-      "required_action": "Provide controlled fixtures and run native/browser playback, subtitle, buffering, recovery, lifecycle, and surface tests.",
+      "evidence": "A local synthetic H.264/AAC HLS fixture now passes FFmpeg generation, ffprobe, playlist/segment MIME, CORS, manifest-reference, and segment-byte checks; the Samo application has not yet produced an HLS decoded frame on browser or native targets.",
+      "required_action": "Provide a verified application input path for the controlled fixture, then run native/browser playback, subtitle, buffering, recovery, lifecycle, and surface tests with decoded-frame evidence.",
       "automatable_after_prerequisite": true
     },
     {
@@ -212,10 +217,17 @@
       "automatable_after_prerequisite": false
     },
     {
+      "id": "VERCEL_BROWSER_PERSISTENCE_INPUT",
+      "severity": "browser_runtime_boundary",
+      "evidence": "The public Vercel shell, Settings, Diagnostics, Provider manager, and Smart Import dialog render. Browser input attempts through the available automation bridge did not update Flutter application state, and no authorized provider was available for a create/reload persistence test.",
+      "required_action": "Use a real phone browser or a Flutter-compatible browser input harness with an authorized/synthetic fixture, then verify provider create, reload, and persistence without credentials in logs.",
+      "automatable_after_prerequisite": true
+    },
+    {
       "id": "VERCEL_PROJECT_AND_PUBLIC_DEPLOYMENT",
-      "severity": "public_web_deployment_blocker",
-      "evidence": "Vercel team access is available and no SamoTech project existed at inspection; the Git-linked project must be created and its first deployment must provide an actual HTTPS URL before public health/browser claims.",
-      "required_action": "Create or reuse the Git-linked Vercel project, trigger automatic main deployment, capture project/deployment identity, and run the actual URL health check.",
+      "severity": "resolved_tasks64_66_remaining_runtime_boundaries",
+      "evidence": "Vercel project prj_jMUCikOT9Y5ybBPNfzfljt0xCydY is linked to GitHub; deployment dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj from commit 116f65a reached READY at https://samo-iptv-player.vercel.app. HTTP/assets/header/SPA health passed and browser shell/Settings/Diagnostics/Provider Manager/Smart Import rendering evidence was recorded.",
+      "required_action": "Keep the URL classified as development/test only; complete Drift reload persistence, phone-browser, HLS runtime, native, and final hosted-gate tasks.",
       "automatable_after_prerequisite": true
     }
   ]

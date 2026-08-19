@@ -8,7 +8,7 @@ The decision is based on the documented platform matrix and capability coverage.
 
 ## Web boundary
 
-Web remains a separate verification boundary. The controlled same-origin MP4 fixture has produced a decoded Web frame, but the sampled iptv-org HLS route remained buffering or was externally blocked, so HLS is not solved. HLS.js uses HTML5 video and MediaSource Extensions, supports adaptive live/VOD playback and recovery, and requires CORS-enabled HLS resources [3]. `video_player_web_hls` documents an hls.js-based Web integration but remains browser-codec dependent [4]. No fallback backend is introduced yet because no authorized controlled fixture has demonstrated a specific media_kit HLS compatibility gap that a second backend would solve.
+Web remains a separate verification boundary. The controlled same-origin MP4 fixture has produced a decoded Web frame, and a local synthetic H.264/AAC HLS fixture now passes playlist/segment MIME, controlled CORS, manifest-reference, and segment-byte checks. The Samo application has not yet produced an HLS decoded frame; the sampled iptv-org HLS route remained buffering or was externally blocked, so HLS is not solved. HLS.js uses HTML5 video and MediaSource Extensions, supports adaptive live/VOD playback and recovery, and requires CORS-enabled HLS resources [3]. `video_player_web_hls` documents an hls.js-based Web integration but remains browser-codec dependent [4]. No fallback backend is introduced because no authorized controlled fixture has demonstrated a specific media_kit HLS compatibility gap that a second backend would solve.
 
 ## Platform evidence matrix
 
@@ -16,7 +16,7 @@ Web remains a separate verification boundary. The controlled same-origin MP4 fix
 |---|---|---|---|---|---|---|
 | media_kit package compatibility | Documented candidate | Documented candidate | Documented candidate | Documented candidate | Documented candidate | Documented candidate |
 | Local build verified here | No Android SDK | Requires macOS | Requires macOS | Requires Windows | Missing desktop deps | Yes, Web app bundle only |
-| IPTV live HLS/HTTP fixture | Pending device/runner | Pending device/runner | Pending runner | Pending runner | Pending runner | Pending browser fixture |
+| IPTV live HLS/HTTP fixture | Pending device/runner | Pending device/runner | Pending runner | Pending runner | Pending runner | Local synthetic fixture transport only; application decoded frame pending |
 | MPEG-TS / non-HLS protocol | Unclaimed | Unclaimed | Unclaimed | Unclaimed | Unclaimed | Unclaimed |
 | Subtitles | Adapter maps external URI | Pending runner | Pending runner | Pending runner | Pending runner | Pending browser fixture |
 | Fullscreen/surface integration | Platform shell pending | Platform shell pending | Platform shell pending | Platform shell pending | Platform shell pending | Browser/player surface pending |
@@ -27,7 +27,7 @@ The repository does **not** claim that media_kit has been validated with real IP
 
 ## Required next gates
 
-The next playback tasks are to complete an authorized controlled HLS fixture with manifest/segment/decoded-frame evidence, connect engine events to `PlaybackController` diagnostics, add platform-specific video-surface evidence, run native target tests, verify subtitle and recovery behavior, and record per-platform findings. The current matrix explicitly records Web MP4 VERIFIED, HLS Web UNRESOLVED, and native HLS NOT VERIFIED. No production release or store publication can pass before those gates.
+The next playback tasks are to connect the controlled local fixture to a verified provider/application input path, complete manifest/segment/demux/decoded-frame evidence, connect engine events to `PlaybackController` diagnostics, add platform-specific video-surface evidence, run native target tests, verify subtitle and recovery behavior, and record per-platform findings. The current matrix explicitly records Web MP4 VERIFIED, HLS Web UNRESOLVED, and native HLS NOT VERIFIED. No production release or store publication can pass before those gates.
 
 ## References
 

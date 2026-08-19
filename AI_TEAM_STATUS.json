@@ -3,8 +3,8 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Phase 6 return to last green state and runtime product execution with permanent hosted-gate enforcement",
   "status": "in_progress",
-  "current_milestone": "tasks61_63_vercel_architecture_and_local_build_verified",
-  "current_task": "TASK64_VERCEL_GIT_PROJECT_AND_PUBLIC_DEPLOYMENT_PENDING_TASK68_HLS_RUNTIME_PENDING_FINAL_HOSTED_GATE_NOT_READY",
+  "current_milestone": "tasks64_66_vercel_public_deployment_and_browser_boundary_verified",
+  "current_task": "TASK67_DRIFT_RELOAD_PERSISTENCE_AND_TASK68_HLS_RUNTIME_PENDING_FINAL_HOSTED_GATE_NOT_READY",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -67,7 +67,10 @@
     "task56_hls_deterministic_tests": "done_m3u_m3u8_discovery_parser_mime_transport_errors_and_provider_headers_verified_80_full_tests_passed_runtime_decode_pending",
     "task61_repo_verification": "done_origin_main_74c8bf0_vercel_connector_team_and_project_inventory_cloudflare_history_inspected",
     "task62_vercel_architecture": "done_native_vercel_git_integration_selected_official_research_recorded",
-    "task63_vercel_local_configuration": "done_vercel_json_flutter_build_script_health_checker_and_vercel_workflow_local_80_test_build_passed"
+    "task63_vercel_local_configuration": "done_vercel_json_flutter_build_script_health_checker_and_vercel_workflow_local_80_test_build_passed",
+    "task64_vercel_git_project": "done_project_prj_jMUCikOT9Y5ybBPNfzfljt0xCydY_linked_to_github_deployment_dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj_ready",
+    "task65_vercel_http_health": "done_116f65ac_health_status_pass_assets_headers_wasm_mime_and_spa_routes",
+    "task66_vercel_browser_smoke": "done_with_boundary_shell_settings_diagnostics_provider_manager_smart_import_rendered_no_fatal_console_exception_input_detection_and_persistence_pending"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -87,11 +90,13 @@
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "retry_local_gate": "json_workflow_shell_format_analyzer_62_tests_web_bootstrap_diff_all_passed",
     "hosted_failure_loop": "4d3968e_security_ci_build_matrix_artifact_validation_passed",
-    "remote_verification": "eb86386_last_fully_green_preserved; Vercel team access verified_no_SamoTech_project_at_inspection_public_deployment_pending",
+    "remote_verification": "eb86386_last_fully_green_preserved; Vercel_project_ready_dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj_http_health_pass_browser_shell_diagnostics_boundary_recorded",
     "task50_51_local_deployment": "docs/evidence/task50-51-local-deployment.md_local_http_health_status_pass_required_headers_ok_true_80_tests",
     "hls_evidence": "docs/evidence/HLS_COMPATIBILITY_MATRIX.md_docs/evidence/HLS_PLATFORM_MATRIX.md_docs/evidence/HLS_FINAL_FINDINGS.md_docs/evidence/task55-56-hls-deterministic.md_docs/evidence/task54-diagnostics.md",
     "vercel_research": "docs/evidence/vercel-official-research.md",
-    "vercel_local_configuration": "docs/WEB_DEPLOYMENT_DECISION.md_docs/FLUTTER_MIGRATION_TODO.md_vercel.json_scripts/vercel_build.sh_scripts/validate_web_deployment.py_.github/workflows/vercel-deploy.yml"
+    "vercel_local_configuration": "docs/WEB_DEPLOYMENT_DECISION.md_docs/FLUTTER_MIGRATION_TODO.md_vercel.json_scripts/vercel_build.sh_scripts/validate_web_deployment.py_.github/workflows/vercel-deploy.yml_local_80_test_build_passed",
+    "vercel_public_deployment": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.md_json_ready_http_health_pass_browser_shell_diagnostics_boundary",
+    "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_shell_settings_diagnostics_provider_manager_smart_import_rendered_input_persistence_hls_pending"
   },
   "blockers": [
     {
@@ -126,9 +131,9 @@
     },
     {
       "id": "VERCEL_PROJECT_AND_PUBLIC_DEPLOYMENT",
-      "status": "pending",
-      "reason": "Vercel team access is available and no SamoTech project existed at inspection; the Git-linked project must be created and its first deployment must provide an actual HTTPS URL before public health/browser claims.",
-      "continuation": "Create or reuse the Git-linked Vercel project, trigger automatic main deployment, capture project/deployment identity, and run the actual URL health check."
+      "status": "resolved_for_tasks64_66",
+      "reason": "Vercel project prj_jMUCikOT9Y5ybBPNfzfljt0xCydY was linked to GitHub and deployment dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj from commit 116f65a reached READY; actual URL HTTP/assets/header/SPA health passed and browser shell evidence was recorded.",
+      "continuation": "Keep the URL classified as development/test only; complete Drift reload persistence, phone-browser, HLS runtime, native, and final hosted-gate tasks."
     },
     {
       "id": "CONTROLLED_HLS_RUNTIME_FIXTURE",

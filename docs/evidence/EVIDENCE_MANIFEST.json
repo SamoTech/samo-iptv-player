@@ -256,6 +256,41 @@
       "id": "cloudflare-historical-superseded",
       "path": "docs/evidence/historical/cloudflare/flutter-web-deploy-cloudflare.yml",
       "status": "preserved-historical-superseded-by-vercel"
+    },
+    {
+      "id": "vercel-failed-build-e48e82a",
+      "path": "docs/evidence/web-deployment/e48e82a.md",
+      "status": "verified-failed-safe-directory-root-cause-repaired"
+    },
+    {
+      "id": "vercel-public-deployment-116f65a",
+      "path": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.md;docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.json",
+      "status": "verified-ready-http-assets-headers-wasm-mime-and-spa-health-pass"
+    },
+    {
+      "id": "vercel-browser-runtime-116f65a",
+      "path": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md",
+      "status": "verified-shell-settings-diagnostics-provider-manager-smart-import-rendering-input-persistence-and-hls-boundaries-open"
+    },
+    {
+      "id": "hls-official-research",
+      "path": "docs/evidence/hls-official-research.md",
+      "status": "verified-ffmpeg-rfc8216-and-media-kit-guidance"
+    },
+    {
+      "id": "hls-controlled-fixture-116f65a",
+      "path": "docs/evidence/hls-fixture-116f65a.md;scripts/generate_hls_fixture.sh",
+      "status": "verified-local-synthetic-h264-aac-playlist-three-segments-ffprobe"
+    },
+    {
+      "id": "hls-transport-116f65a",
+      "path": "docs/evidence/hls-transport-116f65a.md;scripts/serve_hls_fixture.py",
+      "status": "verified-local-playlist-segment-mime-cors-manifest-reference-and-bytes-no-app-frame"
+    },
+    {
+      "id": "vercel-local-gate-116f65a",
+      "path": "docs/evidence/vercel-local-gate-116f65a.md",
+      "status": "verified-80-tests-web-release-assets-scripts-fixture-security-json-workflow-and-diff-pass"
     }
   ]
 }

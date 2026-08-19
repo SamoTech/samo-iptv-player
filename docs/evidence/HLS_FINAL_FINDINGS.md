@@ -18,11 +18,11 @@
 | Are any failures provider-side? | Yes, sampled endpoints returned 403/geo-blocked responses. Those are classified as external/provider or geo-blocked observations, not application-global HLS failures. |
 | Is a fallback backend required? | Not established. A fallback must be introduced only after an authorized fixture demonstrates a specific primary-backend gap and the fallback passes the corresponding acceptance path. |
 | What implementation changes are required? | Complete the controlled HLS fixture, stage-by-stage HTTP/manifest/segment/demux/decode diagnostics, Web CORS/header/codec tests, native runtime tests, and final backend decision. |
-| What remains blocked? | Public deployment is blocked by missing Cloudflare project/secrets; decoded HLS fixture evidence and native device environments are unavailable in the current boundary. |
+| What remains blocked? | Public Vercel HTTP/static deployment and browser shell are verified; Drift reload persistence is blocked by the browser input/authorized-provider boundary, while application HLS decoded-frame evidence, public HLS root-cause isolation, and native device environments remain unavailable in the current boundary. |
 
 ## Root-cause investigation status
 
-The specification’s possible causes are separated rather than collapsed into “unsupported”: manifest classification/parsing, variant selection, relative/absolute segment resolution, HTTP response headers, User-Agent/Referer/Origin, redirects, CORS, HTTPS/TLS, MIME/content type, browser MSE/native HLS, audio/video codecs, segment requests, authentication/session headers, signed URLs/cookies, geo-blocking, provider availability, and media_kit Web/native backend limitations. The current code and evidence close only a subset: M3U/M3U8 discovery, parser metadata, URI resolution, content-type classification, deterministic 3xx/5xx transport failures, and User-Agent/Referer metadata mapping pass tests; external HTTP status behavior is observed; Web MP4 decode passes; end-to-end HLS decode and native runtime remain open.
+The specification’s possible causes are separated rather than collapsed into “unsupported”: manifest classification/parsing, variant selection, relative/absolute segment resolution, HTTP response headers, User-Agent/Referer/Origin, redirects, CORS, HTTPS/TLS, MIME/content type, browser MSE/native HLS, audio/video codecs, segment requests, authentication/session headers, signed URLs/cookies, geo-blocking, provider availability, and media_kit Web/native backend limitations. The current code and evidence close only a subset: M3U/M3U8 discovery, parser metadata, URI resolution, content-type classification, deterministic 3xx/5xx transport failures, User-Agent/Referer metadata mapping, and a locally generated H.264/AAC HLS fixture’s playlist/segment transport pass; external HTTP status behavior is observed; Web MP4 decode passes; application end-to-end HLS decode and native runtime remain open.
 
 ## Safe diagnostics
 
@@ -45,3 +45,10 @@ A fixture can be marked **PASS** only when the provider resolution, manifest res
 [2]: https://developer.apple.com/streaming/examples/ "Apple HLS developer examples"
 [3]: https://pub.dev/packages/media_kit "media_kit documentation"
 [4]: https://api.flutter.dev/flutter/foundation/kIsWeb-constant.html "Flutter kIsWeb API"
+
+
+## Controlled fixture update — 2026-08-19
+
+A locally generated, bounded synthetic HLS fixture now exists under `scripts/generate_hls_fixture.sh`. FFmpeg generated a six-second H.264/AAC VOD playlist with three two-second MPEG-TS segments; `ffprobe` verified the video/audio streams. `scripts/serve_hls_fixture.py` served the playlist as `application/vnd.apple.mpegurl` and segments as `video/mp2t`, with controlled CORS. HTTP fetch, manifest references, and non-empty segment bytes passed; see `docs/evidence/hls-fixture-116f65a.md` and `docs/evidence/hls-transport-116f65a.md`.
+
+This closes only the synthetic fixture and local transport stages. The Samo IPTV Player Web/native media backend was not supplied an authorized fixture through a verified provider-resolution path, and no decoded frame was observed from HLS. Therefore Web HLS remains **UNVERIFIED**, native HLS remains **UNVERIFIED**, and no universal HLS support or fallback claim is made. The public Vercel runtime’s verified Web MP4 decoded-frame result remains a separate baseline.

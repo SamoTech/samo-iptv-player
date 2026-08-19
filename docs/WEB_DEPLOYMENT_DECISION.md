@@ -35,9 +35,9 @@ The Vercel configuration uses a custom build command and output directory rather
 
 ## Runtime and environment policy
 
-The linked Vercel project is a **development/test runtime**. Preview deployments are appropriate for branch/testing work; the `main` branch deployment may be used as the public development URL only after the Vercel project’s production branch and deployment result are verified. Neither a Vercel deployment nor a `.vercel.app` URL is a commercial production release, signing result, store publication, or final migration acceptance.
+The linked Vercel project is a **development/test runtime**. Preview deployments are appropriate for branch/testing work, and the verified `main` deployment is available at `https://samo-iptv-player.vercel.app` for public development testing. Neither this Vercel deployment nor its `.vercel.app` URL is a commercial production release, signing result, store publication, or final migration acceptance.
 
-The actual URL, deployment ID if available, commit SHA, workflow/project identity, HTTP status, assets, headers, SPA fallback, browser result, and limitations must be recorded under `docs/evidence/web-deployment/<commit>.md`. No URL may be invented or copied from an unrelated project.
+The verified development URL is `https://samo-iptv-player.vercel.app`, backed by deployment `dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj` from commit `116f65ac436949522805470c9fbf61e5ab709913`. The deployment returned `READY`; the HTTP health checker passed required assets, WASM MIME, security headers, and SPA fallback routes; browser startup and Settings/Diagnostics/Provider Manager/Smart Import rendering were observed. Full identity, machine-readable health, browser screenshots, and limitations are recorded under `docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.*`. The URL is a development/test runtime only. No URL may be invented or copied from an unrelated project.
 
 ## Security boundary
 
