@@ -53,7 +53,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
       - name: Install Linux desktop dependencies
-        timeout-minutes: 15
+        timeout-minutes: 35
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
@@ -80,8 +80,19 @@ jobs:
             -o Acquire::https::Timeout=30
             -o DPkg::Lock::Timeout=60
           )
-          timeout 8m sudo apt-get update -y "${apt_options[@]}"
-          timeout 8m sudo apt-get install -y --no-install-recommends "${apt_options[@]}" "${packages[@]}"
+          timeout --foreground 10m sudo apt-get update -y "${apt_options[@]}"
+          installed=0
+          for attempt in 1 2; do
+            echo "Installing Linux desktop dependencies (attempt ${attempt}/2)."
+            if timeout --foreground 12m sudo apt-get install -y --no-install-recommends "${apt_options[@]}" "${packages[@]}"; then
+              installed=1
+              break
+            fi
+            echo "APT install attempt ${attempt} failed; retrying once for transient hosted-mirror failures."
+            sudo dpkg --configure -a || true
+            sleep 5
+          done
+          test "$installed" -eq 1
           for package in "${packages[@]}"; do
             dpkg-query -W -f='${Status}\n' "$package" | grep -Fxq 'install ok installed'
           done
