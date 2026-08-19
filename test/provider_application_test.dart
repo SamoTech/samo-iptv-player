@@ -229,6 +229,33 @@ void main() {
     expect(factory.created['one']!.logoutCount, 1);
   });
 
+  test(
+    'hydrates persisted providers and restores an enabled active provider',
+    () async {
+      final persistence = InMemoryPersistenceStore();
+      final factory = _ApplicationFactory();
+      final initial = ProviderApplicationService(
+        registry: InMemoryProviderRegistry(),
+        persistence: persistence,
+      );
+      await initial.registerProvider(
+        configuration: _configuration('persisted'),
+        factory: factory,
+      );
+
+      final registry = InMemoryProviderRegistry();
+      final restored = ProviderApplicationService(
+        registry: registry,
+        persistence: persistence,
+      );
+      await restored.hydrateProviders(factory: factory);
+
+      expect(restored.providers.single.id, 'persisted');
+      expect(registry.activeProviderId, 'persisted');
+      expect(restored.providers.single.name, 'persisted');
+    },
+  );
+
   test('service rejects unsupported base URL and unknown provider', () async {
     final service = ProviderApplicationService(
       registry: InMemoryProviderRegistry(),

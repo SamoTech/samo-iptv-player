@@ -39,19 +39,26 @@ final class ProviderConfiguration {
     required this.identity,
     required this.type,
     required this.baseUrl,
+    this.displayName,
+    this.isEnabled = true,
     this.transport = const ProviderTransportMetadata(),
   });
 
   final ProviderIdentity identity;
   final ProviderType type;
   final Uri baseUrl;
+  final String? displayName;
+  final bool isEnabled;
   final ProviderTransportMetadata transport;
 
   Provider get asProvider => Provider(
     id: identity.value,
-    name: identity.value,
+    name: displayName?.trim().isNotEmpty == true
+        ? displayName!.trim()
+        : identity.value,
     type: type,
     baseUrl: baseUrl,
+    isEnabled: isEnabled,
   );
 }
 

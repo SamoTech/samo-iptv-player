@@ -5,6 +5,7 @@ import '../application/application.dart';
 import '../core/failures.dart';
 import '../domain/models.dart';
 import 'catalog_details_dialog.dart';
+import 'player_screen.dart';
 import 'provider_manager_screen.dart';
 import 'provider_setup_dialog.dart';
 
@@ -30,6 +31,23 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
   String? _requestedProviderId;
   final Set<IptvDestination> _requestedLoads = {};
   String? _selectedCategoryId;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _hydrateProviders());
+  }
+
+  Future<void> _hydrateProviders() async {
+    if (!mounted) return;
+    try {
+      await ref
+          .read(providerControllerProvider.notifier)
+          .hydrateProviders(factory: ref.read(providerFactoryProvider));
+    } on AppFailure {
+      // The provider controller exposes the typed failure in its state.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,6 +182,15 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                   itemType: 'channel',
                   favorites: favoritesState.items,
                 ),
+                onTap: channel.stream == null
+                    ? null
+                    : () => _playResolved(
+                        context,
+                        providerId: channel.providerId,
+                        contentId: channel.id,
+                        itemType: 'channel',
+                        stream: channel.stream!,
+                      ),
               ),
           ],
           empty: 'Register a provider to load Live TV channels.',
@@ -315,6 +342,35 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
       onPressed: () =>
           ref.read(favoritesControllerProvider.notifier).toggle(favorite),
     );
+  }
+
+  Future<void> _playResolved(
+    BuildContext context, {
+    required String providerId,
+    required String contentId,
+    required String itemType,
+    required Stream stream,
+  }) async {
+    try {
+      final resolved = await ref
+          .read(providerApplicationServiceProvider)
+          .resolveProviderStream(
+            PlaybackRequest(
+              providerId: providerId,
+              contentId: contentId,
+              itemType: itemType,
+              stream: stream,
+            ),
+          );
+      if (!context.mounted) return;
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => PlayerScreen(media: resolved)));
+    } on AppFailure catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
+    }
   }
 
   Future<void> _selectCategory(

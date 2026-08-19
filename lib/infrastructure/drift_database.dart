@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart';
 
 import '../application/storage_contract.dart';
 import '../core/failures.dart';
@@ -63,7 +64,23 @@ class SettingRows extends Table {
 final class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  AppDatabase.defaults() : super(driftDatabase(name: 'samo_iptv_player'));
+  AppDatabase.defaults()
+    : super(
+        driftDatabase(
+          name: 'samo_iptv_player',
+          web: DriftWebOptions(
+            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+            driftWorker: Uri.parse('drift_worker.js'),
+            onResult: (result) {
+              debugPrint(
+                'Drift Web persistence: '
+                'implementation=${result.chosenImplementation}; '
+                'missingFeatures=${result.missingFeatures}',
+              );
+            },
+          ),
+        ),
+      );
 
   @override
   int get schemaVersion => 1;

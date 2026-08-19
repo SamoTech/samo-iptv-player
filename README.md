@@ -16,12 +16,12 @@ This repository is the active Flutter migration target. The original Python impl
 | Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, provider-scoped catalogue loads, category filtering, details navigation, library/history controllers, local search, typed playback-history persistence hooks, and stale-result guards verified in synthetic tests |
 | IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
 | Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
-| Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
-| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, category filters, movie/series details, favorite toggles, provider-scoped library/history surfaces, and provider-backed EPG current/next context are integrated; full EPG refresh/cache and player surface remain incomplete |
-| Verified locally | Formatting, `flutter analyze`, 71 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks pass for the a045334 Task 42 increment; see `docs/evidence/task42-local-quality.md` |
-| Hosted CI state | Task 41 hosted-green evidence is recorded at `e9457dc`; the a045334 Task 42 increment is locally verified, and hosted workflow inspection is intentionally reserved for the final Todo-list commit |
+| Playback foundation | Provider-resolved playback state machine, typed history sink, media_kit adapter, and controlled Web playback fixture verified; native runtime and universal HLS compatibility remain unverified |
+| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, category filters, movie/series details, favorite toggles, provider-scoped library/history surfaces, provider-backed EPG current/next context, and the media_kit player surface are integrated; full EPG refresh/cache and native lifecycle evidence remain incomplete |
+| Verified locally | Formatting, `flutter analyze`, 72 Flutter tests, Web release/bootstrap with Drift assets, workflow structure, artifact validator, JSON status, bounded iptv-org validation, and diff checks pass for the Task 43 increment; see `docs/evidence/task43-local-quality.md` |
+| Hosted CI state | Task 41 hosted-green evidence is recorded at `e9457dc`; Task 43 is locally verified, and hosted workflow inspection is intentionally reserved for the final Todo-list commit |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Task 43 controlled playback runtime and Web persistence assets/browser verification, Task 44 lifecycle/device/performance evidence, final parity closure, signing, and release; media_kit runtime remains compile-only until controlled fixtures are available |
+| Not yet complete | Task 44 lifecycle/device/performance evidence, native runtime verification, final parity closure, signing, and release; universal HLS compatibility remains unclaimed despite positive controlled Web MP4 playback |
 
 ## Core protocols and boundaries
 
@@ -35,9 +35,13 @@ The project preserves protocol-specific behavior rather than reducing providers 
 | MAG / Stalker | Evidence-bounded handshake/session/live/EPG/resolution laboratory; production portal compatibility and unsupported VOD/Series are not claimed |
 | XMLTV | Bounded local-file parsing with explicit channel mapping, timezone-safe timestamps, metadata, limits, and malformed-input handling |
 
+## Sample playlist for testing
+
+An opt-in external M3U sample is documented in [`docs/SAMPLE_PLAYLISTS.md`](docs/SAMPLE_PLAYLISTS.md): [`https://iptv-org.github.io/iptv/categories/public.m3u`](https://iptv-org.github.io/iptv/categories/public.m3u). It is useful for bounded parser, provider-registration, category, health, error-path, and playback experiments. Availability is not guaranteed; individual channels may be geo-blocked or unavailable, and SamoTech IPTV Player does not bundle or control the destination streams.
+
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`, and Task 42 is locally closed at `a045334` with provider-backed catalogue loading, category filters, movie/series details, provider-scoped favorites/history, typed playback-history sink events, favorite toggles, and timezone-safe EPG current/next selection. Task 43 remains responsible for controlled runtime playback and Web persistence verification; device, lifecycle, performance, release, and final parity remain open.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`, Task 42 is locally closed at `a045334`, and Task 43 is locally closed with Drift Web persistence assets, startup hydration, a media_kit player surface, and positive controlled Web MP4 playback evidence. Device, lifecycle, native runtime, universal HLS, performance, release, and final parity remain open.
 
 ## CI/CD and hosted verification
 

@@ -86,6 +86,7 @@ final class ProviderApplicationService {
   final SessionStore sessionStore;
   final ProviderResultGuard _guard;
   bool _persistenceReady = false;
+  bool _hydrated = false;
 
   List<Provider> get providers => registry.providers;
 
@@ -143,6 +144,47 @@ final class ProviderApplicationService {
     } catch (_) {
       registry.remove(configuration.identity.value);
       rethrow;
+    }
+  }
+
+  Future<void> hydrateProviders({required ProviderFactory factory}) async {
+    if (_hydrated) return;
+    await _ensurePersistence();
+    final persisted = await persistence.transaction(
+      (tx) async => List<PersistedProvider>.unmodifiable(tx.providers),
+    );
+    AppFailure? firstFailure;
+    for (final entry in persisted) {
+      if (registry.find(entry.provider.id) != null) continue;
+      try {
+        registry.register(
+          factory.create(
+            ProviderConfiguration(
+              identity: ProviderIdentity.create(entry.provider.id),
+              type: entry.provider.type,
+              baseUrl: entry.provider.baseUrl,
+              displayName: entry.provider.name,
+              isEnabled: entry.provider.isEnabled,
+            ),
+          ),
+        );
+      } on AppFailure catch (error) {
+        firstFailure ??= error;
+      } catch (error) {
+        firstFailure ??= ProviderProtocolFailure(error.toString());
+      }
+    }
+    if (registry.activeProviderId == null) {
+      for (final provider in registry.providers) {
+        if (provider.isEnabled) {
+          registry.activate(provider.id);
+          break;
+        }
+      }
+    }
+    _hydrated = true;
+    if (firstFailure != null && registry.providers.isEmpty) {
+      throw firstFailure;
     }
   }
 
@@ -373,6 +415,23 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
             ? null
             : state.activeProviderId,
         capabilities: state.activeProviderId == providerId ? const {} : null,
+        clearError: true,
+      );
+    });
+  }
+
+  Future<void> hydrateProviders({required ProviderFactory factory}) async {
+    await _run(() async {
+      await _service.hydrateProviders(factory: factory);
+      final activeProviderId = _service.registry.activeProviderId;
+      state = state.copyWith(
+        phase: ProviderApplicationPhase.ready,
+        providers: _service.providers,
+        activeProviderId: activeProviderId,
+        capabilities: activeProviderId == null
+            ? const {}
+            : _service.getProviderCapabilities(activeProviderId),
+        clearActiveProvider: activeProviderId == null,
         clearError: true,
       );
     });
