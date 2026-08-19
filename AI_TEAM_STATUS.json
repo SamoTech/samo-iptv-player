@@ -66,16 +66,16 @@
     "diff_check": "passed",
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md",
-    "hosted_failure_loop": "7192ecd_security_ci_build_matrix_passed_artifact_validation_job_added_pending_push",
-    "remote_verification": "7192ecd_pushed_origin_main_workflow_runs_inspected"
+    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md",
+    "hosted_failure_loop": "78f0d1a_security_ci_build_matrix_artifact_validation_passed",
+    "remote_verification": "78f0d1a_pushed_origin_main_workflow_runs_inspected"
   },
   "blockers": [
     {
-      "id": "HOSTED_ARTIFACT_VALIDATION",
+      "id": "NATIVE_AND_WEB_RUNTIME_FIXTURES",
       "status": "known",
-      "reason": "7192ecd hosted Security, Flutter CI, and all platform build jobs passed; artifact existence/checksum/manifest validation was not yet a hosted job and has now been added.",
-      "continuation": "Push the artifact-validation job, wait for all dependent workflows, inspect package names/sizes/checksums/manifest, and repeat the fix loop if any job fails."
+      "reason": "78f0d1a hosted platform builds and artifact existence/checksum/manifest validation passed; native/browser runtime playback, Web persistence, signing, and device smoke evidence remain unverified.",
+      "continuation": "Run controlled native/browser playback and Web persistence fixtures; keep signing and distribution claims blocked until credentials and runtime evidence exist."
     },
     {
       "id": "NATIVE_RUNNER_PREREQUISITES",

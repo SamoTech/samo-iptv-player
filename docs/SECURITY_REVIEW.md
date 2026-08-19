@@ -11,8 +11,8 @@ This review records the security controls implemented during the Python/PySide6 
 | Credential handling | Credentials and sessions use provider-scoped secure-storage keys; passwords, tokens, MAC addresses, and signed URLs are redacted by the central logger. | `lib/infrastructure/secure_storage.dart`, `lib/core/safe_logging.dart`, secure-storage tests | Verified injected adapter/canary boundary |
 | Persistence | Drift tables keep credentials out of the database schema; transactions and rollback are tested. | `lib/infrastructure/drift_database.dart`, Drift tests | Verified in-memory SQLite boundary |
 | Dependency review | Locked dependencies are committed and CI exports dependency metadata; pull requests run dependency review. | `pubspec.lock`, `.github/workflows/flutter-ci.yml`, `.github/workflows/security.yml` | Workflow configured |
-| Secret scanning | Full-history Gitleaks jobs run in CI and security workflows. | `.github/workflows/flutter-ci.yml`, `.github/workflows/security.yml` | Workflow configured; hosted run pending |
-| CodeQL | CodeQL analyzes the repository’s GitHub Actions workflow files. Dart-specific semantic coverage and generated native/C++ autobuild coverage are not claimed because the inspected hosted run found no supported/autobuildable source surface. | `.github/workflows/security.yml`, `docs/evidence/github-actions/fb756c9.md` | Corrected workflow pending rerun |
+| Secret scanning | Full-history Gitleaks jobs run in CI and security workflows. | `.github/workflows/flutter-ci.yml`, `.github/workflows/security.yml`, `docs/evidence/github-actions/78f0d1a.md` | Hosted pass verified |
+| CodeQL | CodeQL analyzes the repository’s GitHub Actions workflow files. Dart-specific semantic coverage and generated native/C++ autobuild coverage are not claimed because the inspected hosted run found no supported/autobuildable source surface. | `.github/workflows/security.yml`, `docs/evidence/github-actions/78f0d1a.md` | Hosted workflow pass verified |
 
 ## Unresolved gates
 
@@ -20,7 +20,7 @@ The provider URL boundary is not a complete SSRF defense for every future adapte
 
 Deep links, custom URL schemes, exported Android activities, iOS universal links, and desktop protocol handlers are not yet implemented. They therefore remain outside the verified attack surface and must receive a platform-specific review before activation. Web secure storage is subject to browser-origin and HTTPS constraints; the current adapter compiles, but Web runtime persistence and key-storage behavior require a browser test.
 
-The security workflows have been executed and inspected. On fb756c9, Gitleaks passed, while CodeQL failed because the workflow requested absent JavaScript/TypeScript and unautobuildable C/C++ surfaces. The workflow was corrected to analyze GitHub Actions files only; the correction must be pushed and rerun before security acceptance. The full run record is `docs/evidence/github-actions/fb756c9.md`.
+The security workflows were executed, failures were classified and fixed, and the corrected run was inspected. On fb756c9, Gitleaks passed while CodeQL failed because the workflow requested absent JavaScript/TypeScript and unautobuildable C/C++ surfaces. On 78f0d1a, CodeQL workflow analysis and Gitleaks passed. This verifies the configured workflow scope; application SSRF, deep-link, platform secure-storage, browser, and runtime security gates remain open. Run records are under `docs/evidence/github-actions/`.
 
 ## Required next actions
 

@@ -59,3 +59,14 @@ A handoff does not mark a feature complete. Completion is recorded only in `FLUT
 | Platform jobs | Android APK/AAB, Web/bootstrap, Linux with media_kit native libraries, Windows, macOS, and unsigned iOS all passed |
 | Artifacts | `android-web-release` 131,314,917 bytes; `macos-release` 36,404,928 bytes; `windows-release` 33,812,786 bytes; `ios-unsigned-validation` 14,652,924 bytes; `linux-release` 8,259,204 bytes |
 | Remaining gate | The matrix uploaded artifacts but did not yet validate package contents, checksums, or release manifest in a dependent hosted job. `artifact-validation` was added to the Build Matrix and must be pushed and inspected next. |
+
+## Handoff — Phase 4 hosted artifact validation passed
+
+| Field | Record |
+|---|---|
+| Commit | `78f0d1a` pushed to `origin/main` |
+| Hosted workflows | Flutter CI `32203818769`, Security `32203818789`, and Build Matrix `32203818788` all passed |
+| Artifact validation | Job `95924064493` downloaded all platform artifacts, validated non-empty packages and manifest JSON, generated `SHA256SUMS` and `release-manifest.json`, and uploaded `validated-artifact-manifest` |
+| Manifest | Version `0.1.5+1`; six non-empty packages; exact bytes and SHA256 values recorded in `docs/evidence/github-actions/78f0d1a.md` |
+| Acceptance boundary | Hosted compilation and artifact integrity are verified. Runtime playback, Web persistence, device smoke tests, signing/notarization, store publication, and parity remain open. |
+| Next task | Implement Smart Import and capability-aware provider setup, then continue responsive application integration with local and hosted gates after every push. |

@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "phase3_responsive_shell_adapters_automation_local_quality_gate",
+  "last_verified_milestone": "phase4_hosted_ci_build_security_artifact_validation_passed",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -39,8 +39,8 @@
     "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
     "responsive_ui": "in_progress_responsive_material3_shell_widget_verified",
     "smart_import": "pending",
-    "ci_cd": "in_progress_hosted_flutter_ci_security_build_matrix_passed_artifact_validation_added_pending_run",
-    "release": "in_progress_tag_manual_pipeline_platform_artifacts_passed_manifest_validation_job_pending"
+    "ci_cd": "in_progress_hosted_flutter_ci_security_build_matrix_artifact_validation_passed_on_78f0d1a",
+    "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
@@ -60,7 +60,7 @@
     "media_kit_adapter": "analyzer_and_web_compile_only",
     "web_release_build": "passed_non_empty_build_web",
     "diff_check": "passed_for_automation_changes",
-    "platform_builds": "hosted_7192ecd_android_web_linux_windows_macos_ios_unsigned_passed_artifacts_inspected"
+    "platform_builds": "hosted_78f0d1a_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -71,8 +71,8 @@
     "secure_storage_plugin": "adopted_flutter_secure_storage_11_0_0_native_canaries_pending",
     "web_secure_storage": "explicitly_limited_https_webcrypto_local_storage_boundary",
     "flutter_security_audit": "in_progress_contracts_canaries_and_dependency_research",
-    "codeql": "hosted_passed_on_7192ecd_actions_scope",
-    "secret_scanning": "hosted_passed_on_7192ecd"
+    "codeql": "hosted_passed_on_78f0d1a_actions_scope",
+    "secret_scanning": "hosted_passed_on_78f0d1a"
   },
   "dependencies": {
     "flutter_riverpod": "3.4.2",
@@ -89,7 +89,7 @@
   },
   "release": {
     "workflows": "flutter_ci_security_build_release_configured_static_validated",
-    "artifacts": "web_bundle_locally_verified_native_artifacts_hosted_pending",
+    "artifacts": "hosted_platform_artifacts_sha256_manifest_and_non_empty_validation_passed",
     "github_release": "not_published_tag_and_version_gate_configured",
     "signing": "not_configured_unsigned_ios_only"
   },
@@ -112,13 +112,14 @@
     "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "remote_verification": "fb756c9_pushed_origin_main_workflow_runs_inspected",
+    "remote_verification": "78f0d1a_pushed_origin_main_workflow_runs_inspected",
     "playback_research": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
     "github_actions_fb756c9": "docs/evidence/github-actions/fb756c9.md",
     "github_actions_cbb2f32": "docs/evidence/github-actions/cbb2f32.md",
-    "github_actions_7192ecd": "docs/evidence/github-actions/7192ecd.md"
+    "github_actions_7192ecd": "docs/evidence/github-actions/7192ecd.md",
+    "github_actions_78f0d1a": "docs/evidence/github-actions/78f0d1a.md"
   },
   "blockers": [
     {

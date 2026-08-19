@@ -4,12 +4,12 @@ The repository contains generated Flutter runners for Android, iOS, Windows, mac
 
 | Target | Hosted runner | Workflow command | Artifact/evidence | Current claim |
 |---|---|---|---|---|
-| Android | `ubuntu-latest` | `flutter build apk --release`, `flutter build appbundle --release` | APK and AAB uploaded by `flutter-build.yml` | Workflow configured; hosted build pending |
+| Android | `ubuntu-latest` | `flutter build apk --release`, `flutter build appbundle --release` | APK/AAB uploaded and validated by hosted run `32203818788` | Build and artifact validation passed; runtime/device/signing pending |
 | iOS | `macos-latest` | `flutter build ios --release --no-codesign` | Unsigned application validation archive | Unsigned compile validation only; signing and device validation pending |
-| Windows | `windows-latest` | `flutter build windows --release` | ZIP of the Release runner directory | Workflow configured; hosted build pending |
-| macOS | `macos-latest` | `flutter build macos --release` | ZIP of the `.app` bundle | Workflow configured; hosted build pending |
-| Linux | `ubuntu-latest` with GTK/Clang/CMake/Ninja dependencies | `flutter build linux --release` | `.tar.xz` bundle | Workflow configured; hosted build pending |
-| Web | `ubuntu-latest` | `flutter build web --release` | Web bundle and non-empty `flutter_bootstrap.js` check | Verified locally; browser runtime playback/persistence pending |
+| Windows | `windows-latest` | `flutter build windows --release` | `samo-iptv-player-windows-x64.zip`, validated by run `32203818788` | Build and artifact validation passed; runtime/signing pending |
+| macOS | `macos-latest` | `flutter build macos --release` | `samo-iptv-player-macos-universal.zip`, validated by run `32203818788` | Build and artifact validation passed; runtime/signing/notarization pending |
+| Linux | `ubuntu-latest` with GTK/Clang/CMake/Ninja/libmpv/libepoxy dependencies | `flutter build linux --release` | `samo-iptv-player-linux-x64.tar.xz`, validated by run `32203818788` | Build and artifact validation passed; runtime smoke pending |
+| Web | `ubuntu-latest` | `flutter build web --release` | Web bundle and non-empty `flutter_bootstrap.js` check in run `32203818788` | Build and artifact validation passed; browser playback/persistence/CORS/runtime pending |
 | Android TV | Android runner plus TV device/emulator evidence | Not yet implemented | D-pad/focus evidence required | Deferred pending feasibility |
 
 ## Build boundaries
@@ -20,7 +20,7 @@ The current repository does not contain distribution certificates, provisioning 
 
 ## Local evidence
 
-The current Linux sandbox proves `flutter analyze`, 45 Flutter tests, `flutter build web --release`, and a non-empty Web bootstrap asset. It cannot prove Android SDK/device behavior, Apple builds, Windows builds, Linux desktop runtime behavior, or native media playback. These limitations are recorded in `MIGRATION_STATUS.json` and must remain visible in release documentation.
+The current Linux sandbox proves `flutter analyze`, 46 Flutter tests, `flutter build web --release`, and a non-empty Web bootstrap asset. Hosted run `32203818788` proves release compilation and non-empty packaged artifacts for Android/Web, Linux, Windows, macOS, and unsigned iOS, plus dependent checksum/manifest validation. It does not prove Android/iOS device behavior, native runtime playback, Web persistence, signing, notarization, or store publication. These limitations remain recorded in `MIGRATION_STATUS.json`.
 
 ## References
 
