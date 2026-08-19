@@ -291,6 +291,16 @@
       "id": "vercel-local-gate-116f65a",
       "path": "docs/evidence/vercel-local-gate-116f65a.md",
       "status": "verified-80-tests-web-release-assets-scripts-fixture-security-json-workflow-and-diff-pass"
+    },
+    {
+      "id": "vercel-final-hosted-gate-d65a70f",
+      "path": "docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a.md;docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a.json;docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a-browser.md",
+      "status": "verified-six-github-runs-success-vercel-ready-health-pass-browser-startup-shell"
+    },
+    {
+      "id": "final-one-file-audit-d65a70f",
+      "path": "docs/FINAL_AUDIT_REPORT.md",
+      "status": "complete-task75-audit-overall-migration-in-progress-exact-blockers-recorded"
     }
   ]
 }

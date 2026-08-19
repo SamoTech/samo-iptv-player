@@ -116,8 +116,8 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "task43_flutter_format_analyze_72_tests_web_release_bootstrap_drift_assets_automation_json_artifact_script_and_diff_checks_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_current_audit_requires_drift_reload_phone_browser_hls_native_and_final_parity_evidence",
-    "remote_verification": "final_8f70f80_flutter_ci_32245914042_success_security_32245914066_success_build_matrix_32245913992_in_progress_linux_job_96046253215_artifact_validation_queued; Vercel_dpl_8hGBmGzVUfQqyse1Ker84gAX18Hj_ready_http_health_pass_browser_boundary_recorded",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_final_d65a70f_hosted_gate_audit_complete_overall_migration_in_progress",
+    "remote_verification": "d65a70f_final_todo_checkpoint_six_github_records_success_vercel_dpl_3SXFrjNWjHDcBktn94GB3QLpjwmD_ready_http_health_pass_browser_startup_shell_recorded",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
@@ -170,6 +170,7 @@
     "hls_official_research": "docs/evidence/hls-official-research.md_ffmpeg_rfc8216_media-kit",
     "hls_controlled_fixture": "docs/evidence/hls-fixture-116f65a.md_scripts/generate_hls_fixture.sh_ffprobe_h264_aac_three_segments",
     "hls_transport": "docs/evidence/hls-transport-116f65a.md_scripts/serve_hls_fixture.py_playlist_segment_mime_cors_bytes_no_app_frame",
+    "vercel_final_hosted_gate": "docs/evidence/web-deployment/d65a70f3eb8d273cafc1b804ebdacbb8bf4e500a.md_json_browser_six_github_success_vercel_ready_health_pass",
     "vercel_public_deployment": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913.md_json_ready_http_health_pass",
     "vercel_browser_runtime": "docs/evidence/web-deployment/116f65ac436949522805470c9fbf61e5ab709913-browser.md_shell_settings_diagnostics_provider_manager_smart_import_rendered_input_persistence_hls_pending"
   },
