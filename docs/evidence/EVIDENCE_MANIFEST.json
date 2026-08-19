@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "task44_lifecycle_device_smoke_and_performance_local_gate",
+  "updated_milestone": "task47_final_parity_audit_in_progress_local_gate",
   "entries": [
     {
       "id": "phase-baseline",
@@ -96,6 +96,11 @@
       "id": "a045334-task42-playback-history-local-gate",
       "path": "docs/evidence/task42-local-quality.md",
       "status": "verified-local-no-hosted-wait-per-policy"
+    },
+    {
+      "id": "task47-final-audit-report",
+      "path": "docs/FINAL_AUDIT_REPORT.md",
+      "status": "current-one-file-audit-open-parity-and-hosted-gate-pending"
     },
     {
       "id": "task44-local-quality",

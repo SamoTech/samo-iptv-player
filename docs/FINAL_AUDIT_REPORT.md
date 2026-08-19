@@ -1,104 +1,135 @@
-# SamoTech IPTV Player Flutter Migration — Final Audit Report
+# SamoTech IPTV Player Flutter Migration
+## Final Audit Report — Current Phase 6 Boundary
 
-**Audit date:** 2026-08-19
+**Author:** Manus AI
 **Repository:** [`SamoTech/samo-iptv-player`](https://github.com/SamoTech/samo-iptv-player)
-**Branch:** `main`
-**Verified remote commit:** `cbb2f32` — `feat(ui): add responsive IPTV shell foundation`
-**Audit status:** **INCOMPLETE — migration remains in progress and release is blocked by documented evidence gaps**
+**Audited HEAD:** `5a26e8b` (`feat(task44): add lifecycle and device evidence`)
+**Previous milestones:** `d81a1e6` (Task 43), `4d50e8f` (Task 42 documentation), `a045334` (Task 42 playback-history integration)
+**Audit date:** 2026-08-19 UTC
+**Final status:** **IN PROGRESS — not release-ready and not migration-complete**
 
-## 1. Completed tasks
+## Executive conclusion
 
-The authoritative specification was converted into the dependency-ordered Todo List in `docs/FLUTTER_MIGRATION_TODO.md`. Tasks 1–7 are recorded as **DONE** from the prior verified foundation: repository reconnaissance, architecture audit, executable feature-parity extraction, dependency/platform feasibility analysis, Flutter architecture decision, genuine six-target Flutter bootstrap, and canonical domain models with typed failures.
+The repository contains a genuine Flutter multiplatform scaffold and a materially integrated IPTV application path. Tasks 42, 43, 44, 45, and 46 are documented as complete at their evidence-bounded boundaries. The implementation now connects provider adapters through canonical domain models, application services, persistence, Riverpod state, responsive presentation, a media_kit player surface, and typed playback-history persistence. Drift Web assets and startup hydration are configured, Web persistence was exercised through browser CRUD/reload, and a same-origin controlled MP4 fixture produced positive media_kit Web playback progression.
 
-The current milestone also produced verified implementation slices for provider application state, M3U/M3U8 and structured HLS parsing, Xtream catalogue mapping, evidence-bounded MAG/Stalker protocol laboratory behavior, XMLTV parsing and Riverpod EPG refresh, Drift persistence, secure-storage adapters, the playback state machine, and the media_kit backend decision. These remain **IN PROGRESS** in the Todo List because the specification requires full feature, platform, security, and runtime evidence before a row becomes verified.
+The migration **must remain IN PROGRESS**. Native Android, iOS, Windows, macOS, and Linux runtime/device smoke have not been verified. Physical-device profile-mode performance measurements have not been collected. Universal IPTV HLS compatibility is not established: the tested iptv-org HLS endpoint remained buffering in the browser checkpoint, and other sampled endpoints returned HTTP 403 or were marked geo-blocked. Several legacy Todo rows remain `IN PROGRESS` or `PENDING`, including broader integration/widget coverage, mobile/desktop implementation evidence, performance audit, release execution, and final parity prerequisites. No production release or signing claim is made.
 
-The responsive shell milestone is implemented and wired into `lib/main.dart`. `IptvShellScreen` provides wide-screen `NavigationRail` and narrow-screen `NavigationBar` destinations for Live TV, Movies, Series, EPG, Favorites, History, and Settings. The shell consumes Riverpod provider/catalogue/EPG state and displays truthful deferred-feature messages for Smart Import, library actions, and playback actions rather than presenting incomplete behavior as finished.
+> **BUILD VERIFIED ≠ RUNTIME VERIFIED ≠ DEVICE VERIFIED ≠ RELEASE VERIFIED.**
 
-CI, security, native build, release, and artifact-validation workflow foundations are now committed. They are statically validated locally but are not marked complete until hosted GitHub Actions runs and their artifacts/results are inspected.
+## 1. Audit method and authoritative requirements
 
-## 2. Verification results
+The audit followed the requested sequence: **READ → PLAN → EXECUTE → VERIFY → FIX → RE-VERIFY → AUDIT → 1 FILE REPORT**. The authoritative Task 42 specification was re-read from `pasted_content.txt`, and the dependency-ordered Todo List, feature parity matrix, migration status, AI coordination status, README, device smoke matrix, and evidence manifest were inspected before this report was written.
 
-| Verification | Result | Evidence and scope |
+The specification requires provider-to-application-to-domain-to-persistence/state-to-presentation-to-playback layering; provider DTO isolation from presentation; real Live TV, VOD, Series, EPG, favorites/library, history/resume, provider isolation, lifecycle-safe state, explicit loading/empty/error/retry boundaries, security review, deterministic tests, and separate classification of playback integration from playback runtime verification. The report does not convert any unverified requirement into a success claim.
+
+## 2. Completed tasks and changes
+
+| Task or area | Result | Evidence |
 |---|---|---|
-| Dart formatting | **PASS** | `dart format lib test`; 40 files checked, no changes at final regression |
-| Static analysis | **PASS** | `flutter analyze`; no issues found |
-| Flutter unit/widget suite | **PASS** | `flutter test`; 46 tests passed |
-| Web release build | **PASS** | `flutter build web --release`; `build/web` generated successfully |
-| Web bootstrap validation | **PASS** | `test -s build/web/flutter_bootstrap.js` |
-| Workflow structure validation | **PASS** | Four workflow files contain required automation structure and no tabs |
-| Shell/artifact script syntax | **PASS** | `bash -n scripts/validate_artifacts.sh` |
-| Artifact validator fixture | **PASS** | Temporary synthetic non-empty package produced `SHA256SUMS` and `release-manifest.json`; temporary files were removed |
-| JSON status validation | **PASS** | `jq -e . MIGRATION_STATUS.json` and `jq -e . AI_TEAM_STATUS.json` |
-| Diff whitespace validation | **PASS** | `git diff --check` |
-| Remote synchronization | **PASS** | `git fetch origin`; `main` matched `origin/main` at `cbb2f32` |
-| Native builds | **NOT RUN LOCALLY** | Android SDK, Apple, Windows, and complete Linux desktop prerequisites are unavailable in the current sandbox; hosted workflows are configured for later execution |
-| Native/browser playback | **NOT VERIFIED** | media_kit compilation and Web build pass, but no authorized controlled media fixture was played on target runtimes |
-| Hosted CI/security/release results | **PENDING** | Workflows are committed and statically checked; no hosted run evidence is claimed in this report |
+| Repository and Flutter bootstrap | Six target directories and Flutter 3.47.0/Dart 3.13.0 scaffold are present; hosted build evidence exists for prior verified commits | `MIGRATION_STATUS.json`, `docs/FLUTTER_MIGRATION_AUDIT.md`, prior hosted evidence |
+| Provider foundation and Smart Import | M3U, Xtream, and evidence-bounded MAG/Stalker contracts are preserved; Smart Import detects, reviews, validates, adds, health-checks, and protects provider identity | `docs/evidence/task41-local-quality.md`, provider and Smart Import tests |
+| Task 42 catalogue/library integration | Provider-scoped Live TV, Movies, Series, categories, details, EPG current/next context, favorites, history, deletion cleanup, and typed playback-history sink are integrated | `docs/evidence/task42-local-quality.md`, `docs/evidence/task42-execution-plan.md` |
+| Task 43 Web/runtime work | Official Drift Web assets are copied and configured; startup hydration restores persisted providers; Live TV resolves into a media_kit player surface; browser CRUD/reload and controlled MP4 playback were verified | `docs/evidence/task43-local-quality.md`, `docs/evidence/task43-browser-findings.md` |
+| Task 44 lifecycle/device/performance boundary | `AppLifecycleListener` pauses playback on inactive/hidden/paused/detached states, avoids automatic foreground resume, and disposes lifecycle/playback resources; platform capability and measurement limitations are recorded | `docs/evidence/task44-local-quality.md`, `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
+| External reference research | Kiddac EStalker/XStreamity and IPTVnator were inspected read-only; no code reuse was claimed; README acknowledgements were added | `docs/EXTERNAL_PROJECT_RESEARCH.md`, `docs/evidence/external-reference-browser-findings.md` |
+| iptv-org sample-list testing | The official public-category M3U URL was added through Smart Import without credentials, parsed into the active catalogue, and bounded-probed for current availability/error behavior | `docs/SAMPLE_PLAYLISTS.md`, `docs/evidence/iptv-org-public-validation.json`, `docs/evidence/task43-official-research.md` |
 
-The final local regression command was:
+## 3. Verification results
 
-```text
-cd /home/ubuntu/samo-iptv-player
-/home/ubuntu/flutter/bin/dart format lib test
-/home/ubuntu/flutter/bin/flutter analyze
-/home/ubuntu/flutter/bin/flutter test
-/home/ubuntu/flutter/bin/flutter build web --release
-test -s build/web/flutter_bootstrap.js
-python3 scripts/validate_repository_automation.py
-bash -n scripts/validate_artifacts.sh
-git diff --check
-```
+### 3.1 Local quality gate
 
-It completed with `FINAL_REGRESSION=PASS`.
+The final Task 44 local gate passed after the lifecycle implementation and documentation updates. The gate ran formatting, analysis, tests, Web release build, Drift asset checks, repository automation validation, artifact-script syntax validation, bounded iptv-org validation, JSON validation, and diff validation.
 
-## 3. Changes made
-
-| Area | Changes |
+| Check | Result |
 |---|---|
-| Application architecture | Added Riverpod EPG refresh integration, runtime dependency providers, provider application persistence hooks, and the production composition-root overrides |
-| Persistence | Added Drift 2.34.3 / drift_flutter 0.3.1 adapter, generated database source, migrations, indexes, transaction handling, and real in-memory SQLite tests |
-| Secure credentials | Added flutter_secure_storage 11.0.0 adapter with provider-scoped credential/session keys, deletion/clear operations, and injected canary tests |
-| Playback | Added media_kit 1.2.6 adapter, media_kit_video 2.0.1 integration, media_kit_libs_video 1.0.7 dependency, playback backend decision record, and Web compilation evidence |
-| UI | Added responsive Material 3 IPTV shell, catalogue/EPG/settings/library surfaces, responsive navigation, and widget tests for initial state and navigation |
-| Provider/protocol foundations | Preserved and integrated provider registry/application state, M3U/HLS parsing, Xtream metadata/catalogue state, XMLTV, and evidence-bounded MAG laboratory behavior |
-| Automation | Added `.github/workflows/flutter-ci.yml`, `security.yml`, `flutter-build.yml`, and `flutter-release.yml` with correct hosted-runner boundaries and explicit unsigned iOS handling |
-| Artifact validation | Added `scripts/validate_artifacts.sh` for non-empty package checks, SHA256 output, and machine-readable release manifests |
-| Documentation | Updated Todo, parity, migration status, AI team status, handoffs, dependency/decision records, and added security, platform matrix, release pipeline, and playback decision documents |
-| Governance | Preserved document ownership/protection controls and `.github/CODEOWNERS`; no original Python source was deleted as a substitute for parity |
+| `dart format lib test` | PASS; 50 files checked, no changes required |
+| `flutter analyze` | PASS; no issues |
+| `flutter test` | PASS; 72 tests |
+| `flutter build web --release` | PASS |
+| `build/web/flutter_bootstrap.js` | PASS; non-empty |
+| `build/web/sqlite3.wasm` | PASS; non-empty |
+| `build/web/drift_worker.js` | PASS; non-empty |
+| `scripts/validate_repository_automation.py` | PASS; four workflow files validated |
+| `bash -n scripts/validate_artifacts.sh` | PASS |
+| `scripts/validate_iptv_org_playlist.py --max-probes 5` | PASS; bounded 38-entry list validation |
+| JSON validation | PASS for migration, AI, evidence manifest, and iptv-org result JSON |
+| `git diff --check` | PASS |
 
-## 4. Blocked items and exact reasons
+The test suite includes provider isolation, catalogue state, EPG, Drift persistence, secure-storage canaries, playback state, provider hydration, and typed playback-history coverage. The 72-test result is regression evidence; it is not a substitute for native device or profile-mode integration testing.
 
-| Blocker | Exact reason | Required evidence/action |
+### 3.2 Browser runtime and persistence
+
+The local Web release was served with the required WASM content type and cross-origin isolation headers. Drift reported `WasmStorageImplementation.opfsLocks` and the known missing browser feature `dedicatedWorkersInSharedWorkers`. A synthetic M3U provider was added through the real Smart Import path, remained present after reload, and restored its catalogue after asynchronous startup hydration.
+
+A same-origin copy of the official media_kit sample MP4 rendered decoded frames in the Flutter player surface. The player reported a one-minute duration, displayed a frame, and displayed a different frame after a short wait. This is positive **controlled Web playback** evidence. It does not establish every codec, HLS variant, provider header requirement, browser, or native backend.
+
+The iptv-org public-category list returned HTTP 200, contained 38 entries, and was successfully detected as M3U, registered, health-checked, and rendered in Live TV. A sampled HLS channel reached the player route but remained buffering at `00:00 / 00:00`; three other sampled endpoints returned HTTP 403, including geo-blocked entries. These results demonstrate real parsing, provider registration, category rendering, and error/availability paths, not universal stream availability.
+
+### 3.3 Device and platform audit
+
+Only a Linux desktop device was enumerated in the sandbox. `flutter doctor` reported that the Android SDK was unavailable; no Chrome executable was recognized by the Flutter toolchain; and the Linux desktop toolchain was missing clang++, CMake, Ninja, and GTK 3 development libraries. No macOS or Windows host was available. Therefore native device smoke was not fabricated from hosted build results.
+
+| Platform | Build | Runtime | Device smoke | Release |
+|---|---|---|---|---|
+| Android | Verified by prior hosted artifact jobs | NOT TESTED | NOT TESTED | NO; unsigned/unpublished |
+| iOS | Prior unsigned hosted validation | NOT TESTED | NOT TESTED; macOS/Xcode unavailable | NO; signing unavailable |
+| Windows | Prior hosted build | NOT TESTED | NOT TESTED; Windows host unavailable | NO; signing/packaging pending |
+| macOS | Prior hosted build | NOT TESTED | NOT TESTED; macOS host unavailable | NO; notarization/signing pending |
+| Linux | Prior hosted build with dependency hardening | NOT TESTED; local toolchain unavailable | NOT TESTED | NO; package/release acceptance pending |
+| Web | Local and prior hosted bundle checks | **YES, bounded** in Chromium local fixtures | PARTIAL; no browser/version matrix | NO; no production publication |
+
+The canonical matrix is maintained in `docs/evidence/DEVICE_SMOKE_MATRIX.md`.
+
+### 3.4 Performance measurements
+
+Flutter’s official performance guidance recommends physical devices and profile mode for representative frame measurements.[1] The available measurements are therefore recorded as local baselines, not formal performance acceptance.
+
+| Measurement | Result | Boundary |
+|---|---:|---|
+| Web release footprint | 57,472,538 bytes across 45 files | Local disk footprint; not compressed CDN size |
+| `main.dart.js` | 3,221,373 bytes | Local asset size |
+| `sqlite3.wasm` | 748,424 bytes | Local Drift asset size |
+| `drift_worker.js` | 354,758 bytes | Local Drift asset size |
+| Loopback `/` response | HTTP 200; approximately 1.0 ms total | Local server only |
+| Loopback `/main.dart.js` | HTTP 200; approximately 2.7 ms total | Local server only |
+| Loopback `/sqlite3.wasm` | HTTP 200; approximately 1.4 ms total | Local server only |
+| Full Flutter test suite | 72 tests; 11.568 seconds wall time | Sandbox host timing only |
+
+No frame-time, jank, memory, battery, GPU, native startup, or physical-device measurement is claimed.
+
+## 4. Security and architecture audit
+
+The implemented path retains the intended dependency direction. Presentation routes request provider/application services and canonical models; provider DTOs are not used as the presentation contract. M3U parsing and HTTP transport remain in infrastructure, persistence remains behind application contracts, and playback is routed through `PlaybackController` and `MediaKitPlaybackEngine` rather than direct native calls from widgets.
+
+Credential and session boundaries remain explicit. No real IPTV credentials, MAC addresses, authorization headers, cookies, or signed provider URLs were used in testing. The iptv-org sample URL is public and credential-free, but the destination streams remain external and availability/rights are not guaranteed by SamoTech IPTV Player. Existing security and redaction evidence remains historical and current status remains bounded; full application/runtime security closure is not claimed.
+
+## 5. Open items and exact blockers
+
+| Open item | Exact reason | Required action |
 |---|---|---|
-| Native runner prerequisites | The current Linux sandbox cannot prove Android SDK/device behavior, iOS/macOS builds, Windows builds, or complete Linux desktop runtime behavior. | Run `.github/workflows/flutter-build.yml` on its hosted runners and inspect every target artifact and log |
-| Web persistence runtime | Drift Web persistence requires the documented Web SQLite assets and browser runtime validation; the current Web result proves compilation only. | Add/validate `sqlite3.wasm` and `drift_worker.js` according to the selected Drift Web setup, then run browser persistence tests |
-| Controlled playback fixtures | No authorized HLS/media fixture was played on native or browser targets. | Run play/pause/seek/volume/subtitle/buffering/recovery/lifecycle/surface tests with synthetic or authorized fixtures |
-| Incomplete feature surfaces | Smart Import, provider setup UI/actions, detail views, player controls, favorites/history queries/actions, artwork, recording, subtitles, and resume behavior are not complete. | Implement and test the remaining dependent tasks without changing the authoritative requirements |
-| Integration/performance evidence | Startup, registration, local M3U, synthetic Xtream, persistence lifecycle, playback lifecycle, benchmark, memory, and rebuild performance gates remain open. | Add and execute integration/performance suites |
-| Security hosted results | CodeQL, dependency review, and Gitleaks workflows are configured but have not produced hosted evidence in this audit. | Execute workflows on GitHub and attach logs/results to the next audit |
-| MAG production compatibility | No authorized token-bearing production portal trace exists in the inspected evidence. | Keep MAG support evidence-bounded; accept sanitized authorized traces only if supplied |
-| Signing and distribution | No signing certificates, provisioning profiles, notarization credentials, store credentials, or equivalent secrets are present. | Configure project-owned signing securely; validate signed artifacts before claiming release readiness |
-
-## 5. Remaining actions
-
-The next dependency-ready work is to complete the responsive shell rather than treat its foundation as final: implement Smart Import’s Detect → Review → Validate → Add workflow, provider setup and selection actions, catalogue details, favorites/history queries, playback surface and controls, and the required mobile and desktop lifecycle behavior. The Web-specific secure-storage and persistence boundaries must be validated in a browser, and Android TV remains deferred until D-pad/focus feasibility is evidenced.
-
-The hosted workflows must then be executed and reviewed. The build matrix must produce Android, unsigned iOS validation, Windows, macOS, Linux, and Web artifacts. The release pipeline must enforce the semantic tag and `pubspec.yaml` version match, validate artifacts, produce checksums and a manifest, and remain blocked from signed distribution until credentials and signing evidence are configured. No GitHub Release was published during this audit.
-
-The parity gate in `docs/FLUTTER_FEATURE_PARITY_MATRIX.md` is not passed. Tasks 33–35 must not remove the original Python/PySide6 behavioral reference, declare final regression complete, or produce a final release until the missing implementation and evidence are resolved. After that work, rerun the full regression, execute the parity gate against the authoritative specification and original repository, update all status artifacts, and replace this report with the next evidence-backed acceptance report.
+| Native runtime/device smoke | No Android SDK/device, no macOS/Xcode host, no Windows host, and incomplete Linux desktop toolchain in the sandbox | Run controlled fixtures on authorized native runners/devices and record lifecycle, playback, persistence, and secure-storage evidence |
+| Profile-mode performance audit | Physical devices and profile mode are unavailable in the sandbox | Collect startup, frame/jank, memory, catalogue/search, database, artwork, and playback measurements on representative devices |
+| Universal HLS/provider compatibility | The iptv-org HLS sample buffered without a decoded frame; other endpoints returned 403 or were geo-blocked | Test authorized HLS fixtures across browser/native backends and document supported/unsupported variants |
+| Full VOD/Series playback closure | Catalogue/details/history boundaries are integrated, but the final audit must not infer complete episode/movie runtime coverage from Live TV or MP4 evidence | Exercise authorized VOD and Series stream fixtures through the same player surface |
+| EPG refresh/cache closure | Current/next provider context is integrated, while full refresh/cache behavior remains marked partial in the parity matrix | Add refresh failure, cache hit/miss, timezone, and multi-channel integration evidence |
+| Broader integration/widget coverage | The authoritative Todo still marks integration and several widget/performance rows as open | Add and run deterministic integration/widget suites on supported runners |
+| Release/signing | No signed artifacts, store submission, notarization, or production publication was performed | Configure authorized signing and run the release workflow only after parity closure |
+| Final hosted gate | Intermediate pushes were intentionally not waited on under the user-confirmed policy; the final Todo-list commit has not yet been created or inspected | Make the final Todo-list/audit commit, wait for Flutter CI, Security, Build Matrix, all platform jobs, and dependent artifact validation, then fix any failures |
+| Legacy Todo prerequisites | Rows 8–26, 29–36 still contain `IN PROGRESS` or `PENDING` statuses for broader protocol, UX, integration, security, performance, release, and final parity work | Reconcile each row against evidence before changing its status; do not silently close historical prerequisites |
 
 ## 6. Final status
 
-> **The migration has a verified Flutter foundation and a pushed responsive IPTV shell milestone, but it is not a complete or release-ready replacement for the Python/PySide6 player.**
+The migration is **not complete**. The repository is in a strong, locally verified intermediate state with a working Flutter Web application path, controlled Web persistence, controlled Web playback, lifecycle-aware player disposal/pause behavior, provider-backed catalogue/library integration, and an opt-in external public-list test reference. It is not a production IPTV client release and does not claim universal platform or stream support.
 
-The repository is synchronized at `cbb2f32` on `origin/main`. Local quality gates pass with 46 tests and a Web release bundle. The correct final classification is **IN PROGRESS / BLOCKED FOR FINAL ACCEPTANCE**, not complete, because native target builds, runtime playback, Web persistence, remaining product surfaces, hosted security/build evidence, signing, parity closure, and release validation are still outstanding.
+Task 47 remains **PENDING** until the open parity items are either closed with implementation and evidence or explicitly classified as deferred/blocked in the Todo List and parity matrix. The final Todo-list commit must be the last milestone requiring full hosted inspection. Until that commit’s Flutter CI, Security, Build Matrix, all platform jobs, and dependent artifact validation are inspected and green, the repository status must remain **IN PROGRESS**.
 
 ## References
 
-[1]: https://github.com/SamoTech/samo-iptv-player "SamoTech IPTV Player repository"
-[2]: https://docs.flutter.dev/deployment "Flutter deployment documentation"
-[3]: https://docs.flutter.dev/platform-integration/web/building "Flutter Web build documentation"
-[4]: https://docs.github.com/en/actions/using-workflows/reusing-workflows "GitHub reusable workflows documentation"
-[5]: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning "GitHub code scanning documentation"
-[6]: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependency-review "GitHub dependency review documentation"
-[7]: https://github.com/gitleaks/gitleaks-action "Gitleaks GitHub Action"
+[1]: https://docs.flutter.dev/perf/ui-performance "Flutter UI performance profiling"
+[2]: https://api.flutter.dev/flutter/widgets/AppLifecycleListener-class.html "Flutter AppLifecycleListener API"
+[3]: https://docs.flutter.dev/platform-integration/desktop "Flutter desktop support"
+[4]: https://docs.flutter.dev/deployment/ios "Flutter iOS deployment"
+[5]: https://drift.simonbinder.eu/platforms/web/ "Drift Web platform guide"
+[6]: https://pub.dev/packages/media_kit "media_kit package documentation"
+[7]: https://github.com/iptv-org/iptv "iptv-org official repository README and legal boundary"
+[8]: https://iptv-org.github.io/iptv/categories/public.m3u "iptv-org public-category sample playlist"

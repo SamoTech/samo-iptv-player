@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "task44_lifecycle_device_smoke_and_performance_local_gate",
+  "last_verified_milestone": "task47_final_parity_audit_in_progress_local_gate",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -11,7 +11,7 @@
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
     "linux": "build_verified_on_eb86386_runtime_device_release_unverified_linux_workflow_hardening_hosted_green",
-    "web": "release_bundle_verified_composition_root_and_media_kit_compile_only",
+    "web": "release_bundle_and_drift_assets_verified_bounded_chromium_persistence_and_media_kit_mp4_runtime_verified_hls_matrix_pending",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
   "features": {
@@ -113,7 +113,7 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "task43_flutter_format_analyze_72_tests_web_release_bootstrap_drift_assets_automation_json_artifact_script_and_diff_checks_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_task47_current_boundary_open_parity_blockers_and_remaining_actions",
     "remote_verification": "e9457dc_last_fully_green_origin_main_flutter_ci_32233436046_security_32233436056_build_matrix_32233435984_artifact_validation_green; e055adb_and_prior_history_preserved",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
