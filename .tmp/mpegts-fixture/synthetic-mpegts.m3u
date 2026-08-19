@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="controlled-mpegts" group-title="Runtime Closure",Controlled MPEG-TS Fixture
+http://127.0.0.1:8091/fixture.ts

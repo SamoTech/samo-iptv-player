@@ -8,7 +8,7 @@ The decision is based on the documented platform matrix and capability coverage.
 
 ## Web boundary
 
-Web remains a separate verification boundary. The controlled same-origin MP4 fixture has produced a decoded Web frame, and a local synthetic H.264/AAC HLS fixture now passes playlist/segment MIME, controlled CORS, manifest-reference, and segment-byte checks. The Samo application has not yet produced an HLS decoded frame; the sampled iptv-org HLS route remained buffering or was externally blocked, so HLS is not solved. HLS.js uses HTML5 video and MediaSource Extensions, supports adaptive live/VOD playback and recovery, and requires CORS-enabled HLS resources [3]. `video_player_web_hls` documents an hls.js-based Web integration but remains browser-codec dependent [4]. No fallback backend is introduced because no authorized controlled fixture has demonstrated a specific media_kit HLS compatibility gap that a second backend would solve.
+Web remains a separate verification boundary. The controlled same-origin MP4 fixture has produced a decoded Web frame. The controlled H.264/AAC HLS fixture first demonstrated a media_kit Web failure before segment fetch, while an isolated hls.js/MSE probe and then the actual Flutter application path produced decoded frames. The rebuilt application observed `State: playing · frames: 19 · 320×180` with no displayed error, so `WebHlsPlaybackEngine` is now the evidence-justified Web HLS backend for the controlled fixture. HLS.js uses HTML5 video and MediaSource Extensions, supports adaptive live/VOD playback and recovery, and requires CORS-enabled HLS resources [3]. `video_player_web_hls` documents an hls.js-based Web integration but remains browser-codec dependent [4]. This does not certify production IPTV HLS, provider authentication, or arbitrary codecs. Direct Web MPEG-TS is separately routed to no backend and remains NOT_VERIFIED because the browser path has no direct-TS MSE/transmux evidence.
 
 ## Platform evidence matrix
 
@@ -16,8 +16,8 @@ Web remains a separate verification boundary. The controlled same-origin MP4 fix
 |---|---|---|---|---|---|---|
 | media_kit package compatibility | Documented candidate | Documented candidate | Documented candidate | Documented candidate | Documented candidate | Documented candidate |
 | Local build verified here | No Android SDK | Requires macOS | Requires macOS | Requires Windows | Missing desktop deps | Yes, Web app bundle only |
-| IPTV live HLS/HTTP fixture | Pending device/runner | Pending device/runner | Pending runner | Pending runner | Pending runner | Local synthetic fixture transport only; application decoded frame pending |
-| MPEG-TS / non-HLS protocol | Unclaimed | Unclaimed | Unclaimed | Unclaimed | Unclaimed | Unclaimed |
+| IPTV live HLS/HTTP fixture | Pending device/runner | Pending device/runner | Pending runner | Pending runner | Pending runner | Controlled Web HLS fixture VERIFIED through WebHlsPlaybackEngine; production/provider-backed HLS and native targets remain unverified |
+| MPEG-TS / non-HLS protocol | Unclaimed | Unclaimed | Unclaimed | Unclaimed | Unclaimed | Direct Web MPEG-TS explicitly NOT_VERIFIED/no browser backend; native media_kit remains a candidate pending target runtime |
 | Subtitles | Adapter maps external URI | Pending runner | Pending runner | Pending runner | Pending runner | Pending browser fixture |
 | Fullscreen/surface integration | Platform shell pending | Platform shell pending | Platform shell pending | Platform shell pending | Platform shell pending | Browser/player surface pending |
 
@@ -40,10 +40,10 @@ The next playback tasks are to connect the controlled local fixture to a verifie
 
 The phase now routes provider-resolved media through `ResolvedStream` → `StreamProtocolDetector` → `PlaybackCapabilityResolver` → `PlaybackBackendResolver`/`PlaybackBackendSelector` before the existing `PlaybackEngine`. M3U remains a playlist/container; Xtream and MAG/Stalker remain provider/control-plane protocols. The resolved entry, not the provider label, determines the media protocol and backend outcome.
 
-The first backend remains media_kit. The resolver returns a media_kit candidate with `PARTIAL` or `NOT_VERIFIED` when only package/transport evidence exists, and returns no backend with `UNSUPPORTED` for Web RTSP, RTMP, RTP, UDP, and SRT. It does not add an IPTV proxy, credential-forwarding relay, SSRF-prone stream proxy, open CORS relay, or speculative fallback.
+The first native backend remains media_kit. On Web, the resolver selects `webHls` for HLS, `webNative` for progressive MP4 candidates, and no backend for direct MPEG-TS or browser-incompatible RTSP, RTMP, RTP, UDP, and SRT. It does not add an IPTV proxy, credential-forwarding relay, SSRF-prone stream proxy, open CORS relay, or speculative fallback.
 
 The controller now exposes `StreamHealthState` and `PlaybackDiagnostic` with protocol, backend, stage, retryability, platform, timestamp, commit, and app-version fields. Diagnostic URI serialization is origin-only because provider paths can contain credentials or signed-resource material.
 
-The controlled direct MPEG-TS fixture passed FFmpeg/ffprobe and localhost `video/mp2t` transport checks but did not produce an application decoded frame. The controlled HLS fixture retains its prior manifest/variant/segment transport evidence without an application decoded frame. The Web shell and release bundle passed; native target rows remain separate and `NOT_VERIFIED` unless a target-specific decoded-frame observation exists.
+The controlled direct MPEG-TS fixture passed FFmpeg/ffprobe and localhost `video/mp2t` transport checks, and Smart Import/provider resolution loaded it into the application. The Web application produced no decoded frame for direct MPEG-TS; after backend-dispatch correction, direct Web MPEG-TS selects no backend rather than entering the HLS engine. The controlled HLS fixture produced 19 application decoded frames at 320×180 through WebHlsPlaybackEngine. The Web shell and release bundle passed; native target rows remain separate and `NOT_VERIFIED` unless a target-specific decoded-frame observation exists.
 
 See `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`, `docs/evidence/protocol-fixtures.md`, `docs/evidence/protocol-platform-status.md`, and `build/protocol-static-boundary-scan.txt` for the current evidence boundary.

@@ -12,7 +12,7 @@ enum PlaybackCapabilityStatus {
   blockedExternal,
 }
 
-enum PlaybackBackend { mediaKit, webHls, none }
+enum PlaybackBackend { mediaKit, webNative, webHls, none }
 
 final class PlaybackCapabilities {
   const PlaybackCapabilities({
@@ -126,12 +126,15 @@ final class PlaybackCapabilityResolver {
     }
 
     final isWeb = platform == PlaybackPlatform.web;
-    final verifiedWebProgressive =
+    final isWebProgressive =
         isWeb &&
         (protocol == StreamProtocol.http || protocol == StreamProtocol.https) &&
-        stream.mediaContainer == StreamContainer.mp4 &&
+        stream.mediaContainer == StreamContainer.mp4;
+    final verifiedWebProgressive =
+        isWebProgressive &&
         stream.security == StreamSecurityClassification.localFixture;
     final webHlsBackend = isWeb && protocol == StreamProtocol.hls;
+    final directWebMpegTs = isWeb && protocol == StreamProtocol.mpegTs;
     final verifiedWebHls =
         webHlsBackend &&
         stream.security == StreamSecurityClassification.localFixture;
@@ -140,13 +143,18 @@ final class PlaybackCapabilityResolver {
         : webHlsBackend
         ? PlaybackCapabilityStatus.partial
         : PlaybackCapabilityStatus.notVerified;
+    final backend = webHlsBackend
+        ? PlaybackBackend.webHls
+        : isWebProgressive
+        ? PlaybackBackend.webNative
+        : directWebMpegTs
+        ? PlaybackBackend.none
+        : PlaybackBackend.mediaKit;
 
     return PlaybackCapabilities(
       platform: platform,
       protocol: protocol,
-      backend: webHlsBackend
-          ? PlaybackBackend.webHls
-          : PlaybackBackend.mediaKit,
+      backend: backend,
       status: status,
       http: protocol == StreamProtocol.http,
       https: protocol == StreamProtocol.https,
@@ -197,13 +205,21 @@ final class PlaybackBackendResolver implements PlaybackBackendSelector {
       PlaybackCapabilityStatus.verified =>
         capabilities.backend == PlaybackBackend.webHls
             ? 'The Web HLS backend has bounded decoded-frame verification for the controlled local fixture; production IPTV HLS remains unverified.'
+            : capabilities.backend == PlaybackBackend.webNative
+            ? 'The browser-native Web video backend has bounded verification for the controlled local MP4 fixture.'
             : 'The selected media_kit path has bounded verification for this protocol/platform classification.',
+
       PlaybackCapabilityStatus.partial =>
         capabilities.backend == PlaybackBackend.webHls
             ? 'The Web HLS backend is evidence-justified, but this non-fixture stream lacks bounded application decoded-frame evidence.'
             : 'The selected media_kit path has transport or parser evidence but no decoded-frame proof for this protocol/platform.',
 
-      PlaybackCapabilityStatus.notVerified => 'media_kit is the primary backend candidate, but this protocol/platform lacks target runtime decoded-frame evidence.',
+      PlaybackCapabilityStatus.notVerified =>
+        capabilities.backend == PlaybackBackend.none
+            ? 'Direct MPEG-TS is not verified on Web; no direct browser backend was selected.'
+            : capabilities.backend == PlaybackBackend.webNative
+            ? 'The browser-native Web video backend is a candidate, but this progressive stream lacks target runtime decoded-frame evidence.'
+            : 'media_kit is the primary backend candidate, but this protocol/platform lacks target runtime decoded-frame evidence.',
       PlaybackCapabilityStatus.unsupported => 'This protocol is unavailable on the selected platform; no backend was selected.',
       PlaybackCapabilityStatus.blockedExternal => 'An external provider or runtime prerequisite blocks backend verification.',
     };
@@ -220,12 +236,20 @@ final class PlaybackBackendResolver implements PlaybackBackendSelector {
         PlaybackCapabilityStatus.verified =>
           capabilities.backend == PlaybackBackend.webHls
               ? 'Controlled Web HLS fixture decoded-frame evidence: 320×180 frames observed through WebHlsPlaybackEngine; production IPTV HLS remains NOT_VERIFIED.'
+              : capabilities.backend == PlaybackBackend.webNative
+              ? 'Controlled Web MP4 decoded-frame evidence through the browser-native video backend; bounded to HTTP(S) progressive media.'
               : 'Controlled Web MP4 decoded-frame evidence; bounded to HTTP(S) progressive media.',
+
         PlaybackCapabilityStatus.partial =>
           capabilities.backend == PlaybackBackend.webHls
               ? 'Web HLS backend is implemented, but this non-fixture path lacks application decoded-frame evidence.'
               : 'Controlled HLS manifest/segment transport evidence without application decoded-frame evidence.',
-        PlaybackCapabilityStatus.notVerified => 'Official media_kit package/platform documentation only; target runtime evidence is pending.',
+        PlaybackCapabilityStatus.notVerified =>
+          capabilities.backend == PlaybackBackend.none
+              ? 'Direct Web MPEG-TS has no selected browser backend; application decoded-frame evidence is absent.'
+              : capabilities.backend == PlaybackBackend.webNative
+              ? 'Browser-native Web video is the candidate backend; target runtime evidence is pending.'
+              : 'Official media_kit package/platform documentation only; target runtime evidence is pending.',
         PlaybackCapabilityStatus.unsupported =>
           'Browser/platform transport boundary; no proxy or relay is used.',
         PlaybackCapabilityStatus.blockedExternal => null,

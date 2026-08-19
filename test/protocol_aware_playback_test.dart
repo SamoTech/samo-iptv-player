@@ -136,7 +136,7 @@ void main() {
       );
 
       expect(selection.status, PlaybackCapabilityStatus.verified);
-      expect(selection.backend, PlaybackBackend.mediaKit);
+      expect(selection.backend, PlaybackBackend.webNative);
     },
   );
 
@@ -150,7 +150,9 @@ void main() {
     );
 
     expect(selection.status, PlaybackCapabilityStatus.notVerified);
-    expect(selection.backend, PlaybackBackend.mediaKit);
+    expect(selection.backend, PlaybackBackend.none);
+    expect(selection.reason, contains('Direct MPEG-TS'));
+    expect(selection.isUnavailable, isTrue);
   });
 
   test('limits Web HLS VERIFIED status to the controlled local fixture', () {

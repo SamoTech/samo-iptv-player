@@ -4,6 +4,7 @@ import 'dart:ui_web' as ui_web;
 
 import 'package:web/web.dart' as web;
 
+import '../application/playback_capabilities.dart';
 import '../application/playback_contract.dart';
 import '../application/playback_diagnostics.dart';
 import '../application/playback_runtime.dart';
@@ -46,21 +47,40 @@ PlaybackSession createPlaybackSession(domain.ResolvedPlayback media) {
     viewType,
     (int _, {Object? params}) => video,
   );
-  final engine = WebHlsPlaybackEngine(video: video);
+  final resolved = media.resolvedStream;
+  final selection = resolved == null
+      ? null
+      : const PlaybackBackendResolver().select(
+          resolved,
+          platform: PlaybackPlatform.web,
+        );
+  final engine = selection == null || selection.backend == PlaybackBackend.none
+      ? WebUnavailablePlaybackEngine(
+          message:
+              selection?.reason ??
+              'This Web playback request has no resolved media backend.',
+        )
+      : WebHlsPlaybackEngine(
+          video: video,
+          useHls: selection.backend == PlaybackBackend.webHls,
+        );
   return PlaybackSession(
     engine: engine,
     surface: WebPlaybackSurface(video, viewType),
-    runtimeSource: engine,
+    runtimeSource: engine is PlaybackRuntimeSource
+        ? engine as PlaybackRuntimeSource
+        : null,
   );
 }
 
 final class WebHlsPlaybackEngine
     implements PlaybackEngine, PlaybackRuntimeSource {
-  WebHlsPlaybackEngine({required this.video}) {
+  WebHlsPlaybackEngine({required this.video, required this.useHls}) {
     _listenToVideoEvents();
   }
 
   final web.HTMLVideoElement video;
+  final bool useHls;
   final async.StreamController<PlaybackRuntimeEvent> _runtimeEvents =
       async.StreamController<PlaybackRuntimeEvent>.broadcast();
   final List<({String type, web.EventListener listener})> _listeners = [];
@@ -96,6 +116,17 @@ final class WebHlsPlaybackEngine
       ),
     );
     final uri = (media.resolvedStream?.uri ?? media.stream.url).toString();
+    if (!useHls) {
+      video.src = uri;
+      video.load();
+      _emit(
+        PlaybackRuntimeEvent(
+          kind: PlaybackRuntimeEventKind.openCompleted,
+          stage: StreamHealthState.connected,
+        ),
+      );
+      return;
+    }
     if (!_HlsJs.isSupported()) {
       throw const PlaybackFailure(
         'Web HLS playback is unavailable on this browser.',
@@ -440,4 +471,45 @@ final class WebHlsPlaybackEngine
       throw const PlaybackFailure('Playback engine is disposed.');
     }
   }
+}
+
+final class WebUnavailablePlaybackEngine implements PlaybackEngine {
+  WebUnavailablePlaybackEngine({required this.message});
+
+  final String message;
+
+  Never _unavailable() => throw PlaybackFailure(message);
+
+  @override
+  Future<void> open(domain.ResolvedPlayback media) async => _unavailable();
+
+  @override
+  Future<void> play() async => _unavailable();
+
+  @override
+  Future<void> pause() async => _unavailable();
+
+  @override
+  Future<void> stop() async => _unavailable();
+
+  @override
+  Future<void> seek(Duration position) async => _unavailable();
+
+  @override
+  Future<void> setVolume(double volume) async => _unavailable();
+
+  @override
+  Future<void> setFullscreen(bool fullscreen) async => _unavailable();
+
+  @override
+  Future<void> setSubtitle(domain.Subtitle? subtitle) async => _unavailable();
+
+  @override
+  Future<void> recover() async => _unavailable();
+
+  @override
+  Future<void> onLifecycle(PlaybackLifecycle lifecycle) async {}
+
+  @override
+  Future<void> dispose() async {}
 }
