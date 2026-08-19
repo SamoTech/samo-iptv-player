@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "phase6_linux_retry_repair_hosted_verified",
+  "updated_milestone": "phase6_linux_apt_index_retry_repair_pending_hosted_verification",
   "entries": [
     {
       "id": "phase-baseline",
@@ -81,6 +81,11 @@
       "id": "github-actions-2ccb1f2",
       "path": "docs/evidence/github-actions/2ccb1f2.md",
       "status": "verified-green"
+    },
+    {
+      "id": "github-actions-ca76e8a",
+      "path": "docs/evidence/github-actions/ca76e8a.md",
+      "status": "failed-linux-apt-index-timeout-repair-required"
     },
     {
       "id": "provider-management-local-quality",

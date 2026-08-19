@@ -21,3 +21,7 @@ The first hardened attempt at `059acb6` failed after apt installation succeeded 
 The final evidence push `977ebbd` passed Flutter CI (`32223648243`) and Security (`32223648249`), and Android/Web, Windows, macOS, and iOS Build Matrix jobs passed. The Linux dependency step in Build Matrix `32223648247` failed with exit code 124 at `2026-08-19T06:38:02Z`; the step-level `timeout-minutes: 15` terminated the job while apt diagnostics were still being printed. Dependent artifact validation was skipped. This is classified as a hosted runner/network package-install timeout, not an application or documentation failure.
 
 The repair must retain the Linux target, keep bounded APT command timeouts and diagnostics, and avoid allowing a slow package mirror to consume the entire matrix job without a controlled retry path. The workflow will use the existing supported `ubuntu-latest` runner and explicit APT behavior, with a bounded per-attempt installation/retry strategy recorded in the workflow itself.
+
+## ca76e8a follow-up
+
+The 2ccb1f2 repair successfully added an install retry, but ca76e8a demonstrated that the hosted mirror can stall during `apt-get update` itself. The Linux step began at `06:51:31Z`, the single bounded update attempt timed out at `07:01:39Z` with exit code 124, and the install retry loop was never reached. The next repair therefore retries both the APT index refresh and package installation, with a 55-minute step envelope covering the deliberately bounded worst case while preserving explicit failure rather than accepting partial dependencies.

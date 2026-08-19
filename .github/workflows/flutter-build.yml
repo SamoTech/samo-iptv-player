@@ -53,7 +53,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
       - name: Install Linux desktop dependencies
-        timeout-minutes: 35
+        timeout-minutes: 55
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
@@ -80,7 +80,17 @@ jobs:
             -o Acquire::https::Timeout=30
             -o DPkg::Lock::Timeout=60
           )
-          timeout --foreground 10m sudo apt-get update -y "${apt_options[@]}"
+          updated=0
+          for attempt in 1 2; do
+            echo "Refreshing APT indexes (attempt ${attempt}/2)."
+            if timeout --foreground 10m sudo apt-get update -y "${apt_options[@]}"; then
+              updated=1
+              break
+            fi
+            echo "APT update attempt ${attempt} failed; retrying once for transient hosted-mirror failures."
+            sleep 5
+          done
+          test "$updated" -eq 1
           installed=0
           for attempt in 1 2; do
             echo "Installing Linux desktop dependencies (attempt ${attempt}/2)."
