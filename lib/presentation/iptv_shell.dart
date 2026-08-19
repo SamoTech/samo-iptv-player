@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../application/application.dart';
 import '../core/failures.dart';
 import '../domain/models.dart';
+import 'catalog_details_dialog.dart';
 import 'provider_manager_screen.dart';
 import 'provider_setup_dialog.dart';
 
@@ -174,6 +175,7 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                   itemType: 'movie',
                   favorites: favoritesState.items,
                 ),
+                onTap: () => showMovieDetailsDialog(context, movie),
               ),
           ],
           empty: 'Register a provider to load Movies.',
@@ -197,6 +199,8 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                   itemType: 'series',
                   favorites: favoritesState.items,
                 ),
+                onTap: () =>
+                    showSeriesDetailsDialog(context, series.providerId, series),
               ),
           ],
           empty: 'Register a provider to load Series.',
