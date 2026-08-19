@@ -1,0 +1,17 @@
+# Playback Backend Research
+
+## media_kit
+
+The media_kit repository and pub.dev documentation describe a split package model: `media_kit`, `media_kit_video`, and `media_kit_libs_video` for video. The documented platform matrix lists Android, iOS, macOS, Windows, GNU/Linux, and Web video/audio support. Documented capabilities include broad codec support, GPU/hardware acceleration, HTTP headers, video/audio/subtitle track selection, external subtitle tracks, buffering/error/position streams, playlists, and lifecycle disposal. The package requires `MediaKit.ensureInitialized()` and native library packages. Sources: https://github.com/media-kit/media-kit and https://pub.dev/packages/media_kit.
+
+## HLS.js / Web
+
+HLS.js is a JavaScript HLS client that uses HTML5 video and MediaSource Extensions, transmuxes MPEG-2 TS/AAC/MP3 to fragmented MP4, and supports live/VOD, adaptive quality, subtitles, retry/recovery, and multiple codecs subject to browser runtime support. It requires CORS for HLS resources and does not work where the browser has neither MSE nor native HLS. Safari has native HLS paths; other browsers require feature detection. Source: https://github.com/video-dev/hls.js.
+
+## Web Flutter package
+
+`video_player_web_hls` documents HLS playback on Chrome and other browsers through hls.js and requires a script in `web/index.html`; browser codec support differs and `dart:io` file playback is unsupported on Web. Source: https://pub.dev/packages/video_player_web_hls.
+
+## Decision input
+
+media_kit best preserves the original libVLC-style cross-platform native IPTV capability behind the existing `PlaybackEngine` abstraction, but native package size, runner prerequisites, licensing, and controlled media validation remain gates. Web must use a separate HTML5/HLS implementation or browser-specific media path. The repository must not claim RTSP/RTMP/UDP/RTP/SRT or arbitrary codecs until a controlled fixture proves them on the target platform.

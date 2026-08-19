@@ -1,8 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:media_kit/media_kit.dart';
+
+import 'application/application.dart';
+import 'infrastructure/drift_database.dart';
+import 'infrastructure/secure_storage.dart';
+import 'presentation/iptv_shell.dart';
 
 void main() {
-  runApp(const ProviderScope(child: SamoIptvApp()));
+  WidgetsFlutterBinding.ensureInitialized();
+  MediaKit.ensureInitialized();
+  final secureStore = FlutterSecureKeyValueStore();
+  runApp(
+    ProviderScope(
+      overrides: [
+        persistenceStoreProvider.overrideWithValue(
+          DriftPersistenceStore(AppDatabase.defaults()),
+        ),
+        credentialStoreProvider.overrideWithValue(
+          SecureCredentialStore(store: secureStore),
+        ),
+        sessionStoreProvider.overrideWithValue(
+          SecureSessionStore(store: secureStore),
+        ),
+      ],
+      child: const SamoIptvApp(),
+    ),
+  );
 }
 
 final class SamoIptvApp extends StatelessWidget {
@@ -19,7 +43,7 @@ final class SamoIptvApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MigrationFoundationScreen(),
+      home: const IptvShellScreen(),
     );
   }
 }
@@ -47,9 +71,10 @@ final class MigrationFoundationScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'The multiplatform Flutter project and canonical domain foundation are in place. '
-                  'Provider adapters, persistence, playback, and feature UI are implemented in later '
-                  'migration tasks and are not represented as complete here.',
+                  'The multiplatform Flutter project, provider application layer, structured HLS parsing, '
+                  'production persistence contracts, and secure-storage boundary are in place. '
+                  'Platform playback and full feature UI remain later migration tasks and are not represented '
+                  'as complete here.',
                 ),
                 const SizedBox(height: 24),
                 const _FoundationStatus(
@@ -62,7 +87,7 @@ final class MigrationFoundationScreen extends StatelessWidget {
                 ),
                 const _FoundationStatus(
                   label: 'Verified locally',
-                  value: 'Analysis · 8 tests · Web release bundle',
+                  value: 'Analysis · 43 tests · Web release bundle',
                 ),
               ],
             ),

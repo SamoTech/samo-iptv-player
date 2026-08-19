@@ -6,27 +6,27 @@
 
 ## ADR-002 — Provider architecture
 
-**Decision:** capability-oriented provider adapters with explicit configuration, registry, factory, transport metadata, session lifecycle, and provider-scoped generation guards. **Reason:** prevents protocol JSON and stale async results from leaking into presentation. **Status:** implementation in progress; contracts require verification.
+**Decision:** capability-oriented provider adapters with explicit configuration, registry, factory, transport metadata, session lifecycle, and provider-scoped generation guards. **Reason:** prevents protocol JSON and stale async results from leaking into presentation. **Status:** implementation in progress; application use cases and Riverpod state are verified, persistence/refresh integration remains.
 
-## ADR-003 — M3U boundary
+## ADR-003 — M3U and HLS boundary
 
-**Decision:** extended M3U parser maps into canonical channels/streams; HTTP(S) and explicitly injected local file sources are accepted; arbitrary cookies/headers and unsupported stream transports are not claimed. **Reason:** matches the original verified boundary and security rules. **Status:** implementation in progress.
+**Decision:** extended M3U parser maps into canonical channels/streams; structured M3U8/HLS parsing distinguishes master/media playlists and produces variants/segments for a playback backend. HTTP(S) and explicitly injected local file sources are accepted at their separate source boundaries; arbitrary cookies/headers and unsupported stream transports are not claimed. **Reason:** preserves the original verified boundary without building a complete HLS player inside the parser. **Status:** parser/application tests verified; playback integration remains.
 
 ## ADR-004 — Xtream boundary
 
-**Decision:** typed request builder, transport seam, response translation, account/catalogue/EPG/resolution contracts, and sanitized errors. No real provider calls. **Reason:** preserves Xtream behavior without leaking credentials or raw JSON. **Status:** pending implementation.
+**Decision:** typed request builder, transport seam, response translation, account/server metadata, catalogue/EPG/resolution contracts, Riverpod catalogue state, and sanitized errors. No real provider calls. **Reason:** preserves Xtream behavior without leaking credentials or raw JSON. **Status:** application integration and synthetic tests verified; persistence/favorites/history/playback dispatch remain.
 
 ## ADR-005 — MAG/Stalker boundary
 
-**Decision:** separate evidence-bounded adapter and deterministic laboratory; live/auth/session/EPG/search/resolution only where original evidence supports it. VOD/Series/catch-up remain unclaimed without authorized evidence. **Reason:** production portal compatibility is unresolved in the original repository. **Status:** pending implementation.
+**Decision:** separate evidence-bounded adapter and deterministic laboratory; live/auth/session/EPG/search/resolution only where original evidence supports it. VOD/Series/catch-up remain unclaimed without authorized evidence. **Reason:** production portal compatibility is unresolved in the original repository. **Status:** adapter/laboratory tests verified; production compatibility remains unverified.
 
 ## ADR-006 — Persistence
 
-**Decision:** persistence must use an explicit repository and migration contract; provider secrets and resolved URLs remain outside ordinary tables. Final cross-platform database package selection requires maintenance, license, native-dependency, and Flutter-version evidence before adoption. **Status:** pending final package selection.
+**Decision:** adopt Drift 2.34.3 with drift_flutter 0.3.1 as the production persistence implementation behind the existing `PersistenceStore` contract. The schema uses versioned migrations, indexed provider/favorite/history tables, settings, and database transactions; provider secrets and resolved URLs remain outside ordinary tables. Drift documents transactions, migrations, indexes, typed queries, Android/iOS/macOS/Windows/Linux/Web support, and SQLite foundations [1]. Web requires the documented `sqlite3.wasm` and `drift_worker.js` assets before Web persistence can be claimed [2]. **Status:** implementation verified with real in-memory Drift tests; native/Web artifact validation remains pending.
 
 ## ADR-007 — Secure credentials
 
-**Decision:** platform-aware `CredentialStore` and volatile `SessionStore`; no SQLite, SharedPreferences, logs, or generic UI Riverpod state for secrets. **Status:** pending implementation.
+**Decision:** adopt flutter_secure_storage 11.0.0 behind `SecureKeyValueStore`, `SecureCredentialStore`, and `SecureSessionStore`. The package documents platform secure mechanisms for Android, iOS, macOS, Windows, Linux, and an experimental WebCrypto strategy; Web is explicitly not equivalent to an OS keychain and requires HTTPS/localhost plus security headers [3]. Linux requires libsecret runtime/development support, Windows requires C++ ATL libraries, and macOS/iOS require Keychain Sharing configuration [3]. No SQLite, SharedPreferences, logs, or generic UI Riverpod state stores secrets. **Status:** adapter and canaries verified with an injected in-memory key-value implementation; native platform canaries remain pending correct runners.
 
 ## ADR-008 — Playback
 
@@ -35,3 +35,9 @@
 ## ADR-009 — Release
 
 **Decision:** native hosted runners, explicit missing-secret reports, deterministic artifacts/checksums/manifests, and no fabricated signing/store claims. **Status:** existing foundation documents the boundary; workflows pending.
+
+## References
+
+[1]: https://pub.dev/packages/drift "Drift package documentation and cross-platform feature set"
+[2]: https://pub.dev/packages/drift_flutter "drift_flutter database opening and Web asset requirements"
+[3]: https://pub.dev/packages/flutter_secure_storage "flutter_secure_storage platform behavior, Web limitations, and native prerequisites"

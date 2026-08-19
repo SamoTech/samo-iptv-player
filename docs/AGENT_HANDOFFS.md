@@ -22,3 +22,18 @@ Every milestone handoff records: **task**, **status**, **files modified**, **tes
 ## Handoff rule
 
 A handoff does not mark a feature complete. Completion is recorded only in `FLUTTER_MIGRATION_TODO.md`, `FLUTTER_FEATURE_PARITY_MATRIX.md`, and `MIGRATION_STATUS.json` after evidence exists and the milestone is pushed.
+
+## Handoff — Responsive shell, production adapters, and automation foundations
+
+| Field | Record |
+|---|---|
+| Task | Wire the responsive Material 3 IPTV shell, verify the EPG application boundary, record Drift/secure-storage/media_kit adapters, and add CI, security, native build, release, and artifact validation workflows |
+| Status | Local implementation and static verification complete for this milestone; hosted workflow runs, native targets, and final parity gate remain open |
+| Files modified | `lib/presentation/iptv_shell.dart`, `lib/main.dart`, `test/widget_test.dart`, `test/epg_application_test.dart`, `MIGRATION_STATUS.json`, parity/Todo/status handoff documents, `.github/workflows/flutter-ci.yml`, `.github/workflows/security.yml`, `.github/workflows/flutter-build.yml`, `.github/workflows/flutter-release.yml`, `scripts/validate_artifacts.sh`, `scripts/validate_repository_automation.py`, `docs/SECURITY_REVIEW.md`, `docs/PLATFORM_BUILD_MATRIX.md`, `docs/RELEASE_PIPELINE.md` |
+| Tests | `dart format lib test` passed; `flutter analyze` passed with no issues; full Flutter suite passed 46 tests; workflow structure, shell syntax, artifact validator fixture, and `git diff --check` passed |
+| Build | `flutter build web --release` passed; non-empty `build/web/flutter_bootstrap.js` verified |
+| Security review | Provider URL, HLS scheme/header, credential redaction, Drift secret exclusion, and secure-storage canaries remain verified; CodeQL/dependency review/Gitleaks workflows are configured but hosted results remain pending; deep links and complete SSRF policy remain unimplemented |
+| Architecture review | The shell consumes Riverpod application state; persistence, credentials, and playback remain behind ports/adapters; media_kit is selected without claiming native/browser runtime playback; Web persistence assets remain explicit prerequisites |
+| Blockers | Correct hosted runners for Android/iOS/Windows/macOS/Linux; controlled media fixtures; Web sqlite assets/runtime test; authorized MAG production evidence; distribution signing and notarization credentials |
+| Commit | Pending milestone commit and remote synchronization |
+| Next task | Run final quality/parity audit, inspect hosted workflow evidence when available, then produce the single final audit report |

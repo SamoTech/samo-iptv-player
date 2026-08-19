@@ -1,10 +1,10 @@
 {
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
-  "directive": "Phase 3 application integration, playback, persistence, and governance",
+  "directive": "Phase 3 application integration, responsive shell, playback, persistence, security, CI, and release governance",
   "status": "in_progress",
-  "current_milestone": "provider_application_hls_catalogue",
-  "current_task": "TASK_D_XMLTV_EPG_APPLICATION_INTEGRATION",
+  "current_milestone": "responsive_shell_production_adapters_and_automation",
+  "current_task": "TASK_FINAL_AUDIT_AND_HOSTED_VERIFICATION",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -47,23 +47,24 @@
     "task_9_m3u_hls": "in_progress_m3u_and_structured_hls_tests_verified",
     "task_10_xtream_application": "in_progress_account_server_metadata_catalogue_state_tests_verified",
     "task_11_mag": "in_progress_evidence_bounded_lab_verified",
-    "task_12_xmltv": "in_progress_parser_verified_application_refresh_pending",
-    "task_13_database": "in_progress_contract_harness_production_backend_pending",
-    "task_14_secure_storage": "in_progress_contract_and_redaction_canaries_native_adapter_pending",
-    "task_15_playback_decision": "in_progress_state_machine_verified_backend_decision_pending",
-    "task_16_real_playback": "pending",
-    "task_17_iptv_ui": "pending",
+    "task_12_xmltv": "in_progress_parser_and_riverpod_application_refresh_verified",
+    "task_13_database": "in_progress_drift_production_adapter_real_sqlite_tests_verified_web_assets_pending",
+    "task_14_secure_storage": "in_progress_flutter_secure_storage_adapter_injected_canaries_verified_native_web_runtime_pending",
+    "task_15_playback_decision": "in_progress_state_machine_and_media_kit_backend_compile_verified",
+    "task_16_real_playback": "in_progress_adapter_compiles_native_browser_fixture_pending",
+    "task_17_iptv_ui": "in_progress_responsive_shell_wired_widget_verified",
     "task_18_document_governance": "in_progress_initial_controls_created",
-    "task_19_ci_release": "pending"
+    "task_19_ci_release": "in_progress_ci_security_build_release_workflows_static_validated_hosted_pending"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "analyzer": "passed_no_issues",
-    "tests": "38_passed",
+    "tests": "46_passed",
     "web_release_build": "passed_non_empty_build_web",
     "diff_check": "passed",
+    "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "remote_verification": "pending_milestone_commit"
   },
   "blockers": [
@@ -74,10 +75,10 @@
       "continuation": "Use correct GitHub-hosted runners; do not claim native support locally."
     },
     {
-      "id": "PRODUCTION_BACKENDS_NOT_SELECTED",
+      "id": "NATIVE_AND_WEB_RUNTIME_FIXTURES",
       "status": "known",
-      "reason": "Cross-platform database, secure-storage, and media-engine packages require separate maintenance, licensing, native, and platform review.",
-      "continuation": "Complete evidence-based decisions and implement adapters behind existing contracts."
+      "reason": "Native and browser runtime fixtures, Web persistence assets, and hosted target builds remain unverified despite production-oriented adapters and local Web compilation.",
+      "continuation": "Run hosted target builds, Web runtime persistence checks, and controlled playback fixtures."
     },
     {
       "id": "AUTHORIZED_MAG_PRODUCTION_EVIDENCE",

@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "phase3-provider-application-hls",
+  "last_verified_milestone": "phase3_application_persistence_secure_storage_playback_foundations",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -11,13 +11,12 @@
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
     "linux": "scaffolded_unverified_linux_dependencies_missing",
-    "web": "release_bundle_verified_foundation_shell_only",
+    "web": "release_bundle_verified_composition_root_and_media_kit_compile_only",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
   "features": {
     "repository_baseline": "complete_phase3_baseline_recorded",
-    "documentation_governance": "complete_initial_controls_and_codeowners",
-    "dynamic_readme_badges": "complete_metadata_only_ci_release_badges_deferred",
+    "documentation_governance": "complete_initial_controls_codeowners_and_badge_strategy",
     "repository_reconnaissance": "complete",
     "architecture_audit": "complete",
     "feature_parity_extraction": "complete",
@@ -25,37 +24,42 @@
     "flutter_architecture_decision": "complete",
     "flutter_project_bootstrap": "complete_scaffold_verified_web",
     "domain": "complete_initial_slice",
-    "provider_contract": "in_progress_registry_factory_generation_guard",
-    "provider_application": "in_progress_riverpod_use_cases_and_controller_verified",
+    "provider_contract": "in_progress_registry_factory_generation_guard_and_application_controller",
+    "provider_application": "in_progress_riverpod_registration_validation_switch_health_capabilities_persistence_hooks",
     "catalog_application": "in_progress_riverpod_live_vod_series_epg_search_verified",
     "m3u": "in_progress_parser_source_mapper_tests",
     "m3u8_hls": "in_progress_structured_master_media_parser_tests",
     "xtream": "in_progress_typed_adapter_account_server_metadata_synthetic_tests",
     "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
-    "epg_xmltv": "in_progress_bounded_local_parser_tests",
-    "persistence": "in_progress_transactional_contract_test_harness",
-    "secure_credentials": "in_progress_contract_volatile_test_store_safe_logging",
-    "playback": "in_progress_cross_platform_state_machine_contract",
-    "platform_playback": "pending_native_backend_evaluation",
-    "responsive_ui": "pending",
+    "epg_xmltv": "in_progress_bounded_local_parser_and_riverpod_refresh_tests",
+    "persistence": "in_progress_drift_2_34_3_production_adapter_real_sqlite_tests",
+    "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
+    "safe_logging": "verified_redaction_canaries",
+    "playback": "in_progress_state_machine_and_media_kit_1_2_6_adapter_compile_verified",
+    "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
+    "responsive_ui": "in_progress_responsive_material3_shell_widget_verified",
     "smart_import": "pending",
-    "ci_cd": "pending",
-    "release": "pending"
+    "ci_cd": "in_progress_flutter_ci_security_build_release_workflows_static_validated",
+    "release": "in_progress_tag_manual_pipeline_artifact_validator_unsigned_boundaries"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_38_tests",
+    "flutter_tests": "passed_46_tests",
     "provider_application_tests": "passed",
     "catalog_application_tests": "passed",
+    "epg_application_tests": "passed",
     "hls_tests": "passed",
     "provider_protocol_tests": "passed",
-    "storage_tests": "passed",
+    "storage_contract_tests": "passed",
+    "drift_database_tests": "passed_real_sqlite_in_memory",
+    "secure_storage_tests": "passed_injected_key_value_canary",
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed",
+    "media_kit_adapter": "analyzer_and_web_compile_only",
     "web_release_build": "passed_non_empty_build_web",
-    "diff_check": "passed",
+    "diff_check": "passed_for_automation_changes",
     "platform_builds": "pending_native_runners"
   },
   "security": {
@@ -64,22 +68,30 @@
     "provider_url_boundary": "tested_http_https_and_local_source_rules",
     "credential_redaction": "domain_and_safe_logger_canaries_passed",
     "hls_credentials_and_scheme_boundary": "tested",
-    "secure_storage_plugin": "not_adopted_pending_platform_review",
-    "flutter_security_audit": "in_progress_contracts_and_canaries_only",
-    "codeql": "pending_workflow",
-    "secret_scanning": "pending_workflow"
+    "secure_storage_plugin": "adopted_flutter_secure_storage_11_0_0_native_canaries_pending",
+    "web_secure_storage": "explicitly_limited_https_webcrypto_local_storage_boundary",
+    "flutter_security_audit": "in_progress_contracts_canaries_and_dependency_research",
+    "codeql": "workflow_configured_hosted_run_pending",
+    "secret_scanning": "workflow_configured_hosted_run_pending"
   },
   "dependencies": {
     "flutter_riverpod": "3.4.2",
     "xml": "7.0.1",
+    "drift": "2.34.3",
+    "drift_flutter": "0.3.1",
+    "flutter_secure_storage": "11.0.0",
+    "media_kit": "1.2.6",
+    "media_kit_video": "2.0.1",
+    "media_kit_libs_video": "1.0.7",
     "dependency_evidence": "docs/DEPENDENCIES.md and docs/DEPENDENCY_RESEARCH_NOTES.md",
+    "playback_research": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt"
   },
   "release": {
-    "workflows": "not_started",
-    "artifacts": "web_bundle_only",
-    "github_release": "not_started",
-    "signing": "not_verified"
+    "workflows": "flutter_ci_security_build_release_configured_static_validated",
+    "artifacts": "web_bundle_locally_verified_native_artifacts_hosted_pending",
+    "github_release": "not_published_tag_and_version_gate_configured",
+    "signing": "not_configured_unsigned_ios_only"
   },
   "team": {
     "status": "governance_artifacts_and_document_protection_active",
@@ -97,6 +109,9 @@
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
+    "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
+    "automation_static_validation": "workflow_structure_shell_syntax_and_git_diff_check_passed",
+    "playback_research": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json"
   },
@@ -104,15 +119,15 @@
     {
       "id": "NATIVE_RUNNER_PREREQUISITES",
       "severity": "platform_verification_blocker",
-      "evidence": "flutter doctor -v reports missing Android SDK, Chrome, and Linux desktop build dependencies in the current Linux sandbox.",
+      "evidence": "flutter doctor -v reports missing Android SDK, Chrome, and Linux desktop build dependencies in the current Linux sandbox; macOS and Windows runners are unavailable here.",
       "required_action": "Use the correct GitHub-hosted runner/toolchain for each native target and configure platform release credentials where required.",
       "automatable_after_prerequisite": true
     },
     {
-      "id": "PRODUCTION_BACKENDS_NOT_SELECTED",
-      "severity": "implementation_pending",
-      "evidence": "Only persistence/secure-storage contracts and a playback state machine exist; production database, native secure-storage, and media backends require separate compatibility and licensing decisions.",
-      "required_action": "Complete package/security/platform evaluation and implement adapters behind existing contracts.",
+      "id": "WEB_PERSISTENCE_ASSETS",
+      "severity": "web_runtime_prerequisite",
+      "evidence": "drift_flutter documents that Web sqlite persistence requires sqlite3.wasm and drift_worker.js assets; the current Web build proves compilation only.",
+      "required_action": "Add and validate the documented assets in a Web runtime test before claiming Web persistence.",
       "automatable_after_prerequisite": true
     },
     {
@@ -121,6 +136,13 @@
       "evidence": "The original repository documents deterministic MAG protocol laboratory evidence but no verified token-bearing production portal handshake.",
       "required_action": "Do not claim production MAG compatibility without an authorized sanitized portal trace and platform playback validation.",
       "automatable_after_prerequisite": false
+    },
+    {
+      "id": "CONTROLLED_MEDIA_FIXTURES",
+      "severity": "playback_verification_blocker",
+      "evidence": "media_kit adapter compilation and Web bundle succeed, but no authorized controlled HLS/media fixture has been played on native or browser targets.",
+      "required_action": "Provide controlled fixtures and run native/browser playback, subtitle, buffering, recovery, lifecycle, and surface tests.",
+      "automatable_after_prerequisite": true
     }
   ]
 }

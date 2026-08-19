@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 import '../core/failures.dart';
 import '../domain/models.dart';
 import 'provider_architecture.dart';
+import 'runtime_dependencies.dart';
+import 'storage_contract.dart';
 import 'provider_contract.dart';
 
 final providerRegistryProvider = riverpod.Provider<InMemoryProviderRegistry>((
@@ -15,6 +17,9 @@ final providerApplicationServiceProvider =
     riverpod.Provider<ProviderApplicationService>((ref) {
       return ProviderApplicationService(
         registry: ref.read(providerRegistryProvider),
+        persistence: ref.read(persistenceStoreProvider),
+        credentialStore: ref.read(credentialStoreProvider),
+        sessionStore: ref.read(sessionStoreProvider),
       );
     });
 
@@ -65,11 +70,22 @@ final class ProviderApplicationState {
 }
 
 final class ProviderApplicationService {
-  ProviderApplicationService({required this.registry})
-    : _guard = ProviderResultGuard(registry);
+  ProviderApplicationService({
+    required this.registry,
+    PersistenceStore? persistence,
+    CredentialStore? credentialStore,
+    SessionStore? sessionStore,
+  }) : _guard = ProviderResultGuard(registry),
+       persistence = persistence ?? InMemoryPersistenceStore(),
+       credentialStore = credentialStore ?? InMemoryCredentialStore(),
+       sessionStore = sessionStore ?? VolatileSessionStore();
 
   final InMemoryProviderRegistry registry;
+  final PersistenceStore persistence;
+  final CredentialStore credentialStore;
+  final SessionStore sessionStore;
   final ProviderResultGuard _guard;
+  bool _persistenceReady = false;
 
   List<Provider> get providers => registry.providers;
 
@@ -90,15 +106,41 @@ final class ProviderApplicationService {
     ProviderCredentials? credentials,
   }) async {
     validateProvider(configuration);
+    await _ensurePersistence();
     final adapter = factory.create(configuration);
     registry.register(adapter);
-    if (credentials == null) return null;
-    return adapter.authenticate(credentials);
+    try {
+      final session = credentials == null
+          ? null
+          : await adapter.authenticate(credentials);
+      final now = DateTime.now().toUtc();
+      await persistence.transaction((tx) async {
+        tx.saveProvider(
+          PersistedProvider(
+            provider: configuration.asProvider,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+      });
+      if (credentials != null) {
+        await credentialStore.write(configuration.identity.value, credentials);
+        if (session != null) await sessionStore.write(session);
+      }
+      return session;
+    } catch (_) {
+      registry.remove(configuration.identity.value);
+      rethrow;
+    }
   }
 
   Future<void> removeProvider(String providerId) async {
+    await _ensurePersistence();
     final adapter = registry.find(providerId);
     if (adapter != null) await adapter.logout();
+    await credentialStore.delete(providerId);
+    await sessionStore.delete(providerId);
+    await persistence.transaction((tx) async => tx.removeProvider(providerId));
     registry.remove(providerId);
   }
 
@@ -130,7 +172,10 @@ final class ProviderApplicationService {
     final adapter = _adapter(providerId);
     final generation = _guard.capture(providerId);
     final session = await adapter.authenticate(credentials);
-    return _guard.accept(providerId, generation, session);
+    final accepted = _guard.accept(providerId, generation, session);
+    await credentialStore.write(providerId, credentials);
+    await sessionStore.write(accepted);
+    return accepted;
   }
 
   Future<ResolvedPlayback> resolveProviderStream(
@@ -140,6 +185,12 @@ final class ProviderApplicationService {
     final generation = _guard.capture(request.providerId);
     final resolved = await adapter.resolveStream(request);
     return _guard.accept(request.providerId, generation, resolved);
+  }
+
+  Future<void> _ensurePersistence() async {
+    if (_persistenceReady) return;
+    await persistence.migrate();
+    _persistenceReady = true;
   }
 
   IptvProviderAdapter _adapter(String providerId) {
