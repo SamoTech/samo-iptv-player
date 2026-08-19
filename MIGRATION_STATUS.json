@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "phase3_application_persistence_secure_storage_playback_foundations",
+  "last_verified_milestone": "phase3_responsive_shell_adapters_automation_local_quality_gate",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -110,7 +110,9 @@
     "baseline": "docs/evidence/phase-baseline.txt",
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
-    "automation_static_validation": "workflow_structure_shell_syntax_and_git_diff_check_passed",
+    "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
+    "remote_verification": "cbb2f32_pushed_and_origin_main_synchronized",
     "playback_research": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json"

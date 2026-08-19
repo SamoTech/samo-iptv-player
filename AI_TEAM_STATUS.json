@@ -65,7 +65,8 @@
     "web_release_build": "passed_non_empty_build_web",
     "diff_check": "passed",
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
-    "remote_verification": "pending_milestone_commit"
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
+    "remote_verification": "cbb2f32_pushed_and_origin_main_synchronized"
   },
   "blockers": [
     {

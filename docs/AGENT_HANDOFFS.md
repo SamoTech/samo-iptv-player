@@ -35,5 +35,5 @@ A handoff does not mark a feature complete. Completion is recorded only in `FLUT
 | Security review | Provider URL, HLS scheme/header, credential redaction, Drift secret exclusion, and secure-storage canaries remain verified; CodeQL/dependency review/Gitleaks workflows are configured but hosted results remain pending; deep links and complete SSRF policy remain unimplemented |
 | Architecture review | The shell consumes Riverpod application state; persistence, credentials, and playback remain behind ports/adapters; media_kit is selected without claiming native/browser runtime playback; Web persistence assets remain explicit prerequisites |
 | Blockers | Correct hosted runners for Android/iOS/Windows/macOS/Linux; controlled media fixtures; Web sqlite assets/runtime test; authorized MAG production evidence; distribution signing and notarization credentials |
-| Commit | Pending milestone commit and remote synchronization |
-| Next task | Run final quality/parity audit, inspect hosted workflow evidence when available, then produce the single final audit report |
+| Commit | `cbb2f32` pushed to `origin/main`; remote synchronization verified |
+| Next task | Execute hosted workflow/native/runtime gates when prerequisites are available; parity and release remain blocked. The current single audit is `docs/FINAL_AUDIT_REPORT.md`. |
