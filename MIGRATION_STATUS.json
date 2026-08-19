@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "dcb438e_last_fully_green_code_baseline_phase6_linux_hardening_local_verified_hosted_pending",
+  "last_verified_milestone": "eb86386_phase6_linux_workflow_hardening_hosted_verified_product_runtime_and_parity_open",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -10,7 +10,7 @@
     "ios": "scaffolded_unverified_requires_macos_runner",
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
-    "linux": "build_verified_on_dcb438e_runtime_device_release_unverified_linux_hardening_hosted_pending",
+    "linux": "build_verified_on_eb86386_runtime_device_release_unverified_linux_workflow_hardening_hosted_green",
     "web": "release_bundle_verified_composition_root_and_media_kit_compile_only",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
@@ -39,7 +39,8 @@
     "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
     "responsive_ui": "in_progress_responsive_material3_shell_smart_import_provider_setup_widget_verified",
     "smart_import": "in_progress_detect_classify_review_validate_add_health_real_m3u_xtream_and_mag_boundary_edge_cases_and_manager_ui_pending",
-    "ci_cd": "in_progress_dcb438e_hosted_ci_security_build_matrix_artifact_validation_green_node24_actions_linux_hardening_local_verified",
+    "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
+    "ci_cd": "verified_eb86386_flutter_ci_security_build_matrix_artifact_validation_green_node24_actions_linux_hardening_hosted_green_product_runtime_open",
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
   },
   "tests": {
@@ -113,7 +114,7 @@
     "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "remote_verification": "dcb438e_last_fully_green_code_origin_main_flutter_ci_32215931187_security_32215931122_build_matrix_32215931162; 8f0b790_cancelled_run_32217128522_preserved",
+    "remote_verification": "eb86386_last_fully_green_code_origin_main_flutter_ci_32220701996_security_32220701982_build_matrix_32220702034_artifact_validation_green; dcb438e_and_8f0b790_history_preserved",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
     "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
@@ -131,7 +132,11 @@
     "android_sdk_setup_research": "docs/evidence/android-sdk-setup-research.txt",
     "phase6_execution_plan": "docs/PHASE6_EXECUTION_PLAN.md",
     "github_actions_059acb6": "docs/evidence/github-actions/059acb6.md",
-    "linux_workflow_local_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_passed_static_validation; 059acb6_hosted_package_verification_failure_repaired_local"
+    "github_actions_eb86386": "docs/evidence/github-actions/eb86386.md",
+    "phase6_next_execution_plan": "docs/AI_PHASE_NEXT_EXECUTION_PLAN.md",
+    "external_project_research": "docs/EXTERNAL_PROJECT_RESEARCH.md",
+    "external_reference_browser_findings": "docs/evidence/external-reference-browser-findings.md",
+    "linux_workflow_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_hosted_green_eb86386"
   },
   "blockers": [
     {

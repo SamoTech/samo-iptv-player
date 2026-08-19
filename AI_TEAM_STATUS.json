@@ -3,8 +3,8 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Phase 6 return to last green state and runtime product execution with permanent hosted-gate enforcement",
   "status": "in_progress",
-  "current_milestone": "phase6_linux_workflow_hardening_then_runtime_product_execution",
-  "current_task": "TASK_LINUX_HOSTED_DEPENDENCY_STALL_INVESTIGATION_AND_WORKFLOW_HARDENING",
+  "current_milestone": "phase6_runtime_product_execution_after_eb86386_green_gate",
+  "current_task": "TASK_SMART_IMPORT_EDGE_CASES_AND_PROVIDER_MANAGER_UI",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -54,8 +54,10 @@
     "task_16_real_playback": "in_progress_adapter_compiles_native_browser_fixture_pending",
     "task_17_iptv_ui": "in_progress_responsive_shell_smart_import_wired_provider_manager_ui_pending",
     "task_18_document_governance": "in_progress_initial_controls_created",
-    "task_19_ci_release": "in_progress_dcb438e_flutter_ci_security_build_matrix_all_green_8f0b790_cancelled_linux_stall_phase6_hardening_local_verified_hosted_pending",
-    "phase6_linux_devops": "in_progress_8f0b790_stall_inspected_059acb6_hosted_linux_package_verification_failed_dpkg_format_repaired_local_hosted_retry_pending"
+    "task_19_ci_release": "verified_eb86386_flutter_ci_32220701996_security_32220701982_build_matrix_32220702034_all_jobs_and_artifact_validation_success",
+    "phase6_linux_devops": "done_eb86386_hosted_linux_dependency_hardening_green",
+    "phase6_next_execution_plan": "active_docs/AI_PHASE_NEXT_EXECUTION_PLAN.md_smart_import_provider_manager_runtime_product_and_external_research_open",
+    "phase6_external_research": "done_read_only_full_inventory_focused_code_issue_license_dependency_security_review_and_readme_acknowledgement"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -68,18 +70,18 @@
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
     "smart_import_local_quality": "62_tests_analyzer_web_release_bootstrap_workflow_validation_json_and_diff_check_passed",
-    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md_ee237bd.md_2cc9e68.md_22ac002.md_dcb438e.md_8f0b790.md_059acb6.md",
+    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_fb756c9.md_7192ecd.md_78f0d1a.md_4d3968e.md_ee237bd.md_2cc9e68.md_22ac002.md_dcb438e.md_8f0b790.md_059acb6.md_eb86386.md",
     "smart_import_hosted_quality": "ee237bd_ci_security_build_matrix_artifact_validation_all_success; node24_action_runtime_final_hosted_gate_dcb438e_all_success",
     "retry_local_gate": "json_workflow_shell_format_analyzer_62_tests_web_bootstrap_diff_all_passed",
     "hosted_failure_loop": "4d3968e_security_ci_build_matrix_artifact_validation_passed",
-    "remote_verification": "dcb438e_last_fully_green_origin_main_flutter_ci_security_build_matrix_node24_warning_scan_clean; 8f0b790_cancelled_linux_dependency_install_preserved"
+    "remote_verification": "eb86386_last_fully_green_origin_main_flutter_ci_32220701996_security_32220701982_build_matrix_32220702034_artifact_validation_green; dcb438e_8f0b790_059acb6_history_preserved"
   },
   "blockers": [
     {
       "id": "LINUX_HOSTED_DEPENDENCY_STALL",
-      "status": "active",
-      "reason": "Build Matrix run 32217128522 for 8f0b790 stalled in Install Linux desktop dependencies and was cancelled; Linux and dependent artifact validation did not reach a terminal success.",
-      "continuation": "Repair the dpkg-query format failure from 059acb6, then run the complete hosted gate and retain both cancelled and failed historical evidence."
+      "status": "resolved_by_eb86386",
+      "reason": "Build Matrix run 32217128522 for 8f0b790 stalled; the first bounded repair 059acb6 exposed a dpkg-query format bug; eb86386 corrected it and passed all required hosted jobs and artifact validation.",
+      "continuation": "Retain the cancelled and failed historical evidence; do not regress the bounded Linux workflow hardening."
     },
     {
       "id": "SMART_IMPORT_RUNTIME_BOUNDARIES",

@@ -52,3 +52,22 @@ The current fully green code baseline is `dcb438e`, with Flutter CI `32215931187
 ## Source-of-truth rules
 
 The original Python repository remains the behavioral reference until the parity gate passes. The new repository must retain migration records and must not delete or alter the original implementation as a substitute for feature parity. Real provider credentials and unauthorized services are prohibited; all provider and playback validation must use synthetic fixtures or authorized evidence supplied outside the repository.
+
+
+## Phase 6 continuation control
+
+The newly attached continuation specification supersedes any assumption that Phase 6 is complete. The ordered continuation below is authoritative for the current execution boundary.
+
+| ID | Continuation task | Depends on | Status | Evidence requirement |
+|---:|---|---|---|---|
+| 37 | Inspect actual `origin/main`, current working tree, latest commits, current workflows, TODO, status, parity matrix, evidence, and all hosted jobs for `eb86386`. | 36 | DONE | `origin/main` and working tree inspected; eb86386 hosted jobs and artifact validation were queried directly. |
+| 38 | Complete the eb86386 hosted gate: Flutter CI, Security, every Build Matrix platform job, and dependent artifact validation. | 37 | DONE | Flutter CI `32220701996`, Security `32220701982`, Build Matrix `32220702034`, all platform jobs, and dependent artifact validation completed SUCCESS; evidence in `docs/evidence/github-actions/eb86386.md`. |
+| 39 | If any eb86386 job fails, classify it as code, dependency, workflow, runner, network, toolchain, artifact, credential, or external-service failure; fix the root cause and repeat the full push gate. | 38 | DONE | `059acb6` failure classified as code-level package-verification bug; local repair and `eb86386` complete green re-verification recorded in failure and repair evidence. |
+| 40 | After the hosted gate is fully green, create `docs/AI_PHASE_NEXT_EXECUTION_PLAN.md` with remaining tasks, dependencies, assignments, parallelization, acceptance criteria, CI requirements, runtime evidence, and risks. | 38 | DONE | `docs/AI_PHASE_NEXT_EXECUTION_PLAN.md` created after the eb86386 hosted gate passed. |
+| 41 | Complete Smart Import edge cases and provider-manager UI integration. | 40 | PENDING | Real infrastructure, unit/widget/integration tests, provider race tests, and UI evidence. |
+| 42 | Complete real Live TV, VOD, Series, EPG, Favorites/Library, and History/Resume integration. | 41 | PENDING | Provider-backed synthetic/authorized fixtures, persistence, UI, and lifecycle evidence. |
+| 43 | Complete real playback runtime and Web persistence browser verification. | 42 | PENDING | Authorized deterministic playback path and actual browser CRUD/reload/worker/assets evidence. |
+| 44 | Complete mobile, desktop, Web lifecycle, device smoke, and performance measurements. | 43 | PENDING | `docs/evidence/DEVICE_SMOKE_MATRIX.md`, actual measurements, and explicit limitations. |
+| 45 | Inspect all relevant public files, code, issues, architecture, protocol implementations, playback, cross-platform strategy, useful patterns, limitations, licensing, dependencies, and security implications in Kiddac's `estalker`/`xtreamity` projects and IPTVnator without cloning. | 40 | DONE | Full archive inventories and focused source review completed without cloning or executing external code; official repository/issue pages, license metadata, protocol/playback/storage/security paths, limitations, and no-copy boundaries are recorded in `docs/EXTERNAL_PROJECT_RESEARCH.md` and `docs/evidence/external-reference-browser-findings.md`. |
+| 46 | Add transparent README acknowledgements distinguishing SamoTech code, reviewed reference concepts, external projects, and no code reuse unless explicitly verified. | 45 | DONE | README acknowledges Kiddac EStalker/XStreamity and IPTVnator, links the research report, states no code reuse, distinguishes MIT licensing, and avoids partnership/endorsement claims. |
+| 47 | Complete full parity closure and the final one-file audit only after every required product task has implementation, verification, evidence, and documentation. | 41–46 | PENDING | Final report is the last milestone and must retain `IN PROGRESS` if anything remains open. |

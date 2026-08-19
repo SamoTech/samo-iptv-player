@@ -123,3 +123,29 @@ The follow-up evidence commit `ee237bd` passed Flutter CI run `32212355212`, Sec
 | Hosted verification | Pending the required push → wait → inspect cycle for the hardened workflow; no Linux runtime/device/release claim is made |
 | Security boundary | Node.js 24-compatible CodeQL v4, Gitleaks v3, checkout v7, upload-artifact v7, and download-artifact v8 remain intact; no security job is disabled |
 | Next action | Commit the workflow/governance milestone, push once, inspect Flutter CI, Security, Build Matrix, and all artifacts, then fix and repeat until all required workflows are green |
+
+
+## Handoff — eb86386 Linux repair hosted gate green
+
+| Field | Record |
+|---|---|
+| Milestone | Complete bounded Linux dependency-install repair and required hosted verification |
+| Commit | `eb86386` |
+| Hosted results | Flutter CI `32220701996` SUCCESS; Security `32220701982` SUCCESS; Build Matrix `32220702034` SUCCESS; Android/Web, Linux, Windows, macOS, unsigned iOS, and dependent artifact validation all SUCCESS |
+| Root cause history | `8f0b790` stalled in Linux dependency installation; `059acb6` exposed a `dpkg-query` literal-escaped-newline verification bug; `eb86386` corrected it |
+| Evidence | `docs/evidence/github-actions/8f0b790.md`, `docs/evidence/github-actions/059acb6.md`, `docs/evidence/github-actions/eb86386.md`, and `docs/evidence/phase6-linux-research.md` |
+| Status boundary | Linux hosted build and artifact gate VERIFIED; runtime, device, Web persistence, playback, performance, parity, signing, and release remain unverified/open |
+| Next plan | `docs/AI_PHASE_NEXT_EXECUTION_PLAN.md`; first unblocked product work is Smart Import edge cases/provider-manager UI, followed by real catalogues, libraries, player, Web persistence, lifecycle, device smoke, performance, and external project research |
+
+
+## Handoff — external IPTV reference inspection and acknowledgements
+
+| Field | Record |
+|---|---|
+| Scope | Read-only inspection of all files in temporary public archives for Kiddac `EStalker` (496 files, 176 text), Kiddac `XStreamity` (615 files, 258 text), and IPTVnator (3,227 files, 3,061 text), plus official repository pages and representative issue history |
+| Method | Official GitHub pages/API and codeload archives only; no Git clone, no external code execution, no copied implementation |
+| Findings | Protocol-specific portal/account/catalogue separation, receiver/browser/native playback boundaries, EPG and persistence failure modes, stale-request/cancellation patterns, codec/backend limitations, cross-platform feature differences, and security/licensing implications recorded in `docs/EXTERNAL_PROJECT_RESEARCH.md` |
+| Licensing | IPTVnator declares MIT and includes `LICENSE.md`; Kiddac EStalker and XStreamity exposed no declared SPDX/license metadata or license file in the inspected repositories, so their code remains a no-copy boundary |
+| Attribution | README thanks the maintainers/contributors, links the three projects and research report, distinguishes reviewed concepts from SamoTech implementation, states no code reuse, and avoids partnership/endorsement claims |
+| Evidence | `docs/evidence/external-reference-browser-findings.md`, `docs/EXTERNAL_PROJECT_RESEARCH.md`, README, parity matrix, Todo, status JSON, and evidence manifest updated |
+| Next task | Smart Import edge cases and provider-manager UI; preserve the green eb86386 hosted gate and run the full post-push workflow gate for the next milestone |

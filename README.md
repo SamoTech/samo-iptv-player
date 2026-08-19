@@ -19,9 +19,9 @@ This repository is the active Flutter migration target. The original Python impl
 | Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
 | Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; Smart Import/setup is wired, while provider manager, catalogue actions, libraries, and player surface remain incomplete |
 | Verified locally | Formatting, `flutter analyze`, 62 Flutter tests, Web release/bootstrap, workflow structure, artifact validator, JSON status, and diff checks passed after provider-management changes |
-| Hosted CI state | `dcb438e` is the last fully green code state: Flutter CI `32215931187`, Security `32215931122`, and Build Matrix `32215931162` all passed; `8f0b790` is preserved as a cancelled evidence run, not a green gate; Phase 6 Linux workflow hardening is now under verification |
+| Hosted CI state | `eb86386` is the last fully green code state: Flutter CI `32220701996`, Security `32220701982`, and Build Matrix `32220702034` passed all required jobs and artifact validation; `dcb438e`, failed `059acb6`, and cancelled `8f0b790` remain preserved as historical evidence |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Linux workflow hardening hosted verification, provider manager UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, mobile/desktop lifecycle, Web persistence runtime, device smoke, parity, signing, and release |
+| Not yet complete | Smart Import edge cases, provider manager UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, real playback runtime, Web persistence runtime, mobile/desktop/Web lifecycle, device smoke, performance, parity, signing, and release |
 
 ## Core protocols and boundaries
 
@@ -37,7 +37,7 @@ The project preserves protocol-specific behavior rather than reducing providers 
 
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Smart Import and capability-aware provider setup are implemented; Phase 6 first hardens the Linux hosted gate because the prior evidence-only push stalled during dependency installation. The next product integration milestone remains the provider manager followed by real catalogue interactions, player surface/controls, persistence-backed favorites/history, Web persistence runtime, and platform lifecycle behavior.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. The Linux hosted repair is now green at `eb86386`; the next product sequence is documented in [`docs/AI_PHASE_NEXT_EXECUTION_PLAN.md`](docs/AI_PHASE_NEXT_EXECUTION_PLAN.md), beginning with Smart Import edge cases and provider-manager UI, followed by real catalogue/library/player integration, Web persistence runtime, lifecycle, device smoke, performance, and external reference research.
 
 ## CI/CD and hosted verification
 
@@ -76,7 +76,7 @@ CodeQL is currently scoped to the repository’s actual GitHub Actions workflow 
 
 ## Migration evidence and governance
 
-The dependency-ordered work plan is in [`docs/FLUTTER_MIGRATION_TODO.md`](docs/FLUTTER_MIGRATION_TODO.md). The original-repository audit is in [`docs/FLUTTER_MIGRATION_AUDIT.md`](docs/FLUTTER_MIGRATION_AUDIT.md), and the extracted behavioral contract is in [`docs/FLUTTER_FEATURE_PARITY_MATRIX.md`](docs/FLUTTER_FEATURE_PARITY_MATRIX.md).
+The dependency-ordered work plan is in [`docs/FLUTTER_MIGRATION_TODO.md`](docs/FLUTTER_MIGRATION_TODO.md), with the Phase 6 continuation plan in [`docs/PHASE6_EXECUTION_PLAN.md`](docs/PHASE6_EXECUTION_PLAN.md) and the post-green execution plan in [`docs/AI_PHASE_NEXT_EXECUTION_PLAN.md`](docs/AI_PHASE_NEXT_EXECUTION_PLAN.md). The original-repository audit is in [`docs/FLUTTER_MIGRATION_AUDIT.md`](docs/FLUTTER_MIGRATION_AUDIT.md), and the extracted behavioral contract is in [`docs/FLUTTER_FEATURE_PARITY_MATRIX.md`](docs/FLUTTER_FEATURE_PARITY_MATRIX.md).
 
 The persistent engineering control plane is documented in [`docs/AI_AGENT_TEAM.md`](docs/AI_AGENT_TEAM.md), [`docs/AI_AGENT_TASK_BOARD.md`](docs/AI_AGENT_TASK_BOARD.md), [`docs/AI_AGENT_GOVERNANCE.md`](docs/AI_AGENT_GOVERNANCE.md), and [`docs/PROTECTED_IPTV_CORE.md`](docs/PROTECTED_IPTV_CORE.md). Machine-readable status is maintained in [`MIGRATION_STATUS.json`](MIGRATION_STATUS.json) and [`AI_TEAM_STATUS.json`](AI_TEAM_STATUS.json). Historical audits, decisions, blockers, and evidence are preserved; corrections are recorded as addenda or new milestone evidence.
 
@@ -91,3 +91,10 @@ No public release, signing, notarization, store publication, or full platform-su
 ## License
 
 The intended application license remains MIT. Dependency license review and `THIRD_PARTY_LICENSES.md` are required before adopting native media, storage, or other significant packages.
+
+
+## External IPTV references and acknowledgements
+
+SamoTech IPTV Player is an independent implementation. For protocol behavior, provider lifecycle, EPG edge cases, playback/backend limitations, persistence patterns, testing strategy, and cross-platform constraints, the project reviewed the public repositories for [Kiddac EStalker](https://github.com/kiddac/EStalker), [Kiddac XStreamity](https://github.com/kiddac/XStreamity), and [IPTVnator](https://github.com/4gray/iptvnator). We thank the maintainers and contributors of those projects for making their work and issue discussions available to the community.
+
+This acknowledgement does **not** imply partnership, endorsement, or shared ownership. No code from EStalker, XStreamity, or IPTVnator was copied into this repository in the current milestone. IPTVnator declares the MIT license; EStalker and XStreamity did not expose a declared license in the inspected official repository metadata, so their code remains a no-copy reference boundary. The complete inspection, attribution, licensing notes, issue findings, and source links are recorded in [`docs/EXTERNAL_PROJECT_RESEARCH.md`](docs/EXTERNAL_PROJECT_RESEARCH.md) and [`docs/evidence/external-reference-browser-findings.md`](docs/evidence/external-reference-browser-findings.md).

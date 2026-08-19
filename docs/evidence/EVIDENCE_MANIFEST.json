@@ -43,6 +43,31 @@
       "status": "official-and-trusted-sources-recorded"
     },
     {
+      "id": "linux-hardening-green-eb86386",
+      "path": "docs/evidence/github-actions/eb86386.md",
+      "status": "verified"
+    },
+    {
+      "id": "phase6-next-execution-plan",
+      "path": "docs/AI_PHASE_NEXT_EXECUTION_PLAN.md",
+      "status": "active-plan-after-green-gate"
+    },
+    {
+      "id": "external-project-research",
+      "path": "docs/EXTERNAL_PROJECT_RESEARCH.md",
+      "status": "verified-read-only-no-code-reuse"
+    },
+    {
+      "id": "external-reference-browser-findings",
+      "path": "docs/evidence/external-reference-browser-findings.md",
+      "status": "official-pages-and-issues-recorded"
+    },
+    {
+      "id": "external-research-local-quality",
+      "path": "docs/evidence/external-research-local-quality.md",
+      "status": "verified"
+    },
+    {
       "id": "provider-management-local-quality",
       "path": "docs/evidence/provider-management-local-quality.md",
       "status": "verified"
