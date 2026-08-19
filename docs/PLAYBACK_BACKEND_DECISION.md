@@ -8,7 +8,7 @@ The decision is based on the documented platform matrix and capability coverage.
 
 ## Web boundary
 
-Web remains a separate verification boundary. HLS.js uses HTML5 video and MediaSource Extensions, supports adaptive live/VOD playback and recovery, and requires CORS-enabled HLS resources [3]. `video_player_web_hls` documents an hls.js-based Web integration but does not support `dart:io` file playback and remains browser-codec dependent [4]. The current repository does not claim a fully verified Web playback implementation; a browser-specific adapter and Web fixture gate remain outstanding.
+Web remains a separate verification boundary. The controlled same-origin MP4 fixture has produced a decoded Web frame, but the sampled iptv-org HLS route remained buffering or was externally blocked, so HLS is not solved. HLS.js uses HTML5 video and MediaSource Extensions, supports adaptive live/VOD playback and recovery, and requires CORS-enabled HLS resources [3]. `video_player_web_hls` documents an hls.js-based Web integration but remains browser-codec dependent [4]. No fallback backend is introduced yet because no authorized controlled fixture has demonstrated a specific media_kit HLS compatibility gap that a second backend would solve.
 
 ## Platform evidence matrix
 
@@ -27,7 +27,7 @@ The repository does **not** claim that media_kit has been validated with real IP
 
 ## Required next gates
 
-The next playback tasks are to add a controlled local HLS fixture, connect engine events to `PlaybackController` state, add platform-specific video surfaces, run native hosted-runner builds, run Web browser playback with CORS-enabled fixture assets, verify subtitle and recovery behavior, and record per-platform evidence. No production release or store publication can pass before those gates.
+The next playback tasks are to complete an authorized controlled HLS fixture with manifest/segment/decoded-frame evidence, connect engine events to `PlaybackController` diagnostics, add platform-specific video-surface evidence, run native target tests, verify subtitle and recovery behavior, and record per-platform findings. The current matrix explicitly records Web MP4 VERIFIED, HLS Web UNRESOLVED, and native HLS NOT VERIFIED. No production release or store publication can pass before those gates.
 
 ## References
 

@@ -140,12 +140,10 @@ void main() {
       expect(result.channels.first.categoryId, 'World');
       expect(result.channels.last.name, 'Café テレビ');
       expect(result.streams.first.url.path, '/live/news.m3u8');
-      expect(
-        result
-            .transportMetadata[result.streams.first.id]!
-            .safeHeaders['User-Agent'],
-        'Synthetic UA',
-      );
+      final headers =
+          result.transportMetadata[result.streams.first.id]!.safeHeaders;
+      expect(headers['User-Agent'], 'Synthetic UA');
+      expect(headers['Referer'], 'https://ref.example.test');
     });
 
     test(

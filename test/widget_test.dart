@@ -37,6 +37,29 @@ void main() {
     expect(find.text('Smart Import'), findsOneWidget);
   });
 
+  testWidgets('Settings diagnostics exposes safe runtime state and refresh', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const ProviderScope(child: SamoIptvApp()));
+
+    await tester.tap(find.text('Settings').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Diagnostics'), findsOneWidget);
+    await tester.tap(find.text('Diagnostics'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connection state'), findsOneWidget);
+    expect(find.text('Backend'), findsOneWidget);
+    expect(find.text('Web persistence assets'), findsOneWidget);
+    expect(
+      find.text(
+        'Sensitive provider URLs, credentials, cookies, authorization headers, and signed URLs are intentionally omitted.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Refresh diagnostics'), findsOneWidget);
+  });
+
   testWidgets('Smart Import detects a pasted M3U URL before add', (
     WidgetTester tester,
   ) async {

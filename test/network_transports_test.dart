@@ -22,6 +22,48 @@ void main() {
     expect(text, contains('#EXTM3U'));
   });
 
+  test('M3U HTTP loader accepts an HLS manifest MIME response', () async {
+    final loader = HttpM3uSourceLoader(
+      client: MockClient(
+        (request) async => http.Response(
+          '#EXTM3U\n#EXT-X-TARGETDURATION:6\n',
+          200,
+          headers: const {
+            'content-type': 'application/vnd.apple.mpegurl; charset=utf-8',
+          },
+        ),
+      ),
+    );
+
+    final text = await loader.load(Uri.parse('https://example.com/live.m3u8'));
+
+    expect(text, contains('#EXT-X-TARGETDURATION:6'));
+  });
+
+  test(
+    'M3U HTTP loader classifies redirects and server errors as failures',
+    () async {
+      final redirected = HttpM3uSourceLoader(
+        client: MockClient(
+          (request) async =>
+              http.Response('', 302, headers: const {'location': '/next.m3u8'}),
+        ),
+      );
+      final unavailable = HttpM3uSourceLoader(
+        client: MockClient((request) async => http.Response('', 503)),
+      );
+
+      expect(
+        () => redirected.load(Uri.parse('https://example.com/live.m3u8')),
+        throwsA(isA<ProviderNetworkFailure>()),
+      );
+      expect(
+        () => unavailable.load(Uri.parse('https://example.com/live.m3u8')),
+        throwsA(isA<ProviderNetworkFailure>()),
+      );
+    },
+  );
+
   test('M3U HTTP loader rejects oversized responses', () async {
     final loader = HttpM3uSourceLoader(
       maxBytes: 4,

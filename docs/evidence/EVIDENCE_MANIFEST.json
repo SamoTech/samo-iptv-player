@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "task47_final_parity_audit_in_progress_local_gate",
+  "updated_milestone": "tasks50_51_local_web_deployment_and_task55_hls_evidence_verified",
   "entries": [
     {
       "id": "phase-baseline",
@@ -216,6 +216,31 @@
       "id": "node24-codeql-action",
       "path": "docs/evidence/github-actions/dcb438e.md",
       "status": "verified"
+    },
+    {
+      "id": "task50-51-local-web-deployment",
+      "path": "docs/evidence/task50-51-local-deployment.md",
+      "status": "verified-local-build-assets-headers-health-pass"
+    },
+    {
+      "id": "hls-compatibility-matrix",
+      "path": "docs/evidence/HLS_COMPATIBILITY_MATRIX.md",
+      "status": "verified-parser-and-evidence-boundary-end-to-end-unresolved"
+    },
+    {
+      "id": "hls-platform-matrix",
+      "path": "docs/evidence/HLS_PLATFORM_MATRIX.md",
+      "status": "verified-web-mp4-only-native-hls-not-tested"
+    },
+    {
+      "id": "hls-final-findings",
+      "path": "docs/evidence/HLS_FINAL_FINDINGS.md",
+      "status": "verified-no-universal-hls-claim"
+    },
+    {
+      "id": "task55-56-hls-deterministic",
+      "path": "docs/evidence/task55-56-hls-deterministic.md",
+      "status": "verified-targeted-32-and-full-80-tests-parser-mime-transport-header-boundary"
     }
   ]
 }

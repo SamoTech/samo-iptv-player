@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress",
-  "last_verified_milestone": "task47_final_parity_audit_in_progress_local_gate",
+  "last_verified_milestone": "tasks50_51_local_web_deployment_and_task55_hls_evidence_verified",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -11,7 +11,7 @@
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
     "linux": "build_verified_on_eb86386_runtime_device_release_unverified_linux_workflow_hardening_hosted_green",
-    "web": "release_bundle_and_drift_assets_verified_bounded_chromium_persistence_and_media_kit_mp4_runtime_verified_hls_matrix_pending",
+    "web": "release_bundle_drift_assets_headers_and_local_http_health_verified_bounded_chromium_persistence_and_media_kit_mp4_runtime_verified_hls_unresolved_public_deployment_blocked",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
   "features": {
@@ -41,17 +41,20 @@
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_verified_runtime_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
     "ci_cd": "verified_ef47d6e_flutter_ci_security_build_matrix_artifact_validation_green_product_runtime_device_release_and_task43_acceptance_open",
-    "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending"
+    "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending",
+    "web_deployment": "verified_repository_workflow_headers_spa_fallback_local_build_and_http_health; cloudflare_project_and_public_url_blocked",
+    "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_and_parser_boundary; end_to_end_hls_decode_and_native_runtime_unverified",
+    "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_72_tests_task42_task43_catalogue_library_epg_provider_isolation_hydration_and_playback_coverage",
+    "flutter_tests": "passed_80_tests_task42_task43_catalogue_library_epg_provider_isolation_hydration_playback_hls_discovery_mime_transport_diagnostics_and_settings_widget_coverage",
     "provider_application_tests": "passed_targeted_provider_lifecycle_and_stale_result_tests",
     "catalog_application_tests": "passed",
     "epg_application_tests": "passed",
-    "hls_tests": "passed",
+    "hls_tests": "passed_parser_discovery_mime_transport_header_and_safe_diagnostic_classifier_tests_end_to_end_decode_pending",
     "provider_protocol_tests": "passed",
     "storage_contract_tests": "passed",
     "drift_database_tests": "passed_real_sqlite_in_memory",
@@ -59,8 +62,8 @@
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed",
     "media_kit_adapter": "analyzer_web_compile_and_controlled_web_mp4_fixture_verified_native_and_universal_hls_pending",
-    "web_release_build": "passed_non_empty_build_web_with_drift_wasm_worker_and_player_surface_task43",
-    "diff_check": "passed_task43_runtime_sample_playlist_and_documentation_changes",
+    "web_release_build": "passed_non_empty_build_web_with_drift_wasm_worker_player_surface_and_deployment_assets",
+    "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
     "platform_builds": "hosted_410aee5_android_web_linux_windows_macos_ios_unsigned_and_artifact_validation_passed; 8f0b790_cancelled_linux_dependency_install_and_artifact_validation"
   },
   "security": {
@@ -113,7 +116,7 @@
     "provider_application_hls": "docs/evidence/phase3-provider-application-hls.txt",
     "shell_quality_gate": "task43_flutter_format_analyze_72_tests_web_release_bootstrap_drift_assets_automation_json_artifact_script_and_diff_checks_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
-    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_task47_current_boundary_open_parity_blockers_and_remaining_actions",
+    "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_current_one_file_audit_tasks50_51_local_verified_cloudflare_hls_native_and_final_parity_open",
     "remote_verification": "final_8f70f80_flutter_ci_32245914042_success_security_32245914066_success_build_matrix_32245913992_in_progress_linux_job_96046253215_artifact_validation_queued; prior_e9457dc_green_preserved",
     "playback_evidence": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
@@ -154,7 +157,13 @@
     "phase6_next_execution_plan": "docs/AI_PHASE_NEXT_EXECUTION_PLAN.md",
     "external_project_research": "docs/EXTERNAL_PROJECT_RESEARCH.md",
     "external_reference_browser_findings": "docs/evidence/external-reference-browser-findings.md",
-    "linux_workflow_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_update_install_retry_process_group_kill_hosted_green_4bdefef_after_977ebbd_ca76e8a_9733dcc"
+    "linux_workflow_hardening": "timeout_noninteractive_apt_diagnostics_package_verification_update_install_retry_process_group_kill_hosted_green_4bdefef_after_977ebbd_ca76e8a_9733dcc",
+    "task50_51_local_web_deployment": "docs/evidence/task50-51-local-deployment.md_passed_80_tests_web_release_required_assets_headers_local_http_health",
+    "hls_compatibility_matrix": "docs/evidence/HLS_COMPATIBILITY_MATRIX.md_parser_fixture_boundary_external_sample_unresolved",
+    "hls_platform_matrix": "docs/evidence/HLS_PLATFORM_MATRIX.md_web_mp4_verified_hls_unresolved_native_not_verified",
+    "hls_final_findings": "docs/evidence/HLS_FINAL_FINDINGS.md_answers_required_questions_no_universal_hls_claim",
+    "task55_56_hls_deterministic": "docs/evidence/task55-56-hls-deterministic.md_targeted_32_and_full_80_tests_passed",
+    "task54_diagnostics": "docs/evidence/task54-diagnostics.md_settings_panel_safe_state_and_80_tests_passed"
   },
   "blockers": [
     {
@@ -190,6 +199,13 @@
       "severity": "playback_verification_blocker",
       "evidence": "media_kit adapter compilation and Web bundle succeed, but no authorized controlled HLS/media fixture has been played on native or browser targets.",
       "required_action": "Provide controlled fixtures and run native/browser playback, subtitle, buffering, recovery, lifecycle, and surface tests.",
+      "automatable_after_prerequisite": true
+    },
+    {
+      "id": "CLOUDFLARE_PAGES_CONFIGURATION",
+      "severity": "public_web_deployment_blocker",
+      "evidence": "Repository workflow and local health check are implemented, but no Cloudflare Pages project or configured GitHub Actions account/token/project values are available in the current session.",
+      "required_action": "Repository owner must configure CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN secrets plus CLOUDFLARE_PAGES_PROJECT variable, then permit the main-branch workflow to deploy.",
       "automatable_after_prerequisite": true
     }
   ]

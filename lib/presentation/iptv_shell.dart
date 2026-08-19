@@ -5,6 +5,7 @@ import '../application/application.dart';
 import '../core/failures.dart';
 import '../domain/models.dart';
 import 'catalog_details_dialog.dart';
+import 'diagnostics_panel.dart';
 import 'player_screen.dart';
 import 'provider_manager_screen.dart';
 import 'provider_setup_dialog.dart';
@@ -315,7 +316,13 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           ],
         );
       case IptvDestination.settings:
-        return _settingsPage(context, providerState);
+        return _settingsPage(
+          context,
+          providerState,
+          catalogState,
+          favoritesState,
+          historyState,
+        );
     }
   }
 
@@ -532,6 +539,9 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
   Widget _settingsPage(
     BuildContext context,
     ProviderApplicationState providerState,
+    CatalogState catalogState,
+    FavoritesState favoritesState,
+    HistoryState historyState,
   ) => ListView(
     padding: const EdgeInsets.all(24),
     children: [
@@ -543,6 +553,13 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
         subtitle: Text(
           'Android · iOS · Windows · macOS · Linux · Web scaffolded; native verification is runner-dependent.',
         ),
+      ),
+      DiagnosticsPanel(
+        providerState: providerState,
+        catalogState: catalogState,
+        favoritesState: favoritesState,
+        historyState: historyState,
+        onRetry: () => setState(() {}),
       ),
       Card(
         child: ListTile(

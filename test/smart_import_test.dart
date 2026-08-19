@@ -90,6 +90,17 @@ void main() {
     expect(m3u8.configuration, isNull);
   });
 
+  test('discovers M3U8 and M3U URL sources by URL shape', () {
+    final hls = detector.detect('https://cdn.example.test/live/index.m3u8');
+    final m3u = detector.detect('https://cdn.example.test/playlist.m3u');
+
+    expect(hls.kind, SmartImportKind.m3u8);
+    expect(hls.configuration?.type, ProviderType.m3u);
+    expect(hls.configuration?.baseUrl.path, '/live/index.m3u8');
+    expect(m3u.kind, SmartImportKind.m3u);
+    expect(m3u.configuration?.type, ProviderType.m3u);
+  });
+
   test('classifies Xtream URL and keeps credentials in the proposal only', () {
     final proposal = detector.detect(
       'https://iptv.example/player_api.php?username=alice&password=secret',

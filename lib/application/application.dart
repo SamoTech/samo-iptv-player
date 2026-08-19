@@ -8,3 +8,4 @@ export 'catalog_application.dart';
 export 'epg_application.dart';
 export 'library_application.dart';
 export 'runtime_dependencies.dart';
+export 'hls_diagnostics.dart';
