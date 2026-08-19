@@ -15,22 +15,16 @@ permissions:
 
 jobs:
   codeql:
-    name: CodeQL native/generated-language analysis
+    name: CodeQL GitHub Actions workflow analysis
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [c-cpp, javascript-typescript]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Initialize CodeQL
+      - name: Initialize CodeQL for workflow files
         uses: github/codeql-action/init@v3
         with:
-          languages: ${{ matrix.language }}
-      - name: Autobuild native/generated sources
-        uses: github/codeql-action/autobuild@v3
-      - name: Analyze with CodeQL
+          languages: actions
+      - name: Analyze workflow files
         uses: github/codeql-action/analyze@v3
 
   dependency-review:

@@ -66,20 +66,22 @@
     "diff_check": "passed",
     "automation_static_validation": "workflow_structure_shell_syntax_artifact_fixture_and_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "remote_verification": "cbb2f32_pushed_and_origin_main_synchronized"
+    "github_actions_evidence": "docs/evidence/github-actions/cbb2f32.md_and_fb756c9.md",
+    "hosted_failure_loop": "fb756c9_security_and_build_failures_classified_local_repairs_pending_push",
+    "remote_verification": "fb756c9_pushed_origin_main_workflow_runs_inspected"
   },
   "blockers": [
     {
-      "id": "NATIVE_RUNNER_PREREQUISITES",
+      "id": "HOSTED_CI_REPAIR_LOOP",
       "status": "known",
-      "reason": "Current Linux sandbox cannot prove Windows, macOS, iOS, Android, or complete Linux native environments.",
-      "continuation": "Use correct GitHub-hosted runners; do not claim native support locally."
+      "reason": "fb756c9 hosted runs exposed Android compileSdk 37 and Linux media_kit native dependency failures; local workflow repairs are prepared and must be pushed/rerun.",
+      "continuation": "Push the repair, wait for Flutter CI/Security/Build Matrix, inspect every job, and repeat until required checks pass or an external blocker is documented."
     },
     {
-      "id": "NATIVE_AND_WEB_RUNTIME_FIXTURES",
+      "id": "NATIVE_RUNNER_PREREQUISITES",
       "status": "known",
-      "reason": "Native and browser runtime fixtures, Web persistence assets, and hosted target builds remain unverified despite production-oriented adapters and local Web compilation.",
-      "continuation": "Run hosted target builds, Web runtime persistence checks, and controlled playback fixtures."
+      "reason": "Current Linux sandbox cannot prove all native runtimes; browser runtime fixtures, Web persistence assets, and controlled playback remain unverified.",
+      "continuation": "Use correct hosted runners, then run Web persistence and controlled playback fixtures."
     },
     {
       "id": "AUTHORIZED_MAG_PRODUCTION_EVIDENCE",

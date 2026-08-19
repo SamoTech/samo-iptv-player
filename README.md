@@ -1,73 +1,92 @@
 # Samo IPTV Player
 
-[![License](https://img.shields.io/github/license/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/blob/main/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/commits/main) [![Commit activity](https://img.shields.io/github/commit-activity/t/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/graphs/commit-activity) [![Stars](https://img.shields.io/github/stars/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/stargazers) [![Forks](https://img.shields.io/github/forks/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/network/members) [![Issues](https://img.shields.io/github/issues/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/issues) [![Pull requests](https://img.shields.io/github/issues-pr/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/pulls) [![Repository size](https://img.shields.io/github/repo-size/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player)
+[![License](https://img.shields.io/github/license/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/blob/main/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/commits/main) [![Commit activity](https://img.shields.io/github/commit-activity/t/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/graphs/commit-activity) [![Stars](https://img.shields.io/github/stars/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/stargazers) [![Forks](https://img.shields.io/github/forks/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/network/members) [![Issues](https://img.shields.io/github/issues/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/issues) [![Pull requests](https://img.shields.io/github/issues-pr/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/pulls)
 
 > A provider-agnostic, cross-platform IPTV application migration from the original Python/PySide6/libVLC product to Flutter/Dart.
 
 ## Current status
 
-This repository is the active Flutter migration target. The original Python implementation remains the behavioral reference and has not been removed. The current implementation is an evidence-bounded application-core milestone, not a completed product migration.
+This repository is the active Flutter migration target. The original Python implementation remains the behavioral reference and has not been removed. The current implementation is an evidence-bounded application milestone, not a completed product migration or release-ready player.
 
 | Area | Current status |
 |---|---|
 | Flutter toolchain | Flutter 3.47.0 stable / Dart 3.13.0 |
 | Generated targets | Android, iOS, Windows, macOS, Linux, Web |
 | Architecture | Feature-first Clean Architecture with Riverpod state/dependency management |
-| Provider application layer | Provider registration, validation, switching, health, capabilities, Riverpod controller, catalogue state, local search, and stale-result guards verified in synthetic tests |
-| IPTV protocol foundation | M3U/extended M3U, structured M3U8/HLS master/media parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
-| Storage/security foundation | Transactional persistence contract, volatile credential/session contracts, safe logging redaction, and security canaries verified; production adapters remain pending |
-| Playback foundation | Provider-resolved `PlaybackController`/`PlaybackEngine` state machine verified; platform playback backends remain pending |
-| Verified locally | Formatting, `flutter analyze`, 38 Flutter tests, and `flutter build web --release` |
-| Platform claims | Web release bundle verified for the current foundation shell; native targets require their correct hosted runners and toolchains |
-| Not yet complete | Production database, native secure storage, backend playback, full responsive IPTV UI, CI/CD, release automation, security/performance gates, and feature parity |
+| Provider application layer | Registration, validation, switching, health, capabilities, Riverpod controller, catalogue state, local search, persistence hooks, and stale-result guards verified in synthetic tests |
+| IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
+| Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
+| Playback foundation | Provider-resolved playback state machine and media_kit adapter compile verified; native/browser runtime playback remains unverified |
+| Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; full setup/import/player actions remain incomplete |
+| Verified locally | Formatting, `flutter analyze`, 46 Flutter tests, Web release build, Web bootstrap validation, workflow structure, artifact validator, JSON status, and diff checks |
+| Hosted CI state | Flutter CI passed on fb756c9; Security and Build Matrix exposed CodeQL, Android API 37, and Linux media_kit dependency failures that are being fixed and rerun |
+| Platform claims | Windows, macOS, and unsigned iOS hosted jobs passed on fb756c9; Android, Linux, Web, runtime playback, signing, and release acceptance remain pending corrected reruns or additional evidence |
+| Not yet complete | Smart Import, provider setup UI, playback surface/controls, full Live TV/VOD/Series/EPG/library workflows, mobile/desktop lifecycle, Web persistence runtime, hosted security/build reruns, parity, signing, and release |
 
 ## Core protocols and boundaries
 
-The project preserves protocol-specific behavior rather than reducing providers to a generic HTTP client. The current Flutter boundaries are:
+The project preserves protocol-specific behavior rather than reducing providers to a generic HTTP client.
 
 | Protocol | Current evidence-bounded behavior |
 |---|---|
 | M3U / extended M3U | Bounded parser, metadata mapping, source isolation, HTTP(S)/local source rules, duplicate identity handling |
-| M3U8 / HLS | Structured master/media manifest parsing for variants, bandwidth, resolution, codecs, segments, relative URLs, media sequence, target duration, and end-list state; it is not a playback engine |
+| M3U8 / HLS | Structured master/media manifest parsing for variants, bandwidth, resolution, codecs, segments, relative URLs, media sequence, target duration, and end-list state; it is not itself a playback engine |
 | Xtream Codes | Synthetic transport adapter with authentication, account/server metadata, live/VOD/Series/seasons/episodes, EPG, and provider-owned stream resolution |
 | MAG / Stalker | Evidence-bounded handshake/session/live/EPG/resolution laboratory; production portal compatibility and unsupported VOD/Series are not claimed |
 | XMLTV | Bounded local-file parsing with explicit channel mapping, timezone-safe timestamps, metadata, limits, and malformed-input handling |
 
-## README badge policy
+## Responsive application foundation
 
-The active badges are dynamic public repository metadata only. CI, test, analyzer, CodeQL, security, platform, Web deployment, release, download, and visitor badges are intentionally deferred until the corresponding workflow, artifact, or privacy-reviewed service exists. See [`docs/README_BADGES.md`](docs/README_BADGES.md) for the decision record.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. The next integration milestone is Smart Import followed by capability-aware provider setup, provider switching, real catalogue interactions, player surface/controls, persistence-backed favorites/history, and platform lifecycle behavior.
 
-## Migration evidence
+## CI/CD and hosted verification
 
-The dependency-ordered work plan is in [`docs/FLUTTER_MIGRATION_TODO.md`](docs/FLUTTER_MIGRATION_TODO.md). The original-repository audit is in [`docs/FLUTTER_MIGRATION_AUDIT.md`](docs/FLUTTER_MIGRATION_AUDIT.md), and the extracted behavioral contract is in [`docs/FLUTTER_FEATURE_PARITY_MATRIX.md`](docs/FLUTTER_FEATURE_PARITY_MATRIX.md).
+The repository contains four workflows:
 
-The persistent engineering control plane is documented in [`docs/AI_AGENT_TEAM.md`](docs/AI_AGENT_TEAM.md), [`docs/AI_AGENT_TASK_BOARD.md`](docs/AI_AGENT_TASK_BOARD.md), [`docs/AI_AGENT_GOVERNANCE.md`](docs/AI_AGENT_GOVERNANCE.md), and [`docs/PROTECTED_IPTV_CORE.md`](docs/PROTECTED_IPTV_CORE.md). The machine-readable status is [`MIGRATION_STATUS.json`](MIGRATION_STATUS.json); team status is [`AI_TEAM_STATUS.json`](AI_TEAM_STATUS.json). Milestone evidence is kept under [`docs/evidence/`](docs/evidence/).
+| Workflow | Purpose |
+|---|---|
+| `.github/workflows/flutter-ci.yml` | Format, analyze, test, Drift generated-code reproducibility, dependency evidence, and Gitleaks |
+| `.github/workflows/security.yml` | CodeQL for GitHub Actions workflow files, dependency review on pull requests, and full-history Gitleaks |
+| `.github/workflows/flutter-build.yml` | Android, Web, Linux, Windows, macOS, and unsigned iOS hosted builds |
+| `.github/workflows/flutter-release.yml` | Version gate, reusable build, artifact validation, checksums, release manifest, and conditional GitHub Release publication |
+
+Every pushed milestone must wait for GitHub Actions, inspect all required jobs, record results under [`docs/evidence/github-actions/`](docs/evidence/github-actions/), fix failures, push again, and rerun the workflows. The inspected fb756c9 results and root-cause classifications are recorded in [`docs/evidence/github-actions/fb756c9.md`](docs/evidence/github-actions/fb756c9.md). A workflow existing or starting is not treated as verification.
 
 ## Local verification
 
-The repository uses the Flutter SDK at `/home/ubuntu/flutter` in the current sandbox. The current quality gate is:
+The repository uses the Flutter SDK at `/home/ubuntu/flutter` in the current sandbox. The local quality gate is:
 
 ```bash
-/home/ubuntu/flutter/bin/dart format --output=none --set-exit-if-changed lib test
-/home/ubuntu/flutter/bin/flutter pub get
+/home/ubuntu/flutter/bin/dart format lib test
 /home/ubuntu/flutter/bin/flutter analyze
 /home/ubuntu/flutter/bin/flutter test
 /home/ubuntu/flutter/bin/flutter build web --release
+test -s build/web/flutter_bootstrap.js
+python3 scripts/validate_repository_automation.py
+bash -n scripts/validate_artifacts.sh
 ```
 
-The Web build must produce non-empty `build/web/index.html` and `build/web/flutter_bootstrap.js`. Native builds are intentionally not claimed from the Linux sandbox because Android, Apple, Windows, and Linux runner prerequisites are not all installed locally. The baseline and current milestone logs are [`docs/evidence/phase-baseline.txt`](docs/evidence/phase-baseline.txt) and [`docs/evidence/milestone-quality.txt`](docs/evidence/milestone-quality.txt).
+Native builds are not claimed from the Linux sandbox. Hosted builds must additionally validate artifacts, sizes, checksums, architecture, signing state, and limitations. See [`docs/PLATFORM_BUILD_MATRIX.md`](docs/PLATFORM_BUILD_MATRIX.md), [`docs/RELEASE_PIPELINE.md`](docs/RELEASE_PIPELINE.md), and [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md).
 
 ## Security boundary
 
-Provider passwords, tokens, MAC identities, cookies, authorization headers, signed URLs, and resolved playback URLs are sensitive. The Flutter migration sanitizes before logging, keeps secrets outside the current ordinary persistence records, validates HTTP(S) URLs, rejects credential-bearing stream URLs, and avoids real provider credentials in source or tests. The security baseline and remaining security gates are documented in [`docs/SECURITY.md`](docs/SECURITY.md).
+Provider passwords, tokens, MAC identities, cookies, authorization headers, signed URLs, and resolved playback URLs are sensitive. The Flutter migration sanitizes before logging, keeps secrets outside ordinary persistence records, validates HTTP(S) URLs, rejects credential-bearing stream URLs, and avoids real provider credentials in source or tests. The current security review, hosted findings, and unresolved SSRF/deep-link/platform gates are documented in [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md).
 
-## Development status
+CodeQL is currently scoped to the repository’s actual GitHub Actions workflow source surface. Dart-specific semantic coverage is not claimed. Hosted CodeQL, Gitleaks, dependency-review, native build, and runtime playback evidence are required before final acceptance.
 
-The next dependency-ordered work is XMLTV/EPG application refresh integration, production persistence selection, native secure-storage adapters, an evidence-based playback backend decision, real platform playback, and then the responsive IPTV shell. Optional UI polish must not displace the IPTV core. The Python/PySide6/libVLC implementation remains untouched until the feature parity, security, platform, playback, and release gates pass.
+## Migration evidence and governance
 
-## Latest milestone
+The dependency-ordered work plan is in [`docs/FLUTTER_MIGRATION_TODO.md`](docs/FLUTTER_MIGRATION_TODO.md). The original-repository audit is in [`docs/FLUTTER_MIGRATION_AUDIT.md`](docs/FLUTTER_MIGRATION_AUDIT.md), and the extracted behavioral contract is in [`docs/FLUTTER_FEATURE_PARITY_MATRIX.md`](docs/FLUTTER_FEATURE_PARITY_MATRIX.md).
 
-The provider application and HLS milestone was implemented and verified in the working tree. The latest pushed repository commit is tracked in the final audit report after the milestone commit. No full IPTV support, release readiness, store availability, platform parity, or completed playback support is claimed.
+The persistent engineering control plane is documented in [`docs/AI_AGENT_TEAM.md`](docs/AI_AGENT_TEAM.md), [`docs/AI_AGENT_TASK_BOARD.md`](docs/AI_AGENT_TASK_BOARD.md), [`docs/AI_AGENT_GOVERNANCE.md`](docs/AI_AGENT_GOVERNANCE.md), and [`docs/PROTECTED_IPTV_CORE.md`](docs/PROTECTED_IPTV_CORE.md). Machine-readable status is maintained in [`MIGRATION_STATUS.json`](MIGRATION_STATUS.json) and [`AI_TEAM_STATUS.json`](AI_TEAM_STATUS.json). Historical audits, decisions, blockers, and evidence are preserved; corrections are recorded as addenda or new milestone evidence.
+
+## Visitor and traffic policy
+
+No visitor counter or traffic number is published until a reliable, privacy-conscious mechanism is selected and documented. Fake visitor numbers are prohibited.
+
+## Release policy
+
+No public release, signing, notarization, store publication, or full platform-support claim is made until parity, hosted security, native builds, Web persistence, controlled playback, artifact validation, and signing prerequisites are resolved or explicitly classified. The original Python/PySide6/libVLC implementation remains protected until the parity gate passes.
 
 ## License
 

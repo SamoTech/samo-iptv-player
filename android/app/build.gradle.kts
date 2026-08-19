@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.samotech.samo_iptv_player"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_secure_storage 11.0.0 requires Android API 37 or newer at compile time.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

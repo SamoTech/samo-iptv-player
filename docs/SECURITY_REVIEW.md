@@ -12,7 +12,7 @@ This review records the security controls implemented during the Python/PySide6 
 | Persistence | Drift tables keep credentials out of the database schema; transactions and rollback are tested. | `lib/infrastructure/drift_database.dart`, Drift tests | Verified in-memory SQLite boundary |
 | Dependency review | Locked dependencies are committed and CI exports dependency metadata; pull requests run dependency review. | `pubspec.lock`, `.github/workflows/flutter-ci.yml`, `.github/workflows/security.yml` | Workflow configured |
 | Secret scanning | Full-history Gitleaks jobs run in CI and security workflows. | `.github/workflows/flutter-ci.yml`, `.github/workflows/security.yml` | Workflow configured; hosted run pending |
-| CodeQL | CodeQL covers generated/native C/C++ and JavaScript/TypeScript surfaces. Dart-specific semantic coverage is not claimed. | `.github/workflows/security.yml` | Workflow configured; hosted run pending |
+| CodeQL | CodeQL analyzes the repository’s GitHub Actions workflow files. Dart-specific semantic coverage and generated native/C++ autobuild coverage are not claimed because the inspected hosted run found no supported/autobuildable source surface. | `.github/workflows/security.yml`, `docs/evidence/github-actions/fb756c9.md` | Corrected workflow pending rerun |
 
 ## Unresolved gates
 
@@ -20,7 +20,7 @@ The provider URL boundary is not a complete SSRF defense for every future adapte
 
 Deep links, custom URL schemes, exported Android activities, iOS universal links, and desktop protocol handlers are not yet implemented. They therefore remain outside the verified attack surface and must receive a platform-specific review before activation. Web secure storage is subject to browser-origin and HTTPS constraints; the current adapter compiles, but Web runtime persistence and key-storage behavior require a browser test.
 
-The security workflows are committed and statically validated locally. Their hosted CodeQL, dependency-review, and Gitleaks results remain external evidence that must be attached to the release audit after GitHub Actions executes them.
+The security workflows have been executed and inspected. On fb756c9, Gitleaks passed, while CodeQL failed because the workflow requested absent JavaScript/TypeScript and unautobuildable C/C++ surfaces. The workflow was corrected to analyze GitHub Actions files only; the correction must be pushed and rerun before security acceptance. The full run record is `docs/evidence/github-actions/fb756c9.md`.
 
 ## Required next actions
 

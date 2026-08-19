@@ -37,3 +37,15 @@ A handoff does not mark a feature complete. Completion is recorded only in `FLUT
 | Blockers | Correct hosted runners for Android/iOS/Windows/macOS/Linux; controlled media fixtures; Web sqlite assets/runtime test; authorized MAG production evidence; distribution signing and notarization credentials |
 | Commit | `cbb2f32` pushed to `origin/main`; remote synchronization verified |
 | Next task | Execute hosted workflow/native/runtime gates when prerequisites are available; parity and release remain blocked. The current single audit is `docs/FINAL_AUDIT_REPORT.md`. |
+
+## Handoff — Phase 4 hosted CI failure loop
+
+| Field | Record |
+|---|---|
+| Task | Enforce the new push → wait → inspect → classify → fix → local verify → push → rerun governance rule |
+| Status | Hosted failures inspected; local repairs prepared; corrected workflow run pending push |
+| Workflow runs | fb756c9: Flutter CI `32201027390` passed; Security `32201027295` failed CodeQL source-scope/autobuild jobs; Build Matrix `32201027372` failed Android API requirement and Linux media_kit native dependency setup while Windows, macOS, and unsigned iOS passed |
+| Root causes | Security workflow requested absent JavaScript/TypeScript and unautobuildable C/C++ surfaces. Android `flutter_secure_storage` required compileSdk/API 37 while the project used 36. Linux media_kit CMake could not create imported mpv/epoxy targets because development packages were not installed. |
+| Fixes | CodeQL narrowed to GitHub Actions files; Android compileSdk set to 37 and API 37 installation added; Linux workflow adds `libmpv-dev` and `libepoxy-dev`; README, security review, status, and permanent workflow evidence updated. |
+| Local verification | Format, analyzer, 46 tests, Web release/bootstrap, workflow structure, artifact syntax, JSON validation, and diff checks passed after the repair. |
+| Required next action | Commit and push the repair, wait for all triggered workflows, inspect every matrix job and artifact, and repeat the fix loop until required checks pass or an exact external blocker is documented. |

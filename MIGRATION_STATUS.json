@@ -39,7 +39,7 @@
     "platform_playback": "in_progress_backend_decision_native_and_web_fixture_validation_pending",
     "responsive_ui": "in_progress_responsive_material3_shell_widget_verified",
     "smart_import": "pending",
-    "ci_cd": "in_progress_flutter_ci_security_build_release_workflows_static_validated",
+    "ci_cd": "in_progress_hosted_runs_inspected_ci_passed_security_and_build_repairs_pending_rerun",
     "release": "in_progress_tag_manual_pipeline_artifact_validator_unsigned_boundaries"
   },
   "tests": {
@@ -60,7 +60,7 @@
     "media_kit_adapter": "analyzer_and_web_compile_only",
     "web_release_build": "passed_non_empty_build_web",
     "diff_check": "passed_for_automation_changes",
-    "platform_builds": "pending_native_runners"
+    "platform_builds": "hosted_partial_windows_macos_ios_passed_android_compileSdk37_and_linux_native_deps_repair_pending"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -71,8 +71,8 @@
     "secure_storage_plugin": "adopted_flutter_secure_storage_11_0_0_native_canaries_pending",
     "web_secure_storage": "explicitly_limited_https_webcrypto_local_storage_boundary",
     "flutter_security_audit": "in_progress_contracts_canaries_and_dependency_research",
-    "codeql": "workflow_configured_hosted_run_pending",
-    "secret_scanning": "workflow_configured_hosted_run_pending"
+    "codeql": "hosted_failed_absent_source_scope_corrected_pending_rerun",
+    "secret_scanning": "hosted_passed_on_fb756c9"
   },
   "dependencies": {
     "flutter_riverpod": "3.4.2",
@@ -112,10 +112,12 @@
     "shell_quality_gate": "flutter_analyze_46_tests_web_release_and_bootstrap_validation_passed",
     "automation_static_validation": "workflow_structure_shell_syntax_shell_artifact_fixture_and_git_diff_check_passed",
     "final_audit_report": "docs/FINAL_AUDIT_REPORT.md_written_release_blockers_explicit",
-    "remote_verification": "cbb2f32_pushed_and_origin_main_synchronized",
+    "remote_verification": "fb756c9_pushed_origin_main_workflow_runs_inspected",
     "playback_research": "docs/evidence/playback-backend-research.txt",
     "badge_research": "docs/evidence/badge-research.txt",
-    "manifest": "docs/evidence/EVIDENCE_MANIFEST.json"
+    "manifest": "docs/evidence/EVIDENCE_MANIFEST.json",
+    "github_actions_fb756c9": "docs/evidence/github-actions/fb756c9.md",
+    "github_actions_cbb2f32": "docs/evidence/github-actions/cbb2f32.md"
   },
   "blockers": [
     {
