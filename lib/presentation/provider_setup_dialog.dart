@@ -195,6 +195,11 @@ final class _ProviderSetupDialogState
       ),
       _ => proposal.credentials,
     };
+    final warning = proposal.kind == SmartImportKind.magStalker
+        ? (credentials?.macAddress ?? '').trim().isEmpty
+              ? 'MAG setup requires a MAC address before validation.'
+              : 'MAG/Stalker cannot be added in this build: production transport requires an authorized portal-specific implementation, which is not verified.'
+        : proposal.warning;
     setState(() {
       _proposal = SmartImportProposal(
         kind: proposal.kind,
@@ -203,7 +208,7 @@ final class _ProviderSetupDialogState
         configuration: proposal.configuration,
         credentials: credentials,
         sourceText: proposal.sourceText,
-        warning: proposal.warning,
+        warning: warning,
       );
     });
   }
