@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "phase6_linux_workflow_hardening",
+  "updated_milestone": "phase6_external_research_hosted_verified",
   "entries": [
     {
       "id": "phase-baseline",
@@ -66,6 +66,11 @@
       "id": "external-research-local-quality",
       "path": "docs/evidence/external-research-local-quality.md",
       "status": "verified"
+    },
+    {
+      "id": "github-actions-410aee5",
+      "path": "docs/evidence/github-actions/410aee5.md",
+      "status": "verified-green"
     },
     {
       "id": "provider-management-local-quality",
