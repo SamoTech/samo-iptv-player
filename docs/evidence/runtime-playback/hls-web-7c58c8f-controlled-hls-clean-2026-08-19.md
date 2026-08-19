@@ -49,3 +49,9 @@ A second trace attempt installed the wrapper after the current page’s Hls glob
 The in-page trace run opened a fresh PlayerScreen but initially showed `State: buffering · frames: 0` and exposed an explicit Play control. This is a trace-run interaction state, not a replacement for the earlier clean autoplay observation; the next step is to activate Play and then capture the sanitized event sequence.
 
 The in-page console trace captured `hlsMediaAttaching`, repeated `hlsError` events, and `hlsManifestLoading` events. Chromium displayed the deliberately sanitized `{fatal: ...}` object as `Object`, so the boolean value was not visible in this console rendering. The PlayerScreen trace run remained `State: buffering · frames: 0` after the explicit Play attempt, unlike the clean application observation; this supplementary trace run is not used as the acceptance result. The clean acceptance remains the earlier and repeated `State: playing · frames: 19 · 320×180` observation with no displayed error.
+
+## Post-dispatch Web regression checkpoint
+
+After commit `7fd0d9af7ccb6d32068d91c5af969446bd9e5cac`, the rebuilt Web bundle reloaded successfully. The persisted controlled HLS provider `m3u:127.0.0.1:8090` hydrated, Flutter semantics were enabled, and the `Controlled HLS Fixture` row was visible for a post-dispatch regression run.
+
+Post-dispatch regression result: PlayerScreen again displayed `State: playing · frames: 19 · 320×180` with the controlled color-bar frame visible and no error message. The browser console capture contained only the normal Drift OPFS persistence log and the semantics-enable command result; no fatal Web HLS error was emitted or displayed. This re-verifies the corrected backend after commit `7fd0d9a`.

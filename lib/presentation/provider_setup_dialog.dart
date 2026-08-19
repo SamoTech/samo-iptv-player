@@ -143,7 +143,7 @@ final class _ProviderSetupDialogState
           child: const Text('Cancel'),
         ),
         FilledButton.icon(
-          onPressed: _busy || proposal == null || !proposal.isSupported
+          onPressed: _busy || proposal == null || !proposal.canAdd
               ? null
               : _addProvider,
           icon: _busy
@@ -152,7 +152,11 @@ final class _ProviderSetupDialogState
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.add),
-          label: const Text('Validate and add'),
+          label: Text(
+            proposal?.kind == SmartImportKind.magStalker
+                ? 'Unavailable on this build'
+                : 'Validate and add',
+          ),
         ),
       ],
     );

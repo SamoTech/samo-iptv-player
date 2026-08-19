@@ -120,6 +120,8 @@ void main() {
     );
 
     expect(proposal.kind, SmartImportKind.magStalker);
+    expect(proposal.isSupported, isTrue);
+    expect(proposal.canAdd, isFalse);
     expect(proposal.configuration?.type, ProviderType.magStalker);
     expect(proposal.credentials?.macAddress, isNull);
     expect(

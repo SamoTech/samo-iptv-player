@@ -16,12 +16,12 @@ This repository is the active Flutter migration target. The original Python impl
 | Provider application layer | Non-destructive registration, switching, deactivation, atomic identity update/re-authentication, refresh, health, capabilities, provider-scoped catalogue loads, category filtering, details navigation, library/history controllers, local search, typed playback-history persistence hooks, and stale-result guards verified in synthetic tests |
 | IPTV protocol foundation | M3U/M3U8/HLS parsing, Xtream typed mappings, evidence-bounded MAG/Stalker, and bounded XMLTV parsing verified with deterministic fixtures |
 | Storage/security foundation | Drift persistence adapter, secure-storage adapter, safe logging redaction, and security canaries verified at their documented boundaries |
-| Playback foundation | `ResolvedStream` → protocol detector → capability resolver → backend selector → `PlaybackEngine` flow, provider-aware M3U/Xtream/MAG resolution, typed health diagnostics, media_kit adapter, and controlled Web MP4 evidence; HLS/MPEG-TS application decoded-frame acceptance and native runtime remain unverified |
+| Playback foundation | `ResolvedStream` → protocol detector → capability resolver → backend selector → `PlaybackEngine` flow, provider-aware M3U/Xtream/MAG resolution, typed health diagnostics, native media_kit candidate, backend-neutral surfaces, and controlled Web MP4 plus controlled Web HLS decoded-frame evidence; direct Web MPEG-TS and native target runtime remain unverified |
 | Responsive shell | Material 3 wide NavigationRail/narrow NavigationBar shell for Live TV, Movies, Series, EPG, Favorites, History, and Settings; provider manager, Smart Import, provider-backed catalogue loading, category filters, movie/series details, favorite toggles, provider-scoped library/history surfaces, provider-backed EPG current/next context, and the media_kit player surface are integrated; full EPG refresh/cache and native lifecycle evidence remain incomplete |
-| Verified locally | Formatting, `flutter analyze`, 91 Flutter tests, protocol fixture validation, Web release/bootstrap with Drift assets and deployment headers, local Web shell startup, workflow structure, artifact validator, JSON status, bounded iptv-org validation, and diff checks pass for the recorded protocol milestone; see `docs/evidence/protocol-fixtures.md`, `docs/evidence/protocol-platform-status.md`, and `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md` |
+| Verified locally | Formatting, `flutter analyze`, 95 Flutter tests, controlled HLS application decoded frames, direct MPEG-TS fixture/provider integration, Web release/bootstrap with Drift assets and deployment headers, local Web shell startup, workflow structure, artifact validator, JSON status, bounded iptv-org validation, and diff checks pass for the recorded runtime checkpoint; see `docs/evidence/runtime-playback/`, `docs/evidence/protocol-platform-status.md`, and `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md` |
 | Hosted CI state | Prior hosted-green evidence is preserved; intermediate pushes are not workflow-wait checkpoints, and the final Todo-list commit will wait for and inspect all required workflows |
 | Platform claims | Prior hosted builds passed all six target jobs and artifact validation, but runtime, device, signing, and release verification remain unverified; see `docs/evidence/DEVICE_SMOKE_MATRIX.md` |
-| Not yet complete | Application decoded-frame evidence for controlled HLS and direct MPEG-TS, native protocol runtime/device evidence, application performance metrics, final parity closure, signing, and release; Web RTSP/RTMP/RTP/UDP/SRT remain explicitly unsupported rather than failed |
+| Not yet complete | Production/provider-backed HLS, direct Web MPEG-TS decoded frames, native protocol runtime/device evidence, application performance metrics, final parity closure, signing, and release; Web RTSP/RTMP/RTP/UDP/SRT remain explicitly unsupported rather than failed |
 
 ## Web app — test now
 
@@ -29,7 +29,7 @@ The active architecture is a Vercel Git-linked development/test runtime. A GitHu
 
 ## HLS investigation status
 
-HLS is **not solved**. Deterministic M3U8 parser coverage and safe error classification are verified, and controlled same-origin Web MP4 playback has produced a decoded frame. End-to-end HLS decoded-frame evidence is still unresolved for Web, and native HLS is not verified. External iptv-org failures are treated as endpoint/provider or geo-blocking observations rather than proof of a global application defect. See [`docs/evidence/HLS_COMPATIBILITY_MATRIX.md`](docs/evidence/HLS_COMPATIBILITY_MATRIX.md), [`docs/evidence/HLS_PLATFORM_MATRIX.md`](docs/evidence/HLS_PLATFORM_MATRIX.md), [`docs/evidence/HLS_FINAL_FINDINGS.md`](docs/evidence/HLS_FINAL_FINDINGS.md), and [`docs/PLAYBACK_BACKEND_DECISION.md`](docs/PLAYBACK_BACKEND_DECISION.md).
+HLS is **verified only for the controlled Web fixture**. Deterministic M3U8 parser coverage and safe error classification are verified, and `WebHlsPlaybackEngine` now produces application decoded frames through vendored hls.js 1.7.0/MSE (`19` frames at `320×180`) after the media_kit Web gap was demonstrated. This does not certify production/provider-backed HLS, arbitrary codecs, authentication, or native HLS. External iptv-org failures are treated as endpoint/provider or geo-blocking observations rather than proof of a global application defect. See [`docs/evidence/runtime-playback/hls-web-7c58c8f-controlled-hls-clean-2026-08-19.md`](docs/evidence/runtime-playback/hls-web-7c58c8f-controlled-hls-clean-2026-08-19.md), [`docs/evidence/HLS_COMPATIBILITY_MATRIX.md`](docs/evidence/HLS_COMPATIBILITY_MATRIX.md), [`docs/evidence/HLS_PLATFORM_MATRIX.md`](docs/evidence/HLS_PLATFORM_MATRIX.md), and [`docs/PLAYBACK_BACKEND_DECISION.md`](docs/PLAYBACK_BACKEND_DECISION.md).
 
 ## Protocol-aware playback boundary
 
@@ -46,9 +46,9 @@ The project preserves protocol-specific behavior rather than reducing providers 
 | Protocol | Current evidence-bounded behavior |
 |---|---|
 | M3U / extended M3U | Bounded parser, metadata mapping, source isolation, HTTP(S)/local source rules, duplicate identity handling |
-| M3U8 / HLS | Structured master/media manifest parsing for variants, bandwidth, resolution, codecs, segments, relative URLs, media sequence, target duration, and end-list state; provider-to-stream classification is implemented, but end-to-end decoded-frame acceptance remains open |
+| M3U8 / HLS | Structured master/media manifest parsing and provider-to-stream classification are implemented; the controlled Web fixture is verified end to end through `WebHlsPlaybackEngine` with decoded frames, while production/provider and native HLS remain unverified |
 | HTTP / HTTPS progressive media | Actual resolved media protocol; controlled Web MP4 frame evidence is bounded to the documented local fixture, while generic HTTP(S) rows remain evidence-dependent |
-| MPEG-TS over HTTP(S) | Direct MPEG-TS is distinct from HLS; synthetic H.264/AAC fixture and localhost `video/mp2t` transport pass, application decoded frame remains unverified |
+| MPEG-TS over HTTP(S) | Direct MPEG-TS is distinct from HLS; synthetic H.264/AAC fixture, localhost `video/mp2t` transport, and Smart Import/provider integration pass, but direct Web MPEG-TS selects no backend and has no decoded frame; native media_kit remains a runner-dependent candidate |
 | RTSP / RTMP / RTP / UDP / SRT | Detector and matrix boundaries are present; Web is explicitly unsupported, native support is not verified in the current environment, and no proxy/relay is added |
 | Xtream Codes | Synthetic transport adapter with authentication, account/server metadata, live/VOD/Series/seasons/episodes, EPG, and provider-owned stream resolution |
 | MAG / Stalker | Evidence-bounded handshake/session/live/EPG/resolution laboratory; production portal compatibility and unsupported VOD/Series are not claimed |
@@ -60,7 +60,7 @@ Opt-in external M3U samples are documented in [`docs/SAMPLE_PLAYLISTS.md`](docs/
 
 ## Responsive application foundation
 
-`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`, Task 42 is locally closed at `a045334`, and Task 43 is locally closed with Drift Web persistence assets, startup hydration, a media_kit player surface, and positive controlled Web MP4 playback evidence. Device, lifecycle, native runtime, universal HLS, performance, release, and final parity remain open.
+`IptvShellScreen` is wired as the application home screen. It consumes Riverpod application state and keeps incomplete features visible as explicit boundaries rather than fake actions. Task 41 is hosted-verified at `e9457dc`, Task 42 is locally closed at `a045334`, and runtime checkpoint `7fd0d9a` adds Drift Web persistence assets, startup hydration, backend-neutral playback surfaces, a bounded Web HLS backend, and positive controlled Web MP4/HLS decoded-frame evidence. Device, lifecycle, native runtime, provider-backed HLS, direct Web MPEG-TS, performance, release, and final parity remain open.
 
 ## CI/CD and hosted verification
 
@@ -90,7 +90,7 @@ python3 scripts/validate_repository_automation.py
 bash -n scripts/validate_artifacts.sh
 ```
 
-Native builds are not claimed from the Linux sandbox. Hosted builds must additionally validate artifacts, sizes, checksums, architecture, signing state, and limitations. See [`docs/PLATFORM_BUILD_MATRIX.md`](docs/PLATFORM_BUILD_MATRIX.md), [`docs/RELEASE_PIPELINE.md`](docs/RELEASE_PIPELINE.md), and [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md).
+Native builds are not claimed from the Linux sandbox. Hosted builds must additionally validate artifacts, sizes, checksums, architecture, signing state, and limitations. Web HLS is verified only for the controlled local fixture through `WebHlsPlaybackEngine`; direct Web MPEG-TS, provider-authenticated IPTV streams, and native decoded-frame playback remain unverified or externally blocked. See [`docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`](docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md), [`docs/PLAYBACK_BACKEND_DECISION.md`](docs/PLAYBACK_BACKEND_DECISION.md), [`docs/PLATFORM_BUILD_MATRIX.md`](docs/PLATFORM_BUILD_MATRIX.md), [`docs/RELEASE_PIPELINE.md`](docs/RELEASE_PIPELINE.md), and [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md).
 
 ## Security boundary
 

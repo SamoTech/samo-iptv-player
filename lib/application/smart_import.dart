@@ -45,6 +45,10 @@ final class SmartImportProposal {
   final String? warning;
 
   bool get isSupported => kind != SmartImportKind.unsupported;
+
+  /// Production MAG/Stalker add is disabled until an authorized portal-specific
+  /// transport is available; detection and review remain supported.
+  bool get canAdd => isSupported && kind != SmartImportKind.magStalker;
   bool get requiresCredentials =>
       kind == SmartImportKind.xtream || kind == SmartImportKind.magStalker;
 
@@ -199,7 +203,7 @@ final class SmartImportDetector {
       credentials: ProviderCredentials(macAddress: mac?.trim()),
       warning: mac == null || mac.trim().isEmpty
           ? 'MAG setup requires a MAC address before validation.'
-          : 'MAG/Stalker compatibility remains evidence-bounded and requires an authorized transport.',
+          : 'MAG/Stalker cannot be added in this build: production transport requires an authorized portal-specific implementation, which is not verified.',
     );
   }
 
