@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "wave5_linux_synthetic_xtream_native_control_plane_video_audio_params_real_target_pending",
-  "last_verified_milestone": "wave5_ef6284e_hosted_green_ci_security_build_matrix_artifact_verification_linux_synthetic_runtime_real_target_pending",
+  "status": "wave6_real_target_runtime_pending_android_audio_provider_external",
+  "last_verified_milestone": "wave6_environment_blockers_expiration_tests_135_local_gate_real_target_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -29,14 +29,14 @@
     "catalog_application": "wave1_verified_provider_scoped_catalogue_cache_refresh_invalidate_search_filter_category_pagination_lazy_load_and_stale_guard; presentation_runtime_pending",
     "m3u": "wave1_verified_utf8_bom_and_tvg_country_language_radio_catchup_catchup_source_tvg_url_normalization; hls_runtime_pending",
     "m3u8_hls": "in_progress_structured_master_media_parser_tests",
-    "xtream": "wave5_synthetic_server_auth_server_account_expiration_live_vod_series_epg_resolution_native_runtime_verified_authorized_real_provider_pending",
+    "xtream": "wave6_real_provider_runtime_blocked_external_wave5_synthetic_control_chain_preserved",
     "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
     "epg_xmltv": "wave1_verified_provider_independent_epg_service_xmltv_xtream_m3u_tvg_url_cache_mapping_current_next_and_stale_refresh_contracts",
     "persistence": "in_progress_drift_2_34_3_real_sqlite_and_web_assets_verified; wave1_provider_scoped_control_plane_boundary_verified_native_web_runtime_matrix_pending",
     "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
     "safe_logging": "verified_redaction_canaries",
-    "playback": "wave5_linux_synthetic_media_kit_libmpv_mpegts_40_frames_320x180_audio_params_controls_buffering_disposal_verified_recovery_real_target_pending",
-    "platform_playback": "linux_synthetic_runtime_verified_bounded_android_ios_macos_windows_blocked_external_web_hls_separate",
+    "playback": "wave6_real_target_hls_mpegts_audio_recovery_blocked_external_media_kit_preserved",
+    "platform_playback": "wave6_linux_synthetic_baseline_only_android_audio_other_targets_blocked_external",
     "responsive_ui": "wave4_dynamic_runtime_diagnostics_server_account_expiration_media_protocol_container_backend_codec_resolution_fps_tracks_buffer_frames_recovery_error_platform",
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
@@ -44,7 +44,7 @@
     "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending",
     "web_deployment": "vercel_selected_native_git_integration_project_ready_http_assets_headers_spa_health_pass_browser_shell_diagnostics_boundary_verified; dfefcd1_mag_boundary_ready_warning_verified; supported_provider_persistence_and_final_vercel_runtime_regression_pending; cloudflare_historical_superseded",
     "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_parser_boundary_and_application_webhls_controlled_fixture_19_frames; production_hls_and_native_runtime_unverified",
-    "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary",
+    "safe_diagnostics": "wave6_existing_sanitized_diagnostics_preserved_target_runtime_fields_pending",
     "protocol_aware_playback": "wave2_session_lifecycle_and_backend_neutral_track_buffer_recovery_contracts_verified; production_provider_hls_native_and_mpegts_runtime_pending",
     "media_capability_registry": "wave3_documented_verified_not_verified_unsupported_blocked_external_platform_protocol_container_codec_backend_registry_deterministic_tests_passed"
   },
@@ -52,7 +52,7 @@
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_130_tests_wave5_probe_analyzer_web_release_quality_gate",
+    "flutter_tests": "passed_135_tests_wave6_expiration_states_added_to_130_baseline",
     "provider_application_tests": "passed_wave3_typed_server_account_expiration_snapshot_propagation",
     "catalog_application_tests": "passed_provider_scoped_catalogue_load_refresh_cache_search_filter_category_pagination_lazy_load_and_stale_result_tests",
     "epg_application_tests": "passed_epg_application_and_provider_independent_epg_service_xmltv_xtream_m3u_cache_current_next_and_invalidation_tests",
@@ -71,7 +71,9 @@
     "mpegts_fixture": "linux_native_media_kit_decoded_39_frames_320x180_controls_buffer_disposal_passed_audio_device_unavailable",
     "wave5_probe": "passed_linux_release_synthetic_xtream_chain_native_media_kit_json_exit_clean",
     "wave5_local_quality_gate": "passed_format_analyze_130_tests_web_linux_probe_json_automation_security_artifact_diff",
-    "wave5_hosted_gate": "ef6284e_flutter_ci_32345103445_security_32345103418_build_matrix_32345103527_artifact_validation_vercel_source_32345103451_success_vercel_deployment_health_callback_skipped"
+    "wave5_hosted_gate": "ef6284e_flutter_ci_32345103445_security_32345103418_build_matrix_32345103527_artifact_validation_vercel_source_32345103451_success_vercel_deployment_health_callback_skipped",
+    "wave6_expiration": "passed_5_active_expiring_soon_expired_unknown_utc_timezone_missing_timestamp_tests",
+    "wave6_local_gate": "passed_format_analyze_135_tests_web_linux_json_workflow_artifact_security_placeholder_diff"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -223,7 +225,17 @@
     "wave5_runtime_matrix": "docs/evidence/wave5-runtime-matrix.md",
     "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed",
     "wave5_hosted_gate": "docs/evidence/github-actions/ef6284e.md",
-    "wave5_final_audit": "docs/WAVE5_FINAL_AUDIT_REPORT.md_wave5_not_complete_real_target_pending"
+    "wave5_final_audit": "docs/WAVE5_FINAL_AUDIT_REPORT.md_wave5_not_complete_real_target_pending",
+    "wave6_baseline": "docs/evidence/wave6-baseline.md",
+    "wave6_runtime_environment": "docs/evidence/wave6-runtime-environment.md",
+    "wave6_official_research": "docs/evidence/wave6-official-research.md",
+    "wave6_provider_runtime": "docs/evidence/wave6-provider-runtime.md",
+    "wave6_audio": "docs/evidence/wave6-audio.md",
+    "wave6_recovery": "docs/evidence/wave6-recovery.md",
+    "wave6_performance": "docs/evidence/wave6-performance.md",
+    "wave6_runtime_matrix": "docs/evidence/wave6-runtime-matrix.md",
+    "wave6_local_gate": "135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff_passed",
+    "wave6_runtime_acceptance": "docs/evidence/wave6-runtime-acceptance.md"
   },
   "blockers": [
     {
@@ -372,6 +384,48 @@
       "status": "BLOCKED_EXTERNAL",
       "evidence": "No profile-mode target, subtitle rendered-output fixture, or complete runtime recovery transition is available.",
       "required_action": "Acquire the target prerequisites and record performance, subtitle rendering, and buffering/recovery evidence."
+    },
+    {
+      "id": "WAVE6_ANDROID_RUNTIME",
+      "severity": "target_runtime_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "Flutter doctor reports no Android SDK; adb, emulator, sdkmanager, avdmanager, and physical Android devices are absent; only Linux desktop is connected.",
+      "required_action": "Provide a legitimate Android physical device, emulator, or authorized Android-compatible hosted runtime and execute integration/runtime acceptance."
+    },
+    {
+      "id": "WAVE6_AUTHORIZED_IPTV_SOURCE",
+      "severity": "provider_runtime_blocker",
+      "status": "NOT_PROVIDED",
+      "evidence": "No user-authorized IPTV credentials, sanctioned internal server, or explicitly authorized real-stream fixture was supplied.",
+      "required_action": "Use only an authorized provider or sanctioned fixture; never probe random providers, commit credentials, or log secrets."
+    },
+    {
+      "id": "WAVE6_OBSERVABLE_AUDIO",
+      "severity": "audio_acceptance_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "No /dev/snd device; PulseAudio connection refused; no PipeWire/ALSA tools; Wave 5 native run recorded no-sound diagnostic.",
+      "required_action": "Run on an audio-capable target or approved observable virtual sink and verify actual output, volume, mute, and track selection."
+    },
+    {
+      "id": "WAVE6_COMPLETE_RECOVERY",
+      "severity": "runtime_acceptance_blocker",
+      "status": "NOT_VERIFIED",
+      "evidence": "Wave 5 observed ended \u2192 started \u2192 ended buffering events but not PLAYING \u2192 BUFFERING \u2192 RECOVERING \u2192 PLAYING.",
+      "required_action": "Use a controlled transient interruption on a legitimate target and record recovery count, latency, and refusal of non-transient retries."
+    },
+    {
+      "id": "WAVE6_SUBTITLE_RUNTIME",
+      "severity": "runtime_acceptance_blocker",
+      "status": "NOT_VERIFIED",
+      "evidence": "No rendered SRT/WebVTT/ASS/SSA/embedded subtitle observation exists.",
+      "required_action": "Run authorized/local subtitle fixtures on a target and observe discovery, selection, and actual rendering."
+    },
+    {
+      "id": "WAVE6_PROFILE_PERFORMANCE",
+      "severity": "performance_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "No accepted functional target runtime or profile-mode measurement environment is available.",
+      "required_action": "After functional acceptance, run profile-mode startup, first-frame, buffering, recovery, zap, CPU, memory, GPU, throughput, audio, and sustained-playback measurements."
     }
   ]
 }

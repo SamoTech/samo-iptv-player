@@ -1,10 +1,10 @@
 {
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
-  "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy; preserve synthetic versus real-target boundaries.",
-  "status": "wave5_linux_synthetic_xtream_native_control_plane_video_audio_params_real_target_pending",
-  "current_milestone": "wave5_ef6284e_hosted_green_linux_synthetic_runtime_real_target_pending",
-  "current_task": "wave5_real_target_android_audio_recovery_subtitles_performance_other_targets_final_hosted_gate",
+  "directive": "Do not build another architecture layer, repeat a synthetic-only milestone, add FFmpeg merely because Android is unavailable, or promote partial success to final acceptance. Preserve the media_kit/libmpv boundary.",
+  "status": "wave6_real_target_runtime_pending_android_audio_provider_external",
+  "current_milestone": "wave6_environment_blockers_expiration_tests_135_local_gate_real_target_pending",
+  "current_task": "wave6_authorized_target_provider_audio_recovery_subtitles_performance_final_gate",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -137,7 +137,32 @@
     "wave5_probe": "DONE_synthetic_xtream_native_linux_40_frames_audio_params_controls_buffering_disposal",
     "wave5_local_gate": "DONE_130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff",
     "wave5_hosted_gate": "DONE_ef6284e_CI_32345103445_SECURITY_32345103418_BUILD_MATRIX_32345103527_ARTIFACT_VERCEL_SOURCE_32345103451_SUCCESS",
-    "wave5_final_audit": "DONE_REPORT_WRITTEN_WAVE5_NOT_COMPLETE_REAL_TARGET_PENDING"
+    "wave5_final_audit": "DONE_REPORT_WRITTEN_WAVE5_NOT_COMPLETE_REAL_TARGET_PENDING",
+    "W6-01": "DONE_specification_read_baseline_recorded",
+    "W6-02": "DONE_android_audio_hosted_runtime_blockers_recorded",
+    "W6-03": "DONE_authorized_source_boundary_no_credentials_supplied",
+    "W6-04": "BLOCKED_EXTERNAL_no_authorized_provider_or_target",
+    "W6-05": "PARTIAL_5_deterministic_expiration_tests_target_provider_pending",
+    "W6-06": "BLOCKED_EXTERNAL_real_live_ui_path_unavailable",
+    "W6-07": "BLOCKED_EXTERNAL_real_vod_ui_path_unavailable",
+    "W6-08": "BLOCKED_EXTERNAL_real_series_ui_path_unavailable",
+    "W6-09": "BLOCKED_EXTERNAL_native_hls_target_unavailable",
+    "W6-10": "PARTIAL_wave5_synthetic_linux_baseline_real_target_pending",
+    "W6-11": "BLOCKED_EXTERNAL_actual_audio_output_unavailable",
+    "W6-12": "NOT_VERIFIED_subtitle_rendered_runtime_unavailable",
+    "W6-13": "PARTIAL_buffering_observed_complete_recovery_pending",
+    "W6-14": "BLOCKED_EXTERNAL_target_channel_zap_unavailable",
+    "W6-15": "BLOCKED_EXTERNAL_real_target_persistence_input_unavailable",
+    "W6-16": "BLOCKED_EXTERNAL_profile_mode_target_unavailable",
+    "W6-17": "BLOCKED_EXTERNAL_independent_target_runtimes_unavailable",
+    "W6-18": "NOT_VERIFIED_no_codec_gap_justifies_new_implementation",
+    "W6-19": "PARTIAL_existing_sanitized_diagnostics_target_fields_pending",
+    "W6-20": "DONE_BASELINE_SECURITY_BOUNDARY_wave6_final_scan_passed_locally",
+    "W6-21": "IN_PROGRESS_135_tests_with_5_expiration_gap_tests",
+    "W6-22": "PENDING_final_wave6_checkpoint",
+    "W6-23": "IN_PROGRESS_evidence_and_documentation_reconciled_final_report_pending",
+    "wave6_environment": "DONE_android_audio_firebase_self_hosted_other_target_blockers_recorded",
+    "wave6_local_gate": "DONE_135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -201,7 +226,17 @@
     "wave5_runtime_matrix": "docs/evidence/wave5-runtime-matrix.md",
     "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed",
     "wave5_hosted_gate": "docs/evidence/github-actions/ef6284e.md",
-    "wave5_final_audit": "docs/WAVE5_FINAL_AUDIT_REPORT.md_wave5_not_complete_real_target_pending"
+    "wave5_final_audit": "docs/WAVE5_FINAL_AUDIT_REPORT.md_wave5_not_complete_real_target_pending",
+    "wave6_baseline": "docs/evidence/wave6-baseline.md",
+    "wave6_runtime_environment": "docs/evidence/wave6-runtime-environment.md",
+    "wave6_official_research": "docs/evidence/wave6-official-research.md",
+    "wave6_provider_runtime": "docs/evidence/wave6-provider-runtime.md",
+    "wave6_audio": "docs/evidence/wave6-audio.md",
+    "wave6_recovery": "docs/evidence/wave6-recovery.md",
+    "wave6_performance": "docs/evidence/wave6-performance.md",
+    "wave6_runtime_matrix": "docs/evidence/wave6-runtime-matrix.md",
+    "wave6_local_gate": "135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff_passed",
+    "wave6_runtime_acceptance": "docs/evidence/wave6-runtime-acceptance.md"
   },
   "blockers": [
     {
@@ -275,6 +310,30 @@
       "status": "BLOCKED_EXTERNAL",
       "reason": "iOS/macOS/Windows runtime environments unavailable.",
       "continuation": "Collect independent runtime evidence per target."
+    },
+    {
+      "id": "WAVE6_ANDROID_RUNTIME",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Android SDK, ADB, emulator, AVD, and physical device unavailable.",
+      "continuation": "Acquire legitimate Android runtime and run integration acceptance."
+    },
+    {
+      "id": "WAVE6_AUTHORIZED_IPTV_SOURCE",
+      "status": "NOT_PROVIDED",
+      "reason": "No authorized real provider or sanctioned real-stream fixture supplied.",
+      "continuation": "Use only authorized/sanctioned sources."
+    },
+    {
+      "id": "WAVE6_OBSERVABLE_AUDIO",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No observable audio output device or approved virtual sink.",
+      "continuation": "Verify actual output on an audio-capable target."
+    },
+    {
+      "id": "WAVE6_COMPLETE_RECOVERY",
+      "status": "NOT_VERIFIED",
+      "reason": "Only buffering events, not complete recovery transition, observed.",
+      "continuation": "Run controlled interruption and recovery on target."
     }
   ]
 }

@@ -105,3 +105,19 @@ Wave 5 verifies a bounded Linux synthetic Xtream → native media path without s
 | Real full-chain acceptance | Not established | `BLOCKED_EXTERNAL` | Specification requires a real target, real stream/provider acceptance, audio, recovery, and disposal |
 
 Supporting records: [`docs/evidence/wave5-runtime-closure.md`](evidence/wave5-runtime-closure.md), [`docs/evidence/runtime/wave5-synthetic-xtream-native.json`](evidence/runtime/wave5-synthetic-xtream-native.json), and [`docs/evidence/wave5-runtime-matrix.md`](evidence/wave5-runtime-matrix.md).
+
+
+## Wave 6 real-target addendum
+
+Wave 6 preserves the Wave 5 synthetic Linux runtime as a regression baseline and does not promote it to real-target parity.
+
+| Feature | Wave 6 evidence | Status | Boundary |
+|---|---|---|---|
+| Xtream server/account/expiration | Production typed mapping remains in place; five deterministic expiration tests now cover all four states, UTC normalization, timezone label, and missing timestamps | `PARTIAL` | Real provider and target-runtime data unavailable |
+| Live TV UI acceptance | No real provider/target UI path | `BLOCKED_EXTERNAL` | Requires legitimate target and authorized/sanctioned stream |
+| VOD UI acceptance | No real provider/target UI path | `BLOCKED_EXTERNAL` | Requires legitimate target and authorized/sanctioned stream |
+| Series UI acceptance | No real provider/target UI path | `BLOCKED_EXTERNAL` | Requires legitimate target and authorized/sanctioned stream |
+| Native HLS | Existing Web HLS is separate evidence; no native target run | `BLOCKED_EXTERNAL` | Web HLS is not Android/native HLS evidence |
+| Direct MPEG-TS | Wave 5 synthetic Linux path remains 40-frame baseline | `RUNTIME_VERIFIED` — regression only | Wave 6 real-target/provider reproduction pending |
+| Actual audio output | No observable physical/virtual output | `BLOCKED_EXTERNAL` | Audio metadata/init event is insufficient |
+| Recovery/zap/subtitles/performance | No real target evidence | `BLOCKED_EXTERNAL` or `NOT_VERIFIED` | Requires target runtime and authorized/sanctioned fixtures |

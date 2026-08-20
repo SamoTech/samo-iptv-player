@@ -85,3 +85,19 @@ Wave 5 retains media_kit/libmpv as the native backend. The corrected Linux probe
 | Special protocols | Web RTSP/RTMP/RTP/UDP/SRT remain explicit unavailable outcomes | No proxy, relay, or speculative backend |
 
 Supporting records: [`docs/evidence/wave5-runtime-closure.md`](evidence/wave5-runtime-closure.md), [`docs/evidence/runtime/wave5-synthetic-xtream-native.json`](evidence/runtime/wave5-synthetic-xtream-native.json), and [`docs/evidence/wave5-runtime-matrix.md`](evidence/wave5-runtime-matrix.md).
+
+
+## Wave 6 real-target addendum
+
+Wave 6 confirms the architectural decision to keep `media_kit/libmpv` as the first native backend. The specification explicitly rejects adding another architecture layer, replacing media_kit/libmpv without evidence, or adding FFmpeg merely because Android has not been tested.
+
+| Path | Wave 6 result | Decision |
+|---|---|---|
+| Native HLS | No Android or other real target available | Retain media_kit/libmpv; `BLOCKED_EXTERNAL` until target/provider evidence |
+| Direct MPEG-TS | Wave 5 synthetic Linux baseline remains 40 decoded frames | Retain media_kit/libmpv; reproduce on a real target/provider; do not convert/proxy/transcode |
+| Audio | No physical or observable audio output | Keep audio `BLOCKED_EXTERNAL`; metadata/init event is not output acceptance |
+| Subtitles | No rendered target fixture | Keep `NOT_VERIFIED`; do not claim track support from API presence |
+| Recovery | Existing typed recovery policy and deterministic refusal tests remain | Runtime `PLAYING → BUFFERING → RECOVERING → PLAYING` still required |
+| Additional codecs | No runtime gap evidence requiring implementation | Do not add codec/backend code; classify each codec only after runtime evidence |
+
+Wave 6 records the exact environment and provider blockers in `docs/evidence/wave6-runtime-environment.md`, `docs/evidence/wave6-provider-runtime.md`, `docs/evidence/wave6-audio.md`, and `docs/evidence/wave6-recovery.md`.

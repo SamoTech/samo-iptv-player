@@ -75,3 +75,19 @@ The Wave 5 Linux probe exercised the production Xtream adapter against a local s
 | RTSP/RTMP/RTP/UDP/SRT | Direct/provider-resolved | Web | None | Backend-dependent | Not applicable | Not available | Not available | `UNSUPPORTED` | Existing protocol boundary tests/matrix | UI must report platform unavailability |
 
 The synthetic Xtream control chain is separately recorded in `docs/evidence/wave5-runtime-closure.md`. `VERIFIED` in this addendum is bounded to the exact Linux synthetic row; it does not close the Wave 5 requirement for a real target, authorized real stream, physical audio, complete recovery, or cross-platform parity.
+
+
+## Wave 6 real-target addendum
+
+Wave 6 does not change protocol detection or backend architecture. It records which protocol rows still require a legitimate target/provider runtime.
+
+| Protocol | Provider | Platform | Backend | Decoded video | Actual audio | Recovery | Result | Limitation |
+|---|---|---|---|---|---|---|---|---|
+| HLS/M3U8 | Authorized/sanctioned source required | Android | media_kit/libmpv | Not observed | Not observed | Not observed | `BLOCKED_EXTERNAL` | Web HLS is not Android HLS evidence |
+| MPEG-TS over HTTP/HTTPS | Authorized/sanctioned source required | Android | media_kit/libmpv | Not observed | Not observed | Not observed | `BLOCKED_EXTERNAL` | Wave 5 Linux synthetic 40-frame result is a regression baseline only |
+| MPEG-TS over HTTP/HTTPS | Synthetic Xtream | Linux | media_kit/libmpv | 40 frames, 320×180 — Wave 5 baseline | Init parameters observed; physical output blocked | Buffering events only; recovery not verified | `RUNTIME_VERIFIED` — regression baseline | Not Wave 6 real-target acceptance |
+| HLS/M3U8 | Controlled fixture | Web | WebHlsPlaybackEngine/hls.js | 19 frames — prior Web baseline | Not native/Android evidence | Not Wave 6 native recovery evidence | `RUNTIME_VERIFIED` — separate Web baseline | Must not be used as native proof |
+| RTSP/RTMP/RTP/UDP/SRT | Any | Web | None | Not available | Not available | Not available | `UNSUPPORTED` | Show platform unavailability; no proxy/relay |
+| RTSP/RTMP/RTP/UDP/SRT | Any | Native | media_kit candidate | Not observed | Not observed | Not observed | `BLOCKED_EXTERNAL` | Requires independent target/backend evidence |
+
+The complete Wave 6 status is summarized in `docs/evidence/wave6-runtime-matrix.md`; no HTTP status, manifest parse, segment bytes, package documentation, or URL classification is promoted to decoded-frame or audio acceptance.
