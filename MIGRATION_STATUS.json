@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "in_progress_wave1_control_plane_closed_runtime_device_release_pending",
-  "last_verified_milestone": "b925c42_wave1_control_plane_closed_final_formatter_repair_hosted_green_112_tests_web_release_passed_runtime_device_release_pending",
+  "status": "in_progress_wave2_media_control_plane_runtime_device_release_pending",
+  "last_verified_milestone": "wave2_media_control_plane_local_119_tests_analyzer_clean_runtime_device_release_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -35,8 +35,8 @@
     "persistence": "in_progress_drift_2_34_3_real_sqlite_and_web_assets_verified; wave1_provider_scoped_control_plane_boundary_verified_native_web_runtime_matrix_pending",
     "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
     "safe_logging": "verified_redaction_canaries",
-    "playback": "in_progress_state_machine_protocol_aware_resolution_health_diagnostics_webhls_controlled_fixture_verified_direct_mpegts_native_and_special_transport_pending",
-    "platform_playback": "in_progress_web_shell_build_verified_web_hls_controlled_fixture_19_frames_direct_mpegts_not_verified_native_targets_blocked_external",
+    "playback": "wave2_verified_single_playback_session_lifecycle_owner_generation_safe_zap_buffering_bounded_recovery_backend_neutral_tracks_mute_and_launch_boundary; controlled_webhls_verified_native_hls_mpegts_audio_device_performance_release_pending",
+    "platform_playback": "wave2_contracts_verified_webhls_controlled_fixture_19_frames_preserved; native_targets_audio_device_runtime_and_direct_web_mpegts_blocked_external",
     "responsive_ui": "in_progress_responsive_material3_shell_provider_manager_catalogue_details_library_favorites_history_categories_epg_context_player_surface_and_lifecycle_web_verified_native_pending",
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
@@ -45,13 +45,13 @@
     "web_deployment": "vercel_selected_native_git_integration_project_ready_http_assets_headers_spa_health_pass_browser_shell_diagnostics_boundary_verified; dfefcd1_mag_boundary_ready_warning_verified; supported_provider_persistence_and_final_vercel_runtime_regression_pending; cloudflare_historical_superseded",
     "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_parser_boundary_and_application_webhls_controlled_fixture_19_frames; production_hls_and_native_runtime_unverified",
     "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary",
-    "protocol_aware_playback": "in_progress_resolved_stream_detector_capabilities_backend_resolver_m3u_xtream_mag_integration_health_diagnostics_webhls_controlled_fixture_verified_direct_mpegts_and_native_runtime_pending"
+    "protocol_aware_playback": "wave2_session_lifecycle_and_backend_neutral_track_buffer_recovery_contracts_verified; production_provider_hls_native_and_mpegts_runtime_pending"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_112_tests_including_wave1_provider_lifecycle_http_catalogue_epg_catchup_xtream_and_m3u_contracts",
+    "flutter_tests": "passed_119_tests_including_wave2_playback_session_lifecycle_rapid_zap_tracks_mute_buffer_recovery_and_launch_boundary_contracts",
     "provider_application_tests": "passed_provider_lifecycle_connection_manager_activation_replacement_removal_cancellation_serialization_and_stale_result_tests",
     "catalog_application_tests": "passed_provider_scoped_catalogue_load_refresh_cache_search_filter_category_pagination_lazy_load_and_stale_result_tests",
     "epg_application_tests": "passed_epg_application_and_provider_independent_epg_service_xmltv_xtream_m3u_cache_current_next_and_invalidation_tests",
@@ -61,8 +61,8 @@
     "drift_database_tests": "passed_real_sqlite_in_memory",
     "secure_storage_tests": "passed_injected_key_value_canary",
     "security_logging_canaries": "passed",
-    "playback_state_tests": "passed",
-    "media_kit_adapter": "analyzer_web_compile_and_controlled_web_mp4_fixture_verified; media_kit_web_hls_gap_repaired_by_webhls_backend; native_target_runtime_pending",
+    "playback_state_tests": "passed_wave2_session_lifecycle_buffer_recovery_generation_track_mute_and_live_history_tests",
+    "media_kit_adapter": "analyzer_clean_media_kit_track_inventory_selection_mapping_added; controlled_webhls_preserved_native_target_runtime_pending",
     "web_release_build": "passed_flutter_build_web_release_with_sqlite_wasm_drift_worker_headers_redirects_and_vendored_hls_assets",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
     "platform_builds": "hosted_b925c42_flutter_ci_security_build_matrix_all_platform_jobs_and_artifact_validation_passed; runtime_device_release_signing_pending",
@@ -190,7 +190,13 @@
     "wave1_hosted_build_matrix": "github_actions_32293709947_success_all_platform_jobs_artifact_validation_96203969797_success",
     "wave1_hosted_vercel": "github_actions_32293710014_success_dispatch_32293995561_verification_96200993938_success",
     "wave1_final_hosted_gate": "b925c42_github_actions_32323919185_32323919147_32323919149_32323919218_all_success",
-    "wave1_formatter_repair": "fb4e3ef_failed_verify_formatting_repaired_by_b925c42"
+    "wave1_formatter_repair": "fb4e3ef_failed_verify_formatting_repaired_by_b925c42",
+    "wave2_execution_todo": "docs/WAVE2_EXECUTION_TODO.md",
+    "wave2_official_research": "docs/evidence/wave2-official-research.md",
+    "media_kit_runtime_capability": "docs/evidence/media-kit-runtime-capability.md",
+    "wave2_architecture_audit": "docs/evidence/wave2-architecture-audit.md",
+    "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
+    "wave2_session_tests": "test/wave2_playback_session_test.dart_119_full_tests_passed"
   },
   "blockers": [
     {

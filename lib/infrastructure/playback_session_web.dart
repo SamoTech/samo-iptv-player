@@ -32,7 +32,14 @@ final class WebPlaybackSurface implements PlaybackSurface {
   Object get nativeView => video;
 }
 
-PlaybackSession createPlaybackSession(domain.ResolvedPlayback media) {
+PlaybackSession createPlaybackSession(
+  domain.ResolvedPlayback media, {
+  PlaybackHistorySink? historySink,
+  void Function(PlaybackState state)? onState,
+  String platform = 'web',
+  String commit = 'unknown',
+  String appVersion = 'unknown',
+}) {
   final video = web.HTMLVideoElement()
     ..controls = false
     ..muted = false
@@ -70,6 +77,12 @@ PlaybackSession createPlaybackSession(domain.ResolvedPlayback media) {
     runtimeSource: engine is PlaybackRuntimeSource
         ? engine as PlaybackRuntimeSource
         : null,
+    media: media,
+    historySink: historySink,
+    onState: onState,
+    platform: platform,
+    commit: commit,
+    appVersion: appVersion,
   );
 }
 

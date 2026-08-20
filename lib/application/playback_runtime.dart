@@ -1,4 +1,94 @@
 import 'playback_diagnostics.dart';
+import 'playback_tracks.dart';
+
+enum PlaybackRecoveryCategory {
+  network,
+  timeout,
+  manifest,
+  segment,
+  decoder,
+  codec,
+  backend,
+  authentication,
+  unsupported,
+  provider,
+}
+
+final class PlaybackRecoveryAttempt {
+  const PlaybackRecoveryAttempt({
+    required this.attempt,
+    required this.reason,
+    required this.timestampUtc,
+    this.outcome,
+  });
+
+  final int attempt;
+  final PlaybackRecoveryCategory reason;
+  final DateTime timestampUtc;
+  final String? outcome;
+}
+
+final class PlaybackRecoveryPolicy {
+  const PlaybackRecoveryPolicy({this.maxAttempts = 3});
+
+  final int maxAttempts;
+
+  bool canRetry(PlaybackRecoveryCategory category, int attempt) {
+    if (attempt >= maxAttempts) return false;
+    return switch (category) {
+      PlaybackRecoveryCategory.network ||
+      PlaybackRecoveryCategory.timeout ||
+      PlaybackRecoveryCategory.segment => true,
+      PlaybackRecoveryCategory.manifest ||
+      PlaybackRecoveryCategory.decoder ||
+      PlaybackRecoveryCategory.codec ||
+      PlaybackRecoveryCategory.backend ||
+      PlaybackRecoveryCategory.authentication ||
+      PlaybackRecoveryCategory.unsupported ||
+      PlaybackRecoveryCategory.provider => false,
+    };
+  }
+}
+
+abstract interface class PlaybackTrackEngine {
+  Future<void> selectAudioTrack(PlaybackTrack track);
+  Future<void> selectSubtitleTrack(PlaybackTrack track);
+  Future<void> selectVideoTrack(PlaybackTrack track);
+}
+
+final class PlaybackBufferState {
+  const PlaybackBufferState({
+    this.buffering = false,
+    this.duration,
+    this.position,
+    this.rebufferCount = 0,
+    this.networkStall = false,
+    this.decoderStall = false,
+  });
+
+  final bool buffering;
+  final Duration? duration;
+  final Duration? position;
+  final int rebufferCount;
+  final bool networkStall;
+  final bool decoderStall;
+
+  PlaybackBufferState copyWith({
+    bool? buffering,
+    Duration? duration,
+    Duration? position,
+    int? rebufferCount,
+    bool? networkStall,
+    bool? decoderStall,
+  }) => PlaybackBufferState(
+    buffering: buffering ?? this.buffering,
+    duration: duration ?? this.duration,
+    position: position ?? this.position,
+    rebufferCount: rebufferCount ?? this.rebufferCount,
+    networkStall: networkStall ?? this.networkStall,
+    decoderStall: decoderStall ?? this.decoderStall,
+  );
+}
 
 /// Observable events emitted by a concrete playback backend.
 ///
@@ -23,6 +113,7 @@ enum PlaybackRuntimeEventKind {
   completed,
   error,
   stopped,
+  tracksUpdated,
 }
 
 final class PlaybackRuntimeEvent {
@@ -36,6 +127,13 @@ final class PlaybackRuntimeEvent {
     this.height,
     this.frameBytes,
     this.frameSequence,
+    this.bufferDuration,
+    this.bufferPosition,
+    this.rebufferCount,
+    this.recoveryAttempt,
+    this.recoveryCategory,
+    this.recoveryOutcome,
+    this.tracks,
     DateTime? timestampUtc,
   }) : timestampUtc = (timestampUtc ?? DateTime.now().toUtc()).toUtc();
 
@@ -48,6 +146,13 @@ final class PlaybackRuntimeEvent {
   final int? height;
   final int? frameBytes;
   final int? frameSequence;
+  final Duration? bufferDuration;
+  final Duration? bufferPosition;
+  final int? rebufferCount;
+  final int? recoveryAttempt;
+  final PlaybackRecoveryCategory? recoveryCategory;
+  final String? recoveryOutcome;
+  final PlaybackTrackSet? tracks;
   final DateTime timestampUtc;
 
   bool get hasDecodedFrame =>
@@ -66,6 +171,15 @@ final class PlaybackRuntimeEvent {
     if (height != null) 'height': height,
     if (frameBytes != null) 'frameBytes': frameBytes,
     if (frameSequence != null) 'frameSequence': frameSequence,
+    if (bufferDuration != null)
+      'bufferDurationMs': bufferDuration!.inMilliseconds,
+    if (bufferPosition != null)
+      'bufferPositionMs': bufferPosition!.inMilliseconds,
+    if (rebufferCount != null) 'rebufferCount': rebufferCount,
+    if (recoveryAttempt != null) 'recoveryAttempt': recoveryAttempt,
+    if (recoveryCategory != null) 'recoveryCategory': recoveryCategory!.name,
+    if (recoveryOutcome != null) 'recoveryOutcome': recoveryOutcome,
+    if (tracks != null) 'trackCount': tracks!.all.length,
     'timestampUtc': timestampUtc.toIso8601String(),
   };
 }

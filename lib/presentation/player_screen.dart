@@ -21,7 +21,6 @@ final class PlayerScreen extends ConsumerStatefulWidget {
 
 final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   late final PlaybackSession _session;
-  late final PlaybackController _playback;
   late final AppLifecycleListener _lifecycleListener;
   var _disposed = false;
   AppFailure? _error;
@@ -30,11 +29,9 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   @override
   void initState() {
     super.initState();
-    _session = createPlaybackSession(widget.media);
-    _playback = PlaybackController(
-      engine: _session.engine,
+    _session = createPlaybackSession(
+      widget.media,
       historySink: ref.read(libraryApplicationServiceProvider),
-      runtimeSource: _session.runtimeSource,
       onState: (state) {
         if (!mounted) return;
         setState(() {
@@ -54,8 +51,7 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   Future<void> _openAndPlay() async {
     try {
-      await _playback.open(widget.media);
-      await _playback.play();
+      await _session.openAndPlay();
     } on AppFailure catch (error) {
       if (mounted) setState(() => _error = error);
     }
@@ -63,14 +59,14 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
 
   void _pauseForLifecycle() {
     if (_disposed) return;
-    unawaited(_run(_playback.pause));
+    unawaited(_run(_session.pause));
   }
 
   @override
   void dispose() {
     _disposed = true;
     _lifecycleListener.dispose();
-    unawaited(_playback.dispose());
+    unawaited(_session.dispose());
     super.dispose();
   }
 
@@ -114,12 +110,12 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                     tooltip: playing ? 'Pause' : 'Play',
                     icon: Icon(playing ? Icons.pause : Icons.play_arrow),
                     onPressed: () =>
-                        playing ? _run(_playback.pause) : _run(_playback.play),
+                        playing ? _run(_session.pause) : _run(_session.play),
                   ),
                   IconButton(
                     tooltip: 'Stop',
                     icon: const Icon(Icons.stop),
-                    onPressed: () => _run(_playback.stop),
+                    onPressed: () => _run(_session.stop),
                   ),
                 ],
               );

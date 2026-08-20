@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave1_control_plane_closed_b925c42_hosted_green_runtime_device_release_pending",
+  "updated_milestone": "wave2_media_control_plane_local_119_tests_runtime_device_release_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -396,6 +396,36 @@
       "id": "wave1-format-repair-fb4e3ef",
       "path": "github-actions-32323697697;github-actions-32323697642",
       "status": "failed-formatting-repaired-by-b925c42-not-final-green-evidence"
+    },
+    {
+      "id": "wave2-execution-todo",
+      "path": "docs/WAVE2_EXECUTION_TODO.md",
+      "status": "dependency-ordered-authoritative-wave2-plan"
+    },
+    {
+      "id": "wave2-official-research",
+      "path": "docs/evidence/wave2-official-research.md",
+      "status": "official-media-kit-flutter-hls-guidance-recorded"
+    },
+    {
+      "id": "media-kit-runtime-capability",
+      "path": "docs/evidence/media-kit-runtime-capability.md",
+      "status": "explicit-capability-classifications-runtime-targets-pending"
+    },
+    {
+      "id": "wave2-architecture-audit",
+      "path": "docs/evidence/wave2-architecture-audit.md",
+      "status": "presentation-boundary-placeholder-and-no-proxy-scans-pass"
+    },
+    {
+      "id": "wave2-media-control-plane",
+      "path": "docs/evidence/wave2-media-control-plane.md",
+      "status": "local-wave2-contracts-119-tests-runtime-device-release-pending"
+    },
+    {
+      "id": "wave2-session-tests",
+      "path": "test/wave2_playback_session_test.dart",
+      "status": "lifecycle-zap-buffer-recovery-track-mute-live-history-tests"
     }
   ]
 }

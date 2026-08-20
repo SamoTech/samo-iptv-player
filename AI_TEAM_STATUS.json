@@ -2,9 +2,9 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "wave1_control_plane_closed_hosted_green_runtime_device_release_pending",
-  "current_milestone": "wave1_control_plane_closed_b925c42_hosted_green",
-  "current_task": "next_native_media_runtime_and_device_evidence_after_wave1_control_plane_closure",
+  "status": "wave2_media_control_plane_local_green_runtime_device_release_pending",
+  "current_milestone": "wave2_media_control_plane_119_tests_analyzer_clean",
+  "current_task": "native_hls_mpegts_audio_platform_runtime_and_device_evidence_after_wave2_contract_closure",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -51,7 +51,7 @@
     "task_13_database": "wave1_provider_scoped_control_plane_boundary_verified; durable catalogue cache and native_web_runtime_matrix pending",
     "task_14_secure_storage": "in_progress_flutter_secure_storage_adapter_injected_canaries_verified_native_web_runtime_pending",
     "task_15_playback_decision": "in_progress_state_machine_and_media_kit_backend_compile_verified",
-    "task16_real_playback": "in_progress_webhls_controlled_fixture_19_frames_verified_direct_mpegts_no_web_backend_native_runner_pending",
+    "task16_real_playback": "wave2_control_plane_verified_controlled_webhls_19_frames_preserved; native_hls_mpegts_audio_and_device_runtime_blocked_external",
     "task_17_iptv_ui": "in_progress_responsive_shell_provider_manager_catalogue_loading_library_history_favorites_and_epg_context_partial",
     "task_18_document_governance": "in_progress_initial_controls_created",
     "task_19_ci_release": "verified_eb86386_flutter_ci_32220701996_security_32220701982_build_matrix_32220702034_all_jobs_and_artifact_validation_success",
@@ -94,7 +94,10 @@
     "P24": "DONE_final_one_file_audit",
     "wave1_control_plane": "DONE_d1664b5_provider_connection_safe_http_catalogue_epg_catchup_xtream_m3u_and_placeholder_boundary",
     "wave1_local_quality": "d1664b5_format_analyze_test_112_web_release_json_and_diff_gate_passed",
-    "wave1_hosted_gate": "d1664b5_flutter_ci_32293709969_security_32293709988_build_matrix_32293709947_all_platform_jobs_artifact_validation_96203969797_vercel_32293710014_dispatch_32293995561_success"
+    "wave1_hosted_gate": "d1664b5_flutter_ci_32293709969_security_32293709988_build_matrix_32293709947_all_platform_jobs_artifact_validation_96203969797_vercel_32293710014_dispatch_32293995561_success",
+    "task15_playback_decision": "wave2_verified_single_playback_session_lifecycle_generation_safe_zap_buffering_bounded_recovery_tracks_mute_and_launch_boundary; target_runtime_pending",
+    "wave2_media_control_plane": "DONE_local_119_tests_analyzer_clean_session_tracks_buffer_recovery_zap_and_security_boundary",
+    "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_and_authorized_provider_fixtures"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -132,7 +135,13 @@
     "wave1_control_plane": "docs/evidence/wave1-control-plane.md",
     "wave1_local_quality": "112_tests_analyzer_web_release_json_and_diff_passed",
     "wave1_hosted_gate": "b925c42_github_actions_32323919185_32323919147_32323919149_32323919218_success_artifact_validation_96292256054",
-    "wave1_formatter_repair": "fb4e3ef_failed_formatting_b925c42_repaired_and_green"
+    "wave1_formatter_repair": "fb4e3ef_failed_formatting_b925c42_repaired_and_green",
+    "wave2_execution_todo": "docs/WAVE2_EXECUTION_TODO.md",
+    "wave2_official_research": "docs/evidence/wave2-official-research.md",
+    "media_kit_runtime_capability": "docs/evidence/media-kit-runtime-capability.md",
+    "wave2_architecture_audit": "docs/evidence/wave2-architecture-audit.md",
+    "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
+    "wave2_local_quality": "119_tests_analyzer_clean_focused_session_tests_passed"
   },
   "blockers": [
     {

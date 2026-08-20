@@ -191,3 +191,23 @@ The Wave 1 control-plane milestone is complete at the implementation and hosted 
 | W1.9 | Local quality gate and final hosted gate | DONE | `docs/evidence/wave1-control-plane.md`; 112 tests; final formatter-repair checkpoint `b925c42` workflows green |
 
 **Wave 1 acceptance boundary:** control-plane implementation and deterministic tests are green. No claim is made for authorized remote provider compatibility, native decoded-frame runtime, device smoke, browser credentialed persistence input, signing/notarization, or public production release. The final one-file audit remains reserved for the final migration milestone.
+
+
+## Wave 2 — Media Control Plane Contract Closure (2026-08-20)
+
+The attached Wave 2 specification was converted into the dependency-ordered plan at `docs/WAVE2_EXECUTION_TODO.md`. The first implementation frontier is now closed at the deterministic contract boundary: one lifecycle-owning `PlaybackSession`, generation-safe channel switching, typed runtime metadata, buffering and bounded recovery policy, backend-neutral track selection, mute restoration, provider-to-playback launch validation, architecture/security scans, and documentation reconciliation. This does **not** close target runtime, decoded-frame, audio, device, performance, signing, release, or authorized provider evidence.
+
+| ID | Wave 2 reconciliation | Status | Evidence |
+|---:|---|---|---|
+| W2.1 | Dependency-ordered specification Todo and official media_kit/Flutter/hls.js research | DONE | `docs/WAVE2_EXECUTION_TODO.md`; `docs/evidence/wave2-official-research.md` |
+| W2.2 | Single lifecycle-owning PlaybackSession with typed state, provider/content metadata, serialized operations, terminal disposal, and PlayerScreen boundary migration | DONE — runtime target evidence pending | `lib/infrastructure/playback_session_base.dart`; `test/wave2_playback_session_test.dart` |
+| W2.3 | Runtime track metadata and media_kit `Tracks` mapping with capability-gated audio/video/subtitle selection | DONE — target runtime evidence pending | `lib/application/playback_tracks.dart`; `lib/infrastructure/media_kit_playback.dart`; focused tests |
+| W2.4 | Explicit buffering state, categorized bounded recovery policy, unsupported-codec recovery refusal, mute restoration, and live-history exclusion | DONE — runtime target evidence pending | `lib/application/playback_runtime.dart`; `lib/application/playback_contract.dart`; focused tests |
+| W2.5 | Generation-safe stream switching including a deterministic ten-change final-authority test | DONE — runtime target evidence pending | `lib/infrastructure/playback_session_base.dart`; `test/wave2_playback_session_test.dart` |
+| W2.6 | Typed PlaybackLaunchService validates provider-resolved media before session construction | DONE | `lib/application/playback_launch_service.dart`; analyzer/full suite |
+| W2.7 | Presentation/security boundary audit: no runtime protocol logic in widgets, no raw URL routing outside resolver, no placeholder URL, no proxy/relay/credential forwarding | DONE | `docs/evidence/wave2-architecture-audit.md` |
+| W2.8 | Bounded Web HLS evidence preserved without modifying WebHlsPlaybackEngine; native HLS/MPEG-TS/audio/device targets remain separate | DONE — bounded Web only | `docs/evidence/wave2-media-control-plane.md`; existing 19-frame evidence |
+| W2.9 | Local verification after Wave 2 implementation | DONE | Flutter 3.47.0/Dart 3.13.0; analyzer clean; 119 tests passed |
+| W2.10 | Native target runtime, direct MPEG-TS decoded frame, target audio initialization, per-platform runtime matrix, performance, signing, release, and final hosted checkpoint | BLOCKED_EXTERNAL / PENDING | `docs/evidence/media-kit-runtime-capability.md`; `docs/evidence/protocol-platform-status.md`; `docs/WAVE2_EXECUTION_TODO.md` |
+
+Wave 2 evidence and machine-readable status are registered in `docs/evidence/wave2-media-control-plane.md`, `MIGRATION_STATUS.json`, `AI_TEAM_STATUS.json`, and `docs/evidence/EVIDENCE_MANIFEST.json`. `docs/FINAL_AUDIT_REPORT.md` remains untouched and reserved for the final milestone.

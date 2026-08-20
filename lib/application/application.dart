@@ -18,3 +18,5 @@ export 'resolved_stream_resolver.dart';
 export 'playback_capabilities.dart';
 export 'playback_diagnostics.dart';
 export 'playback_runtime.dart';
+export 'playback_tracks.dart';
+export 'playback_launch_service.dart';

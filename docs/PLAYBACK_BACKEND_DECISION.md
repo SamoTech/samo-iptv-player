@@ -27,7 +27,7 @@ The repository does **not** claim that media_kit has been validated with real IP
 
 ## Required next gates
 
-The next playback tasks are to connect the controlled local fixture to a verified provider/application input path, complete manifest/segment/demux/decoded-frame evidence, connect engine events to `PlaybackController` diagnostics, add platform-specific video-surface evidence, run native target tests, verify subtitle and recovery behavior, and record per-platform findings. The current matrix explicitly records Web MP4 VERIFIED, HLS Web UNRESOLVED, and native HLS NOT VERIFIED. No production release or store publication can pass before those gates.
+The next playback tasks are to complete target-specific native runtime tests, verify subtitle/audio/recovery behavior on authorized fixtures, add platform-specific video-surface evidence, and record per-platform findings. The current matrix records Web MP4 VERIFIED, controlled Web HLS VERIFIED through `WebHlsPlaybackEngine`, production/provider-backed HLS NOT_VERIFIED, direct Web MPEG-TS NOT_VERIFIED, and native HLS NOT_VERIFIED. No production release or store publication can pass before those gates.
 
 ## References
 

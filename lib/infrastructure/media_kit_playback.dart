@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:media_kit/media_kit.dart';
+import 'package:media_kit/media_kit.dart' as media_kit;
 
 import '../application/playback_contract.dart';
 import '../application/playback_diagnostics.dart';
 import '../application/playback_runtime.dart';
+import '../application/playback_tracks.dart';
 import '../core/failures.dart';
 import '../domain/models.dart' hide Stream;
 
@@ -14,7 +16,7 @@ import '../domain/models.dart' hide Stream;
 /// URLs or backend exception text and it never promotes an open call to a
 /// decoded-frame result by itself.
 final class MediaKitPlaybackEngine
-    implements PlaybackEngine, PlaybackRuntimeSource {
+    implements PlaybackEngine, PlaybackRuntimeSource, PlaybackTrackEngine {
   MediaKitPlaybackEngine({Player? player}) : player = player ?? Player() {
     _listenToRuntimeStreams();
   }
@@ -34,6 +36,7 @@ final class MediaKitPlaybackEngine
   int? _height;
   Duration _position = Duration.zero;
   Duration? _duration;
+  media_kit.Tracks? _availableTracks;
 
   @override
   Stream<PlaybackRuntimeEvent> get runtimeEvents => _runtimeEvents.stream;
@@ -51,6 +54,7 @@ final class MediaKitPlaybackEngine
     _height = null;
     _position = Duration.zero;
     _duration = null;
+    _availableTracks = null;
     _emit(
       PlaybackRuntimeEvent(
         kind: PlaybackRuntimeEventKind.openRequested,
@@ -150,6 +154,47 @@ final class MediaKitPlaybackEngine
   }
 
   @override
+  Future<void> selectAudioTrack(PlaybackTrack track) async {
+    _ensureUsable();
+    final available = _availableTracks;
+    final native = available?.audio
+        .where((item) => item.id == track.id)
+        .firstOrNull;
+    if (native == null) {
+      throw const PlaybackFailure('The requested audio track is unavailable.');
+    }
+    await player.setAudioTrack(native);
+  }
+
+  @override
+  Future<void> selectSubtitleTrack(PlaybackTrack track) async {
+    _ensureUsable();
+    final available = _availableTracks;
+    final native = available?.subtitle
+        .where((item) => item.id == track.id)
+        .firstOrNull;
+    if (native == null) {
+      throw const PlaybackFailure(
+        'The requested subtitle track is unavailable.',
+      );
+    }
+    await player.setSubtitleTrack(native);
+  }
+
+  @override
+  Future<void> selectVideoTrack(PlaybackTrack track) async {
+    _ensureUsable();
+    final available = _availableTracks;
+    final native = available?.video
+        .where((item) => item.id == track.id)
+        .firstOrNull;
+    if (native == null) {
+      throw const PlaybackFailure('The requested video track is unavailable.');
+    }
+    await player.setVideoTrack(native);
+  }
+
+  @override
   Future<void> setSubtitle(Subtitle? subtitle) async {
     _ensureUsable();
     await player.setSubtitleTrack(
@@ -195,6 +240,7 @@ final class MediaKitPlaybackEngine
     if (_disposed) return;
     _disposed = true;
     _currentMedia = null;
+    _availableTracks = null;
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }
@@ -204,6 +250,18 @@ final class MediaKitPlaybackEngine
   }
 
   void _listenToRuntimeStreams() {
+    _subscriptions.add(
+      player.stream.tracks.listen((tracks) {
+        _availableTracks = tracks;
+        _emit(
+          PlaybackRuntimeEvent(
+            kind: PlaybackRuntimeEventKind.tracksUpdated,
+            stage: _currentStage,
+            tracks: _mapTracks(tracks),
+          ),
+        );
+      }),
+    );
     _subscriptions.add(
       player.stream.buffering.listen((buffering) {
         _emit(
@@ -375,6 +433,46 @@ final class MediaKitPlaybackEngine
       _frameProbeInFlight = false;
     }
   }
+
+  PlaybackTrackSet _mapTracks(media_kit.Tracks tracks) => PlaybackTrackSet(
+    video: tracks.video
+        .map(
+          (track) => PlaybackTrack(
+            id: track.id,
+            kind: PlaybackTrackKind.video,
+            label: track.title,
+            language: track.language,
+            codec: track.codec,
+            width: track.w,
+            height: track.h,
+            frameRate: track.fps,
+          ),
+        )
+        .toList(growable: false),
+    audio: tracks.audio
+        .map(
+          (track) => PlaybackTrack(
+            id: track.id,
+            kind: PlaybackTrackKind.audio,
+            label: track.title,
+            language: track.language,
+            codec: track.codec,
+            channels: track.channelscount,
+          ),
+        )
+        .toList(growable: false),
+    subtitle: tracks.subtitle
+        .map(
+          (track) => PlaybackTrack(
+            id: track.id,
+            kind: PlaybackTrackKind.subtitle,
+            label: track.title,
+            language: track.language,
+            codec: track.codec,
+          ),
+        )
+        .toList(growable: false),
+  );
 
   StreamHealthState get _currentStage {
     if (_decodedFrameObserved) return StreamHealthState.playing;
