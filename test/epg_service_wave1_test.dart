@@ -33,22 +33,25 @@ final _epgEntries = [
 ];
 
 void main() {
-  test('Xtream-style EPG service refreshes and queries current and next', () async {
-    final service = EpgService.xtream(
-      loader: () async => _epgEntries,
-      channelMapping: const {'source-1': 'channel-1'},
-      clock: () => DateTime.utc(2026, 1, 1, 12, 30),
-    );
+  test(
+    'Xtream-style EPG service refreshes and queries current and next',
+    () async {
+      final service = EpgService.xtream(
+        loader: () async => _epgEntries,
+        channelMapping: const {'source-1': 'channel-1'},
+        clock: () => DateTime.utc(2026, 1, 1, 12, 30),
+      );
 
-    expect(service.source.kind, EpgSourceKind.xtream);
-    expect(service.channelMapping(), {'source-1': 'channel-1'});
-    expect(service.cache(), isEmpty);
-    await service.refresh();
-    expect(service.cache(), hasLength(2));
-    expect(service.currentProgramme('channel-1')?.title, 'Current Programme');
-    expect(service.nextProgramme('channel-1')?.title, 'Next Programme');
-    expect(service.currentProgramme('missing'), isNull);
-  });
+      expect(service.source.kind, EpgSourceKind.xtream);
+      expect(service.channelMapping(), {'source-1': 'channel-1'});
+      expect(service.cache(), isEmpty);
+      await service.refresh();
+      expect(service.cache(), hasLength(2));
+      expect(service.currentProgramme('channel-1')?.title, 'Current Programme');
+      expect(service.nextProgramme('channel-1')?.title, 'Next Programme');
+      expect(service.currentProgramme('missing'), isNull);
+    },
+  );
 
   test('XMLTV and M3U tvg-url factories preserve source boundaries', () async {
     const xml = '''<?xml version="1.0"?>
@@ -80,28 +83,31 @@ void main() {
     expect(m3u.cache().single.title, 'XMLTV Programme');
   });
 
-  test('invalidate clears cache and rejects stale refresh completion', () async {
-    final first = Completer<List<EpgEntry>>();
-    var calls = 0;
-    final service = EpgService.xtream(
-      loader: () {
-        calls++;
-        return calls == 1
-            ? first.future
-            : Future<List<EpgEntry>>.value(_epgEntries);
-      },
-    );
+  test(
+    'invalidate clears cache and rejects stale refresh completion',
+    () async {
+      final first = Completer<List<EpgEntry>>();
+      var calls = 0;
+      final service = EpgService.xtream(
+        loader: () {
+          calls++;
+          return calls == 1
+              ? first.future
+              : Future<List<EpgEntry>>.value(_epgEntries);
+        },
+      );
 
-    final stale = service.refresh();
-    await Future<void>.delayed(Duration.zero);
-    service.invalidate();
-    final fresh = service.refresh();
-    first.complete(_epgEntries);
-    await fresh;
-    await expectLater(stale, throwsA(isA<ProviderProtocolFailure>()));
-    expect(service.cache(), hasLength(2));
+      final stale = service.refresh();
+      await Future<void>.delayed(Duration.zero);
+      service.invalidate();
+      final fresh = service.refresh();
+      first.complete(_epgEntries);
+      await fresh;
+      await expectLater(stale, throwsA(isA<ProviderProtocolFailure>()));
+      expect(service.cache(), hasLength(2));
 
-    service.invalidate();
-    expect(service.cache(), isEmpty);
-  });
+      service.invalidate();
+      expect(service.cache(), isEmpty);
+    },
+  );
 }
