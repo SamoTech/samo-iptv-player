@@ -121,3 +121,22 @@ Wave 6 preserves the Wave 5 synthetic Linux runtime as a regression baseline and
 | Direct MPEG-TS | Wave 5 synthetic Linux path remains 40-frame baseline | `RUNTIME_VERIFIED` — regression only | Wave 6 real-target/provider reproduction pending |
 | Actual audio output | No observable physical/virtual output | `BLOCKED_EXTERNAL` | Audio metadata/init event is insufficient |
 | Recovery/zap/subtitles/performance | No real target evidence | `BLOCKED_EXTERNAL` or `NOT_VERIFIED` | Requires target runtime and authorized/sanctioned fixtures |
+
+
+## Wave 7 first-real-acceptance addendum
+
+Wave 7 preserves all Wave 1–6 architecture and regression evidence while blocking unsupported real-target claims.
+
+| Feature | Wave 7 result | Status | Boundary |
+|---|---|---|---|
+| Android actual application UI | No Android SDK/device/emulator/hosted test | `BLOCKED_EXTERNAL` | Build Matrix is not runtime evidence |
+| Authorized provider/server/account | No authorized source supplied | `NOT_PROVIDED` / `BLOCKED_EXTERNAL` | No random provider or credential use |
+| Live TV UI | Not executed on real target | `BLOCKED_EXTERNAL` | Real stream/video/audio/control/recovery/disposal required |
+| VOD UI | Not executed on real target | `BLOCKED_EXTERNAL` | Real stream/video/audio/history/disposal required |
+| Series UI | Not executed on real target | `BLOCKED_EXTERNAL` | Real stream/video/audio/history/next-episode/disposal required |
+| Native HLS | Not observed on target | `BLOCKED_EXTERNAL` | Web HLS is not native evidence |
+| Direct MPEG-TS | Existing Linux synthetic baseline only | `RUNTIME_VERIFIED` — regression baseline | Real target/provider reproduction pending |
+| Observable audio | No device or approved sink | `BLOCKED_EXTERNAL` | `audioInitialized` alone is insufficient |
+| Recovery | Existing buffering-only observation | `NOT_VERIFIED` | Controlled `RECOVERING` transition pending |
+| Subtitles | No rendered target output | `NOT_VERIFIED` | Safe local/authorized fixtures pending |
+| Channel zap/persistence/performance | No target session | `BLOCKED_EXTERNAL` | Requires real target and profile mode where applicable |

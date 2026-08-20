@@ -101,3 +101,19 @@ Wave 6 confirms the architectural decision to keep `media_kit/libmpv` as the fir
 | Additional codecs | No runtime gap evidence requiring implementation | Do not add codec/backend code; classify each codec only after runtime evidence |
 
 Wave 6 records the exact environment and provider blockers in `docs/evidence/wave6-runtime-environment.md`, `docs/evidence/wave6-provider-runtime.md`, `docs/evidence/wave6-audio.md`, and `docs/evidence/wave6-recovery.md`.
+
+
+## Wave 7 first-real-acceptance addendum
+
+Wave 7 confirms that `media_kit/libmpv` remains the native backend. The specification prohibits adding architecture or codecs without a real runtime gap. The missing Android/audio/provider prerequisites are external blockers, not evidence for replacing the backend.
+
+| Path | Wave 7 decision | Status |
+|---|---|---|
+| Actual Android application | Use existing production application and media_kit/libmpv when a legitimate target exists | `BLOCKED_EXTERNAL` |
+| Native HLS | Verify on target only; do not use Web HLS as native proof | `BLOCKED_EXTERNAL` |
+| Direct MPEG-TS | Retain first-class direct path; no HLS conversion/proxy/relay/transcoding | `BLOCKED_EXTERNAL` for real target; prior synthetic baseline retained |
+| Observable audio | Require actual output; do not promote initialization metadata | `BLOCKED_EXTERNAL` |
+| Recovery | Verify runtime state transition on target; no synthetic-only rerun | `NOT_VERIFIED` |
+| Additional codecs | No implementation added; classify only after actual target evidence | `NOT_VERIFIED` / `BLOCKED_EXTERNAL` |
+
+No FFmpeg replacement, arbitrary media relay, IPTV proxy, CORS relay, SSRF endpoint, or credential-forwarding service was introduced.

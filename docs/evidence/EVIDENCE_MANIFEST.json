@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave6_0f16267_hosted_green_local_135_tests_real_target_pending",
+  "updated_milestone": "wave7_runtime_acquisition_real_provider_target_pending_local_135_gate_passed",
   "entries": [
     {
       "id": "phase-baseline",
@@ -596,6 +596,56 @@
       "id": "wave6-final-audit",
       "path": "docs/WAVE6_FINAL_AUDIT_REPORT.md",
       "status": "final-wave6-audit-wave6-not-complete-real-target-pending"
+    },
+    {
+      "id": "wave7-baseline",
+      "path": "docs/evidence/wave7-baseline.md",
+      "status": "verified-wave6-baseline-wave7-authority-read"
+    },
+    {
+      "id": "wave7-official-research",
+      "path": "docs/evidence/wave7-official-research.md",
+      "status": "official-flutter-firebase-github-runtime-research"
+    },
+    {
+      "id": "wave7-runtime-acquisition",
+      "path": "docs/evidence/wave7-runtime-acquisition.md",
+      "status": "all-priority-options-classified-blocked-external"
+    },
+    {
+      "id": "wave7-real-provider",
+      "path": "docs/evidence/wave7-real-provider.md",
+      "status": "authorized-provider-not-provided-no-unauthorized-probing"
+    },
+    {
+      "id": "wave7-android",
+      "path": "docs/evidence/wave7-android.md",
+      "status": "android-runtime-blocked-real-ui-not-executed"
+    },
+    {
+      "id": "wave7-audio",
+      "path": "docs/evidence/wave7-audio.md",
+      "status": "observable-audio-blocked-initialization-not-promoted"
+    },
+    {
+      "id": "wave7-recovery",
+      "path": "docs/evidence/wave7-recovery.md",
+      "status": "complete-recovery-not-verified"
+    },
+    {
+      "id": "wave7-subtitles",
+      "path": "docs/evidence/wave7-subtitles.md",
+      "status": "rendered-subtitles-not-verified"
+    },
+    {
+      "id": "wave7-performance",
+      "path": "docs/evidence/wave7-performance.md",
+      "status": "profile-mode-target-blocked"
+    },
+    {
+      "id": "wave7-local-quality",
+      "path": "docs/evidence/wave7-local-quality.md;build/wave7-runtime/final-gate/",
+      "status": "verified-135-tests-analyzer-web-linux-json-workflow-security-artifact-placeholder-diff"
     }
   ]
 }

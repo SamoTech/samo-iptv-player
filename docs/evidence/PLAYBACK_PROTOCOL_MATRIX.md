@@ -91,3 +91,17 @@ Wave 6 does not change protocol detection or backend architecture. It records wh
 | RTSP/RTMP/RTP/UDP/SRT | Any | Native | media_kit candidate | Not observed | Not observed | Not observed | `BLOCKED_EXTERNAL` | Requires independent target/backend evidence |
 
 The complete Wave 6 status is summarized in `docs/evidence/wave6-runtime-matrix.md`; no HTTP status, manifest parse, segment bytes, package documentation, or URL classification is promoted to decoded-frame or audio acceptance.
+
+
+## Wave 7 first-real-acceptance addendum
+
+| Protocol | Provider | Platform | Backend | Video/audio observation | Recovery/disposal | Result | Limitation |
+|---|---|---|---|---|---|---|---|
+| HLS/M3U8 | Authorized source required | Android | media_kit/libmpv | Not observed | Not observed | `BLOCKED_EXTERNAL` | Web HLS is not native evidence |
+| HTTP/HTTPS MPEG-TS | Authorized source required | Android | media_kit/libmpv | Not observed | Not observed | `BLOCKED_EXTERNAL` | Linux synthetic row is regression-only |
+| HTTP/HTTPS MPEG-TS | Synthetic Xtream | Linux | media_kit/libmpv | 40 H.264 frames; AAC init parameters; no observable output | Prior controls/disposal; recovery incomplete | `RUNTIME_VERIFIED` — regression baseline | Not Wave 7 real acceptance |
+| HLS/M3U8 | Controlled fixture | Web | WebHlsPlaybackEngine/hls.js | Prior Web frames; not native audio evidence | Prior bounded lifecycle | `RUNTIME_VERIFIED` — separate Web baseline | Cannot prove Android/native HLS |
+| RTSP/RTMP/RTP/UDP/SRT | Any | Web | None | Not available | Not available | `UNSUPPORTED` | Report platform unavailable; no proxy/relay |
+| Any supported media protocol | Authorized real provider | Any target | media_kit/libmpv | Not observed | Not observed | `BLOCKED_EXTERNAL` | Target/provider/audio prerequisites absent |
+
+Wave 7 acceptance requires decoded video **and observable audio** on a legitimate target through the actual application UI. HTTP status, URL resolution, manifest parsing, track metadata, `Player.open()`, build output, and `audioInitialized` alone are not acceptance.
