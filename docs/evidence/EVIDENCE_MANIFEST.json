@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave2_media_control_plane_local_119_tests_runtime_device_release_pending",
+  "updated_milestone": "wave2_media_control_plane_implementation_395885b_local_green_final_hosted_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -420,7 +420,7 @@
     {
       "id": "wave2-media-control-plane",
       "path": "docs/evidence/wave2-media-control-plane.md",
-      "status": "local-wave2-contracts-119-tests-runtime-device-release-pending"
+      "status": "implementation_395885b_local_119_tests_final_hosted_checkpoint_pending"
     },
     {
       "id": "wave2-session-tests",

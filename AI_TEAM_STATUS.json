@@ -3,7 +3,7 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
   "status": "wave2_media_control_plane_local_green_runtime_device_release_pending",
-  "current_milestone": "wave2_media_control_plane_119_tests_analyzer_clean",
+  "current_milestone": "wave2_media_control_plane_implementation_395885b_local_green_final_hosted_pending",
   "current_task": "native_hls_mpegts_audio_platform_runtime_and_device_evidence_after_wave2_contract_closure",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -141,7 +141,8 @@
     "media_kit_runtime_capability": "docs/evidence/media-kit-runtime-capability.md",
     "wave2_architecture_audit": "docs/evidence/wave2-architecture-audit.md",
     "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
-    "wave2_local_quality": "119_tests_analyzer_clean_focused_session_tests_passed"
+    "wave2_local_quality": "119_tests_analyzer_clean_focused_session_tests_passed",
+    "wave2_implementation_commit": "395885b62eb5916e8b81ba2b60b07754b2cafddd"
   },
   "blockers": [
     {

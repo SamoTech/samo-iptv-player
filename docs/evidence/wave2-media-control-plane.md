@@ -2,7 +2,7 @@
 
 **Specification:** attached Wave 2 Master Execution Prompt in `pasted_content.txt`  
 **Baseline:** `46cde4d`  
-**Implementation checkpoint:** pending final Wave 2 commit  
+**Implementation checkpoint:** `395885b62eb5916e8b81ba2b60b07754b2cafddd`
 **Scope:** control-plane and runtime-contract work only; no production release
 
 ## Objective

@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "in_progress_wave2_media_control_plane_runtime_device_release_pending",
-  "last_verified_milestone": "wave2_media_control_plane_local_119_tests_analyzer_clean_runtime_device_release_pending",
+  "last_verified_milestone": "wave2_media_control_plane_implementation_395885b_local_119_tests_analyzer_web_release_passed_final_hosted_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -196,7 +196,8 @@
     "media_kit_runtime_capability": "docs/evidence/media-kit-runtime-capability.md",
     "wave2_architecture_audit": "docs/evidence/wave2-architecture-audit.md",
     "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
-    "wave2_session_tests": "test/wave2_playback_session_test.dart_119_full_tests_passed"
+    "wave2_session_tests": "test/wave2_playback_session_test.dart_119_full_tests_passed",
+    "wave2_implementation_commit": "395885b62eb5916e8b81ba2b60b07754b2cafddd"
   },
   "blockers": [
     {
