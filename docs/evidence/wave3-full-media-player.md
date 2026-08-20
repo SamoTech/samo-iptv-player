@@ -2,9 +2,13 @@
 
 **Project:** SamoTech IPTV Player  
 **Specification:** `/home/ubuntu/upload/pasted_content.txt`, read in full  
-**Wave 2 baseline:** `98302571724fa636074c3848dcbb4c08eafc26dd`  
-**Wave 3 working-tree implementation checkpoint:** not yet committed  
-**Status:** **Wave 3 feasibility slice implemented and locally verified; full real-media acceptance remains open because native target runtime and authorized provider evidence are unavailable.**
+**Wave 2 baseline:** `98302571724fa636074c3848dcbb4c08eafc26dd`
+
+**Wave 3 implementation commit:** `4426f9cb39b1bf8ace524333a71af542af56ca4b`
+
+**Final hosted gate:** all required workflows and dependent artifact/Vercel validations succeeded
+
+**Status:** **Wave 3 feasibility slice is locally and hosted-build verified; full real-media acceptance remains open because native target runtime and authorized provider evidence are unavailable.**
 
 ## Scope and acceptance boundary
 
@@ -155,3 +159,16 @@ The next milestone is **Wave 3 Runtime Closure**: run authorized or synthetic co
 [3]: https://ffmpeg.org/legal.html "Official FFmpeg license and legal considerations"
 [4]: https://docs.flutter.dev/cookbook/plugins/play-video "Flutter official video playback recipe"
 [5]: https://github.com/video-dev/hls.js/blob/master/docs/API.md "Official hls.js API documentation"
+
+## Final hosted verification — commit `4426f9cb39b1bf8ace524333a71af542af56ca4b`
+
+| Workflow/check | Run ID | Result |
+|---|---:|---|
+| Flutter CI | `32330681657` | SUCCESS |
+| Security | `32330681596` | SUCCESS |
+| Flutter Build Matrix | `32330681610` | SUCCESS |
+| Hosted artifact validation | child job of `32330681610` | SUCCESS |
+| Vercel Flutter Web validation and health | `32330681629` | SUCCESS |
+| Vercel callback validation | `32330870778` | SUCCESS |
+
+All runs for the final implementation checkpoint were terminal and successful. No intermediate commit was used as a hosted-wait checkpoint.

@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave3_full_media_capability_slice_local_green_runtime_pending",
+  "updated_milestone": "wave3_4426f9c_hosted_green_runtime_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -451,6 +451,11 @@
       "id": "wave3-provider-dashboard",
       "path": "lib/presentation/provider_dashboard_card.dart;lib/application/provider_application.dart",
       "status": "typed-state-driven-not-available-safe-dashboard"
+    },
+    {
+      "id": "wave3-final-hosted-gate",
+      "path": "docs/evidence/wave3-full-media-player.md",
+      "status": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "wave3_full_media_capability_slice_local_green_hosted_pending_runtime_device_release_pending",
-  "current_milestone": "wave3_full_media_player_capability_slice",
+  "status": "wave3_capability_slice_hosted_green_runtime_device_release_pending",
+  "current_milestone": "wave3_4426f9c_hosted_green",
   "current_task": "wave3_runtime_closure_native_hls_mpegts_audio_subtitle_platform_performance_and_release_evidence",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -99,7 +99,8 @@
     "wave2_media_control_plane": "DONE_d8591b0_local_119_tests_analyzer_web_release_hosted_ci_security_build_matrix_artifact_and_vercel_success",
     "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_authorized_provider_fixtures_signing_release",
     "wave3_full_media_player_capability_slice": "DONE_local_127_tests_typed_server_account_expiration_dashboard_codec_metadata_media_registry_backend_selection",
-    "wave3_runtime_closure": "BLOCKED_EXTERNAL_authorized_target_fixtures_native_decoded_frames_audio_subtitles_performance_device_signing_release"
+    "wave3_runtime_closure": "BLOCKED_EXTERNAL_authorized_target_fixtures_native_decoded_frames_audio_subtitles_performance_device_signing_release",
+    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -149,7 +150,8 @@
     "wave3_full_media_player": "docs/evidence/wave3-full-media-player.md",
     "wave3_official_research": "docs/evidence/wave3-official-research.md",
     "wave3_local_quality": "127_tests_analyzer_web_release_actual_web_zip_artifact_manifest_workflow_json_placeholder_diff_passed",
-    "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart"
+    "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart",
+    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
   },
   "blockers": [
     {

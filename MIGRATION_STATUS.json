@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "in_progress_wave3_full_media_capability_slice_runtime_device_release_pending",
-  "last_verified_milestone": "wave3_capability_slice_local_green_127_tests_web_release_artifact_validation_runtime_pending",
+  "status": "wave3_capability_slice_hosted_green_runtime_device_release_pending",
+  "last_verified_milestone": "wave3_4426f9c_hosted_green_127_tests_web_release_runtime_device_release_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -52,7 +52,7 @@
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_127_tests_wave3_expiration_codec_registry_provider_snapshot_and_wave2_contracts",
+    "flutter_tests": "passed_127_tests_wave3_capability_expiration_codec_registry_provider_snapshot_and_wave2_contracts",
     "provider_application_tests": "passed_wave3_typed_server_account_expiration_snapshot_propagation",
     "catalog_application_tests": "passed_provider_scoped_catalogue_load_refresh_cache_search_filter_category_pagination_lazy_load_and_stale_result_tests",
     "epg_application_tests": "passed_epg_application_and_provider_independent_epg_service_xmltv_xtream_m3u_cache_current_next_and_invalidation_tests",
@@ -66,7 +66,7 @@
     "media_kit_adapter": "analyzer_clean_media_kit_track_inventory_selection_mapping_added; controlled_webhls_preserved_native_target_runtime_pending",
     "web_release_build": "passed_wave3_flutter_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
-    "platform_builds": "hosted_wave2_green_wave3_hosted_checkpoint_pending_runtime_device_release_signing_pending",
+    "platform_builds": "wave3_4426f9c_hosted_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_all_platform_jobs_artifact_validation_and_vercel_32330681629_32330870778_success_runtime_device_release_signing_pending",
     "protocol_aware_tests": "passed_wave3_media_capability_result_attached_to_backend_selection",
     "mpegts_fixture": "passed_ffprobe_h264_aac_local_video_mp2t_transport_and_smart_import_provider_integration; Web_direct_mpegts_no_decoded_frame_native_target_pending"
   },
@@ -203,7 +203,8 @@
     "wave3_full_media_player": "docs/evidence/wave3-full-media-player.md",
     "wave3_official_research": "docs/evidence/wave3-official-research.md",
     "wave3_local_quality": "127_tests_analyzer_web_release_json_workflow_placeholder_diff_and_actual_web_zip_artifact_manifest_passed",
-    "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart"
+    "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart",
+    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
   },
   "blockers": [
     {
