@@ -54,3 +54,24 @@ The environment still has no Android SDK/ADB/emulator, no iOS/macOS/Windows targ
 [4]: https://cmake.org/cmake/help/latest/envvar/DESTDIR.html "CMake official DESTDIR documentation"
 [5]: https://pub.dev/documentation/media_kit_video/latest/media_kit_video/VideoController-class.html "Official media_kit_video VideoController API"
 [6]: https://ffmpeg.org/ffmpeg.html "FFmpeg official demux/decode documentation"
+
+
+## Final hosted implementation checkpoint
+
+Implementation checkpoint: `f63e104926cb9fc7c3ec43b7481f758b6010a3ad` (`feat(wave4): verify bounded native media runtime`). Only this final Wave 4 implementation checkpoint was awaited under the repository workflow policy. Every associated hosted record completed successfully.
+
+| Workflow/job | Run or job ID | Result |
+|---|---:|---|
+| Flutter CI | `32334146882` | SUCCESS |
+| Security | `32334146850` | SUCCESS |
+| Flutter Build Matrix | `32334146926` | SUCCESS |
+| Windows release build | `96320293700` | SUCCESS |
+| macOS release build | `96320293771` | SUCCESS |
+| iOS unsigned validation build | `96320293816` | SUCCESS |
+| Android and Web release builds | `96320293823` | SUCCESS |
+| Linux release build | `96320293845` | SUCCESS |
+| Hosted artifact validation and checksums | `96321448506` | SUCCESS |
+| Vercel validation and health | `32334146930` | SUCCESS |
+| Vercel callback validation | `32334340255` | SUCCESS |
+
+These hosted results verify source/build/security/artifact/deployment gates only. They do not promote the Linux fixture evidence to Android, iOS, Windows, macOS, or universal provider/runtime/audio/subtitle/performance/release claims.

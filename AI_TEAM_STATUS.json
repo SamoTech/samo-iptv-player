@@ -3,7 +3,7 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
   "status": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
-  "current_milestone": "wave4_linux_native_video_runtime_bounded_local_gate",
+  "current_milestone": "wave4_f63e104_hosted_green_linux_native_video_runtime_bounded",
   "current_task": "wave4_audio_subtitle_target_matrix_authorized_provider_performance_signing_release_and_final_audit",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -110,6 +110,7 @@
     "wave4_authorized_provider_chain": "PARTIAL_BLOCKED_EXTERNAL_control_plane_and_iptv_org_transport_only",
     "wave4_platform_matrix": "BLOCKED_EXTERNAL_android_ios_windows_macos_devices_runners_signing_release_unavailable",
     "wave4_local_gate": "DONE_130_tests_analyzer_web_linux_build_artifact_json_automation_security_boundary_whitespace_passed",
+    "wave4_hosted_gate": "DONE_f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_jobs_96320293700_96320293771_96320293816_96320293823_96320293845_artifact_96321448506_vercel_32334146930_callback_32334340255_all_success",
     "wave4_final_audit": "PENDING_final_one_file_report_after_metadata_reconciliation_and_checkpoint"
   },
   "evidence": {

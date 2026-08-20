@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
-  "last_verified_milestone": "wave4_linux_native_mp4_33_mpegts_39_hls_44_130_tests_local_gate",
+  "last_verified_milestone": "wave4_f63e104_hosted_green_linux_native_mp4_33_mpegts_39_hls_44_130_tests_runtime_device_release_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -66,7 +66,7 @@
     "media_kit_adapter": "linux_native_rendered_surface_probe_passed_mp4_33_mpegts_39_hls_44_frames_320x180_controls_buffer_disposal_audio_device_unavailable",
     "web_release_build": "passed_wave4_flutter_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
-    "platform_builds": "wave4_local_linux_release_build_and_wave3_hosted_six_target_artifacts_success_runtime_device_release_signing_pending",
+    "platform_builds": "wave4_f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_all_platform_jobs_artifact_validation_96321448506_vercel_32334146930_32334340255_success_runtime_device_release_signing_pending",
     "protocol_aware_tests": "passed_wave3_media_capability_result_attached_to_backend_selection",
     "mpegts_fixture": "linux_native_media_kit_decoded_39_frames_320x180_controls_buffer_disposal_passed_audio_device_unavailable"
   },
@@ -211,7 +211,8 @@
     "wave4_native_runtime": "docs/evidence/wave4-native-runtime.md",
     "wave4_native_raw_runtime": "docs/evidence/runtime/wave4-native-mp4-probe.json_docs/evidence/runtime/wave4-native-mpegts-probe.json_docs/evidence/runtime/wave4-native-hls-probe.json",
     "wave4_observability_test": "test/wave4_runtime_observability_test.dart",
-    "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_protected_report_checks_passed"
+    "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_protected_report_checks_passed",
+    "wave4_final_hosted_gate": "f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_jobs_96320293700_96320293771_96320293816_96320293823_96320293845_artifact_96321448506_vercel_32334146930_callback_32334340255_all_success"
   },
   "blockers": [
     {

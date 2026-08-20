@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
+  "updated_milestone": "wave4_f63e104_hosted_green_linux_native_video_bounded_audio_platform_provider_release_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -486,6 +486,11 @@
       "id": "wave4-runtime-observability-test",
       "path": "test/wave4_runtime_observability_test.dart",
       "status": "deterministic-first-frame-account-and-safe-map-tests"
+    },
+    {
+      "id": "wave4-final-hosted-gate",
+      "path": "docs/evidence/wave4-native-runtime.md",
+      "status": "f63e104_flutter_ci_security_build_matrix_all_platform_jobs_artifact_validation_vercel_and_callback_success"
     }
   ]
 }
