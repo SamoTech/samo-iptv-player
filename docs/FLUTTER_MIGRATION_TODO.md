@@ -172,3 +172,22 @@ The newly attached specification supersedes the assumption that the protocol-awa
 | R19 | Reconcile `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md` so every row includes protocol, provider, platform, backend, fixture, transport, codec, result, decoded frame, evidence, and limitation without promoting `PARTIAL`/`NOT_VERIFIED`. | R04–R18 | DONE | Matrix updated for controlled Web HLS (`WebHlsPlaybackEngine`, hls.js 1.7.0, 19 frames at 320×180), Web progressive MP4 (`webNative`), direct Web MPEG-TS (no backend/NOT_VERIFIED), and native/provider limitations; historical evidence was not strengthened. |
 | R20 | Reconcile README, backend decision, platform status, feature parity, migration Todo, migration status, AI-team status, evidence manifest, provider/core documentation, and historical audits without rewriting old evidence stronger. | R19 | DONE | README, `docs/PLAYBACK_BACKEND_DECISION.md`, `docs/evidence/protocol-platform-status.md`, `docs/FLUTTER_FEATURE_PARITY_MATRIX.md`, Todo, `MIGRATION_STATUS.json`, `AI_TEAM_STATUS.json`, and `docs/evidence/EVIDENCE_MANIFEST.json` now reference the bounded Web HLS evidence, direct Web MPEG-TS limitation, exact native blockers, and preserved historical records. JSON and link/evidence existence checks are part of the final gate. |
 | R21 | Run release-readiness audit and final regression: local quality, tests, builds, security, hosted final Todo commit workflows, artifact validation, Vercel health, parity blockers, signing/release status, then write the final one-file audit last. | R20 | PENDING | `docs/FINAL_AUDIT_REPORT.md` as final milestone; no migration-complete, universal IPTV, universal HLS, native-support, or commercial-release claim without satisfied dependencies. |
+
+
+## Wave 1 — Control Plane Closure (2026-08-19)
+
+The Wave 1 control-plane milestone is complete at the implementation and hosted code/build/security boundary. It does not close native runtime, device, production-provider, signing, release, or final parity requirements. The final commit was pushed once after local verification; only that final commit’s hosted workflows were waited on and inspected.
+
+| ID | Wave 1 task | Status | Evidence |
+|---:|---|---|---|
+| W1.1 | Provider connection lifecycle: connect, authenticate, load, refresh, health, reconnect, disconnect, activation, deactivation, replacement, removal, serialization, generation, and cancellation | DONE | `lib/application/provider_connection_manager.dart`; `test/wave1_control_plane_test.dart` |
+| W1.2 | Safe HTTP GET/POST transport with timeout, cancellation, redirects, bounded retry/backoff, response limits, request IDs, status classification, and header sanitization | DONE | `lib/infrastructure/safe_http_transport.dart`; deterministic MockClient tests |
+| W1.3 | Xtream control-plane normalization, including VOD info and simple data table actions | DONE | `lib/infrastructure/xtream.dart`; `test/xtream_test.dart` |
+| W1.4 | M3U normalization for catch-up, radio, country/language, tvg-url, and UTF-8 BOM | DONE | `lib/infrastructure/m3u.dart`; `test/provider_and_m3u_test.dart` |
+| W1.5 | Provider-scoped catalogue service with cache, refresh, invalidation, search, filtering, categories, pagination, lazy loading, and stale-result rejection | DONE | `lib/application/catalog_service.dart`; deterministic service tests |
+| W1.6 | Provider-independent EPG service for Xtream, XMLTV, and M3U tvg-url sources, with current/next, cache, mapping, invalidation, and stale refresh protection | DONE | `lib/application/epg_application.dart`; `test/epg_service_wave1_test.dart` |
+| W1.7 | Catch-up/timeshift capability and archive request contracts with explicit unsupported/not-verified behavior | DONE | `lib/application/catchup_contract.dart`; deterministic validation tests |
+| W1.8 | Nullable stream URL and placeholder removal; unresolved catalogue streams rejected before resolution/playback | DONE | `lib/domain/models.dart`, resolver/playback guards, production placeholder scan |
+| W1.9 | Local quality gate and final hosted gate | DONE | `docs/evidence/wave1-control-plane.md`; 112 tests; final workflows green |
+
+**Wave 1 acceptance boundary:** control-plane implementation and deterministic tests are green. No claim is made for authorized remote provider compatibility, native decoded-frame runtime, device smoke, browser credentialed persistence input, signing/notarization, or public production release. The final one-file audit remains reserved for the final migration milestone.

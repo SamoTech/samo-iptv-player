@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "runtime_closure_web_hls_verified_direct_mpegts_not_verified_native_provider_closure_pending",
+  "updated_milestone": "wave1_control_plane_closed_d1664b5_hosted_green_runtime_device_release_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -376,6 +376,16 @@
       "id": "vercel-mag-import-boundary-dfefcd1",
       "path": "docs/evidence/web-deployment/mag-import-boundary-dfefcd1-2026-08-19.md",
       "status": "diagnosed-unsupported-production-mag-boundary-local-and-vercel-ready-warning-verified-add-disabled"
+    },
+    {
+      "id": "wave1-control-plane",
+      "path": "docs/evidence/wave1-control-plane.md",
+      "status": "verified-local-112-tests-web-release-and-final-hosted-gates-green-runtime-boundaries-open"
+    },
+    {
+      "id": "wave1-hosted-actions-d1664b5",
+      "path": "github-actions-32293709969;32293709988;32293709947;32293710014;32293995561",
+      "status": "verified-final-commit-ci-security-build-matrix-artifact-validation-and-vercel-dispatch-success"
     }
   ]
 }

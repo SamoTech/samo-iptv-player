@@ -47,9 +47,7 @@ final class M3uEntryMapper {
       logoUrl: logo,
       stream: stream,
       tvgUrl: _optionalUrl(
-        attributes['tvg-url'] ??
-            attributes['epg-url'] ??
-            attributes['x-tvg-url'],
+        attributes['tvg-url'] ?? attributes['epg-url'] ?? attributes['x-tvg-url'],
       ),
       tvgCountry: _optionalText(attributes['tvg-country']),
       tvgLanguage: _optionalText(attributes['tvg-language']),

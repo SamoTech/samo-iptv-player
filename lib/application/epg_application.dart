@@ -156,15 +156,14 @@ final class EpgService {
 
   EpgEntry? nextProgramme(String channelId, {DateTime? at}) {
     final instant = (at ?? _clock()).toUtc();
-    final upcoming =
-        (_entries ?? const <EpgEntry>[])
-            .where(
-              (entry) =>
-                  entry.channelId == channelId &&
-                  entry.startsAt.toUtc().isAfter(instant),
-            )
-            .toList()
-          ..sort((a, b) => a.startsAt.toUtc().compareTo(b.startsAt.toUtc()));
+    final upcoming = (_entries ?? const <EpgEntry>[])
+        .where(
+          (entry) =>
+              entry.channelId == channelId &&
+              entry.startsAt.toUtc().isAfter(instant),
+        )
+        .toList()
+      ..sort((a, b) => a.startsAt.toUtc().compareTo(b.startsAt.toUtc()));
     return upcoming.isEmpty ? null : upcoming.first;
   }
 

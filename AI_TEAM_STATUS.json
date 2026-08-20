@@ -2,9 +2,9 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "runtime_closure_in_progress_web_hls_controlled_fixture_verified_native_provider_pending",
-  "current_milestone": "runtime_closure_webhls_verified_direct_mpegts_not_verified",
-  "current_task": "R07_direct_mpegts_web_no_backend_native_runner_blocked_R09_regression_and_R16_R21_pending",
+  "status": "wave1_control_plane_closed_hosted_green_runtime_device_release_pending",
+  "current_milestone": "wave1_control_plane_closed_d1664b5_112_tests_hosted_green",
+  "current_task": "next_native_media_runtime_and_device_evidence_after_wave1_control_plane_closure",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -43,12 +43,12 @@
   },
   "task_status": {
     "tasks_1_7": "done_from_prior_verified_commit",
-    "task_8_provider_application": "in_progress_non_destructive_switching_active_generation_guard_deactivate_update_refresh_and_race_tests_verified",
-    "task_9_m3u_hls": "in_progress_m3u_and_structured_hls_tests_verified",
-    "task_10_xtream_application": "in_progress_account_server_metadata_catalogue_state_tests_verified",
+    "task_8_provider_application": "wave1_control_plane_verified_connection_manager_lifecycle_activation_replacement_removal_refresh_health_generation_and_cancellation; provider_ui_runtime_pending",
+    "task_9_m3u_hls": "wave1_m3u_normalization_verified_utf8_bom_tvg_url_country_language_radio_catchup_and_catchup_source; hls_runtime_pending",
+    "task_10_xtream_application": "wave1_xtream_actions_verified_get_vod_info_get_simple_data_table_epg_catalogue_resolution_and_sanitized_transport; authorized_runtime_pending",
     "task_11_mag": "in_progress_evidence_bounded_lab_verified",
-    "task_12_xmltv": "in_progress_parser_and_riverpod_application_refresh_verified",
-    "task_13_database": "in_progress_drift_production_adapter_real_sqlite_tests_verified_web_assets_pending",
+    "task_12_xmltv": "wave1_epg_service_verified_xmltv_xtream_m3u_tvg_url_cache_mapping_current_next_invalidation_and_stale_refresh",
+    "task_13_database": "wave1_provider_scoped_control_plane_boundary_verified; durable catalogue cache and native_web_runtime_matrix pending",
     "task_14_secure_storage": "in_progress_flutter_secure_storage_adapter_injected_canaries_verified_native_web_runtime_pending",
     "task_15_playback_decision": "in_progress_state_machine_and_media_kit_backend_compile_verified",
     "task16_real_playback": "in_progress_webhls_controlled_fixture_19_frames_verified_direct_mpegts_no_web_backend_native_runner_pending",
@@ -91,7 +91,10 @@
     "P18": "DONE_health_diagnostics",
     "P19": "IN_PROGRESS_deterministic_fixtures",
     "P20": "IN_PROGRESS_protocol_tests_controlled_webhls_frame_verified_direct_mpegts_native_pending",
-    "P24": "DONE_final_one_file_audit"
+    "P24": "DONE_final_one_file_audit",
+    "wave1_control_plane": "DONE_d1664b5_provider_connection_safe_http_catalogue_epg_catchup_xtream_m3u_and_placeholder_boundary",
+    "wave1_local_quality": "d1664b5_format_analyze_test_112_web_release_json_and_diff_gate_passed",
+    "wave1_hosted_gate": "d1664b5_flutter_ci_32293709969_security_32293709988_build_matrix_32293709947_all_platform_jobs_artifact_validation_96203969797_vercel_32293710014_dispatch_32293995561_success"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -125,13 +128,16 @@
     "protocol_health_diagnostics": "lib/application/playback_diagnostics.dart;test/playback_diagnostics_test.dart",
     "protocol_fixtures": "scripts/generate_mpegts_fixture.sh;docs/evidence/protocol-fixtures.md",
     "protocol_platform_status": "docs/evidence/protocol-platform-status.md_current_doctor_and_webhls_direct_mpegts_boundary",
-    "protocol_web_smoke": "build/protocol-web-browser-smoke.md"
+    "protocol_web_smoke": "build/protocol-web-browser-smoke.md",
+    "wave1_control_plane": "docs/evidence/wave1-control-plane.md",
+    "wave1_local_quality": "112_tests_analyzer_web_release_json_and_diff_passed",
+    "wave1_hosted_gate": "github_actions_32293709969_32293709988_32293709947_32293710014_32293995561_success"
   },
   "blockers": [
     {
       "id": "LINUX_HOSTED_DEPENDENCY_STALL",
-      "status": "resolved_by_eb86386",
-      "reason": "Build Matrix run 32217128522 for 8f0b790 stalled; the first bounded repair 059acb6 exposed a dpkg-query format bug; eb86386 corrected it and passed all required hosted jobs and artifact validation.",
+      "status": "resolved_final_d1664b5",
+      "reason": "Historical Linux dependency stalls are retained, while final Wave 1 Build Matrix run 32293709947 completed Linux and artifact validation successfully.",
       "continuation": "Retain the cancelled and failed historical evidence; do not regress the bounded Linux workflow hardening."
     },
     {
