@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "wave8_runtime_enablement_android_build_virtual_audio_real_iptv_pending_external",
-  "last_verified_milestone": "wave8_local_gate_android_apk_linux_web_virtual_audio_real_target_pending",
+  "status": "wave8_stop_condition_invoked_not_complete_real_target_provider_audio_pending",
+  "last_verified_milestone": "wave8_b969ea3_hosted_green_android_build_virtual_audio_real_target_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -265,7 +265,9 @@
     "wave8_performance": "docs/evidence/wave8-performance.md",
     "wave8_runtime_matrix": "docs/evidence/wave8-runtime-matrix.md",
     "wave8_security": "docs/evidence/wave8-security.md",
-    "wave8_local_quality": "docs/evidence/wave8-local-quality.md"
+    "wave8_local_quality": "docs/evidence/wave8-local-quality.md",
+    "wave8_hosted_gate": "docs/evidence/github-actions/b969ea3.md",
+    "wave8_final_audit": "docs/evidence/wave8-final-audit.md"
   },
   "blockers": [
     {

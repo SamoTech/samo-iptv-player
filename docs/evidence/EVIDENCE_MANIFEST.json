@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave8_local_gate_android_apk_linux_web_virtual_audio_real_target_pending",
+  "updated_milestone": "wave8_b969ea3_hosted_green_android_build_virtual_audio_real_target_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -716,6 +716,16 @@
       "id": "wave8-local-quality",
       "path": "docs/evidence/wave8-local-quality.md",
       "status": "verified-135-tests-analyzer-apk-web-linux-json-workflow-artifact-security-diff"
+    },
+    {
+      "id": "wave8-hosted-gate",
+      "path": "docs/evidence/github-actions/b969ea3.md",
+      "status": "final-wave8-checkpoint-ci-security-build-matrix-artifact-vercel-source-success-vercel-health-callback-skipped"
+    },
+    {
+      "id": "wave8-final-audit",
+      "path": "docs/evidence/wave8-final-audit.md",
+      "status": "final-audit-written-stop-condition-invoked-wave8-not-complete-protected-report-unchanged"
     }
   ]
 }
