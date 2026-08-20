@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave7_10c73e3_hosted_green_final_audit_real_target_pending",
+  "updated_milestone": "wave8_local_gate_android_apk_linux_web_virtual_audio_real_target_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -656,6 +656,66 @@
       "id": "wave7-final-audit",
       "path": "docs/evidence/wave7-final-audit.md",
       "status": "final-wave7-audit-wave7-not-complete-real-target-pending"
+    },
+    {
+      "id": "wave8-baseline",
+      "path": "docs/evidence/wave8-baseline.md",
+      "status": "wave8-baseline-wave7-history-preserved"
+    },
+    {
+      "id": "wave8-official-research",
+      "path": "docs/evidence/wave8-official-research.md",
+      "status": "official-android-firebase-runner-pulseaudio-research"
+    },
+    {
+      "id": "wave8-runtime-enablement",
+      "path": "docs/evidence/wave8-runtime-enablement.md",
+      "status": "local-runtime-enable-attempts-and-external-boundaries"
+    },
+    {
+      "id": "wave8-android-runtime",
+      "path": "docs/evidence/wave8-android-runtime.md",
+      "status": "android-sdk-and-apk-build-enabled-avd-runtime-blocked"
+    },
+    {
+      "id": "wave8-audio",
+      "path": "docs/evidence/wave8-audio.md",
+      "status": "virtual-audio-output-observed-physical-audio-blocked"
+    },
+    {
+      "id": "wave8-provider-acceptance",
+      "path": "docs/evidence/wave8-provider-acceptance.md",
+      "status": "authorized-provider-not-provided-real-ui-blocked"
+    },
+    {
+      "id": "wave8-recovery",
+      "path": "docs/evidence/wave8-recovery.md",
+      "status": "real-recovery-not-verified"
+    },
+    {
+      "id": "wave8-subtitles",
+      "path": "docs/evidence/wave8-subtitles.md",
+      "status": "rendered-subtitles-not-verified"
+    },
+    {
+      "id": "wave8-performance",
+      "path": "docs/evidence/wave8-performance.md",
+      "status": "profile-target-performance-blocked"
+    },
+    {
+      "id": "wave8-runtime-matrix",
+      "path": "docs/evidence/wave8-runtime-matrix.md",
+      "status": "wave8-runtime-classification-matrix"
+    },
+    {
+      "id": "wave8-security",
+      "path": "docs/evidence/wave8-security.md",
+      "status": "production-security-boundary-passed-fixtures-intentional"
+    },
+    {
+      "id": "wave8-local-quality",
+      "path": "docs/evidence/wave8-local-quality.md",
+      "status": "verified-135-tests-analyzer-apk-web-linux-json-workflow-artifact-security-diff"
     }
   ]
 }

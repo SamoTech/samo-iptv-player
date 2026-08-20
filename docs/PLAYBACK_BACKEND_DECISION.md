@@ -117,3 +117,12 @@ Wave 7 confirms that `media_kit/libmpv` remains the native backend. The specific
 | Additional codecs | No implementation added; classify only after actual target evidence | `NOT_VERIFIED` / `BLOCKED_EXTERNAL` |
 
 No FFmpeg replacement, arbitrary media relay, IPTV proxy, CORS relay, SSRF endpoint, or credential-forwarding service was introduced.
+
+
+## Wave 8 runtime-enablement addendum
+
+The backend decision remains **media_kit/libmpv for native targets** and the existing Web HLS backend for the separately verified Web fixture. Wave 8 did not produce evidence of a backend gap: the Android APK now builds, but the AVD cannot boot because `/dev/kvm` is unavailable; no authorized IPTV source is present; and physical audio is unavailable.
+
+A local Linux media_kit probe successfully opened an existing audio asset and wrote non-zero PCM to an explicitly configured PulseAudio null sink. This verifies a virtual output route only. It does not establish physical speaker output or real IPTV acceptance. The prior Linux synthetic MPEG-TS result remains regression evidence and the Web HLS result remains Web-only evidence.
+
+No FFmpeg replacement, proxy, relay, CORS service, credential-forwarding mechanism, arbitrary stream fetcher, or speculative codec support was added. The correct next step is to obtain an authorized target/provider runtime, not to add another backend.

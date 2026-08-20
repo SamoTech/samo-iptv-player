@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "wave7_first_real_iptv_acceptance_pending_external_runtime_provider_audio",
-  "last_verified_milestone": "wave7_10c73e3_hosted_green_final_audit_real_target_pending",
+  "status": "wave8_runtime_enablement_android_build_virtual_audio_real_iptv_pending_external",
+  "last_verified_milestone": "wave8_local_gate_android_apk_linux_web_virtual_audio_real_target_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -253,7 +253,19 @@
     "wave7_performance": "docs/evidence/wave7-performance.md",
     "wave7_local_quality": "docs/evidence/wave7-local-quality.md",
     "wave7_hosted_gate": "docs/evidence/github-actions/10c73e3.md",
-    "wave7_final_audit": "docs/evidence/wave7-final-audit.md_wave7_not_complete_real_target_pending"
+    "wave7_final_audit": "docs/evidence/wave7-final-audit.md_wave7_not_complete_real_target_pending",
+    "wave8_baseline": "docs/evidence/wave8-baseline.md",
+    "wave8_official_research": "docs/evidence/wave8-official-research.md",
+    "wave8_runtime_enablement": "docs/evidence/wave8-runtime-enablement.md",
+    "wave8_android_runtime": "docs/evidence/wave8-android-runtime.md",
+    "wave8_audio": "docs/evidence/wave8-audio.md",
+    "wave8_provider_acceptance": "docs/evidence/wave8-provider-acceptance.md",
+    "wave8_recovery": "docs/evidence/wave8-recovery.md",
+    "wave8_subtitles": "docs/evidence/wave8-subtitles.md",
+    "wave8_performance": "docs/evidence/wave8-performance.md",
+    "wave8_runtime_matrix": "docs/evidence/wave8-runtime-matrix.md",
+    "wave8_security": "docs/evidence/wave8-security.md",
+    "wave8_local_quality": "docs/evidence/wave8-local-quality.md"
   },
   "blockers": [
     {
@@ -486,6 +498,42 @@
       "status": "BLOCKED_EXTERNAL",
       "evidence": "No functional target/profile-mode environment.",
       "required_action": "Run profile-mode measurements after functional acceptance."
+    },
+    {
+      "id": "WAVE8_ANDROID_RUNTIME",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Flutter/Android SDK and APK build are enabled, but /dev/kvm is absent and the bounded no-acceleration AVD attempt produced no ADB device.",
+      "continuation": "Use a physical Android device, KVM-capable host, or authorized Android-compatible hosted runtime; do not claim runtime from APK build."
+    },
+    {
+      "id": "WAVE8_FIREBASE_TEST_LAB",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No gcloud CLI, Firebase project, Google authentication, billing authorization, or test matrix is available.",
+      "continuation": "User must provide an authorized project/authentication and approve any external/paid test execution."
+    },
+    {
+      "id": "WAVE8_SELF_HOSTED_RUNNER",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "Repository reports zero self-hosted runners; no authorized runner machine or infrastructure is available.",
+      "continuation": "Repository owner must provide and authorize a runner with Android/audio prerequisites."
+    },
+    {
+      "id": "WAVE8_AUTHORIZED_PROVIDER",
+      "status": "NOT_PROVIDED",
+      "reason": "No authorized Xtream account, sanctioned server, approved real-stream fixture, or approved infrastructure was supplied.",
+      "continuation": "Use only authorized/sanctioned provider input through a safe channel."
+    },
+    {
+      "id": "WAVE8_PHYSICAL_AUDIO",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No /dev/snd or physical PulseAudio device exists; a local null sink verified virtual PCM only.",
+      "continuation": "Repeat on an approved physical or real-target audio sink and record observable output."
+    },
+    {
+      "id": "WAVE8_RECOVERY_SUBTITLES_PERFORMANCE",
+      "status": "NOT_VERIFIED",
+      "reason": "No real target/provider UI session exists for controlled recovery, rendered subtitles, persistence, or profile-mode performance.",
+      "continuation": "Run those measurements only after real target/provider playback is available."
     }
   ]
 }

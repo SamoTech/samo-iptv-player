@@ -140,3 +140,22 @@ Wave 7 preserves all Wave 1–6 architecture and regression evidence while block
 | Recovery | Existing buffering-only observation | `NOT_VERIFIED` | Controlled `RECOVERING` transition pending |
 | Subtitles | No rendered target output | `NOT_VERIFIED` | Safe local/authorized fixtures pending |
 | Channel zap/persistence/performance | No target session | `BLOCKED_EXTERNAL` | Requires real target and profile mode where applicable |
+
+
+## Wave 8 runtime-enablement addendum
+
+Wave 8 actively restored the Flutter/Android/Linux build toolchain and verified a local media_kit virtual-audio route. These are enablement results, not first-real-IPTV acceptance.
+
+| Feature/acceptance row | Wave 8 result | Evidence |
+|---|---|---|
+| Flutter/Android SDK and release APK | `BUILD_VERIFIED` | `docs/evidence/wave8-android-runtime.md`; APK built with API 37/Build-Tools 37.0.0. |
+| Android AVD definition | Created; runtime `BLOCKED_EXTERNAL` | No `/dev/kvm`; no ADB device after bounded software-emulation attempt. |
+| Real application UI provider flow | `BLOCKED_EXTERNAL` | No booted target and no authorized provider. |
+| Real Xtream server/account/expiration/catalogue/EPG | `BLOCKED_EXTERNAL` | `docs/evidence/wave8-provider-acceptance.md`. |
+| Native HLS and real MPEG-TS | `BLOCKED_EXTERNAL` in Wave 8; historical synthetic baseline preserved | No target/provider session; Web HLS is not native proof. |
+| media_kit audio to approved virtual sink | `PARTIAL` | `docs/evidence/wave8-audio.md`; non-zero PCM observed. |
+| Physical/observable real-target audio | `BLOCKED_EXTERNAL` | `/dev/snd` and physical sink absent. |
+| Runtime recovery | `NOT_VERIFIED / BLOCKED_EXTERNAL` | `docs/evidence/wave8-recovery.md`. |
+| Subtitle rendering | `NOT_VERIFIED / BLOCKED_EXTERNAL` | `docs/evidence/wave8-subtitles.md`. |
+| Persistence and profile-mode performance | `BLOCKED_EXTERNAL` | No real UI/provider target. |
+| Security/no-fake-acceptance boundary | Preserved; final local scan pending | No proxy, relay, credential forwarding, or speculative backend/codec added. |

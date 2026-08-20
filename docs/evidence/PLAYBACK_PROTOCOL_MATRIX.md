@@ -105,3 +105,17 @@ The complete Wave 6 status is summarized in `docs/evidence/wave6-runtime-matrix.
 | Any supported media protocol | Authorized real provider | Any target | media_kit/libmpv | Not observed | Not observed | `BLOCKED_EXTERNAL` | Target/provider/audio prerequisites absent |
 
 Wave 7 acceptance requires decoded video **and observable audio** on a legitimate target through the actual application UI. HTTP status, URL resolution, manifest parsing, track metadata, `Player.open()`, build output, and `audioInitialized` alone are not acceptance.
+
+
+## Wave 8 runtime-enablement addendum
+
+| Provider/media protocol | Target | Wave 8 result | Interpretation |
+|---|---|---|---|
+| Xtream control plane | Actual application UI | `BLOCKED_EXTERNAL` | No authorized provider and no booted target. Wave 5 synthetic Xtream evidence remains historical regression evidence. |
+| Native HLS | Android/native target | `BLOCKED_EXTERNAL` | Android emulator did not boot; Web HLS cannot prove native HLS. |
+| Direct HTTP/HTTPS MPEG-TS | Linux/native target | `PARTIAL` | Existing 40-frame Linux synthetic H.264/AAC baseline is preserved; no Wave 8 real provider/target stream. |
+| Local audio asset | Linux/media_kit | `PARTIAL` | Media_kit opened/played the asset and wrote non-zero PCM to a virtual null sink; not IPTV and not physical audio. |
+| RTSP/RTMP/RTP/UDP/SRT | Any new target | `NOT_VERIFIED` or existing explicit unavailable boundaries | No proxy, relay, CORS service, or arbitrary fetch path added. |
+| Subtitles | Target UI | `NOT_VERIFIED` | No rendered target observation. |
+
+M3U remains a playlist/container, Xtream remains a provider/control-plane protocol, and media protocol classification remains outside the UI. No URL-prefix protocol detection was added.
