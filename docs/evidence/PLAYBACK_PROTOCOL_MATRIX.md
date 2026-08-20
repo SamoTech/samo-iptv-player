@@ -61,3 +61,17 @@ The following matrix separates target availability from playback verification. T
 | Native target + other codec/container | NOT_VERIFIED or BLOCKED_EXTERNAL | Requires target runtime, decoder, and licensing/build evidence |
 
 The full Wave 3 matrix, server/account/expiration status, codec schemas, and blockers are recorded in `docs/evidence/wave3-full-media-player.md`.
+
+## Wave 5 synthetic Xtream/native addendum
+
+The Wave 5 Linux probe exercised the production Xtream adapter against a local synthetic server and resolved a live MPEG-TS stream into the native media_kit/libmpv engine. This addendum does not alter Web HLS evidence or claim Android HLS.
+
+| Protocol | Provider type | Platform | Backend | Container | Video/audio evidence | Decoded frame | Controls/buffering/disposal | Result | Evidence | Limitation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| HTTP MPEG-TS | Synthetic Xtream | Linux | media_kit/libmpv | MPEG-TS | H.264 320×180; audio parameters `floatp`, mono, 48 kHz; audio device diagnostic recorded | 40 observations; first-frame timestamp present | Pause, seek, resume, stop; `ended → started → ended`; disposal true | `VERIFIED` — bounded runtime | `docs/evidence/runtime/wave5-synthetic-xtream-native.json` | Synthetic local server/fixture; no authorized provider or physical-audio claim |
+| HTTP HLS | Synthetic/controlled | Linux | media_kit/libmpv | HLS | Not tested by Wave 5 probe | Not observed in Wave 5 | Not observed in Wave 5 | `NOT_VERIFIED` | `docs/evidence/wave5-runtime-matrix.md` | Linux MPEG-TS result is not HLS result |
+| HTTP HLS | Synthetic/controlled | Android | Target media backend | HLS | Not tested | Not observed | Not observed | `BLOCKED_EXTERNAL` | `docs/evidence/wave5-runtime-environment.md` | No Android SDK, emulator, or device; Web HLS is not Android proof |
+| HTTP MPEG-TS | Synthetic/controlled | Web | None selected | MPEG-TS | Not decoded | No frame | Not available | `NOT_VERIFIED` | Existing direct Web MPEG-TS evidence | No proxy or conversion |
+| RTSP/RTMP/RTP/UDP/SRT | Direct/provider-resolved | Web | None | Backend-dependent | Not applicable | Not available | Not available | `UNSUPPORTED` | Existing protocol boundary tests/matrix | UI must report platform unavailability |
+
+The synthetic Xtream control chain is separately recorded in `docs/evidence/wave5-runtime-closure.md`. `VERIFIED` in this addendum is bounded to the exact Linux synthetic row; it does not close the Wave 5 requirement for a real target, authorized real stream, physical audio, complete recovery, or cross-platform parity.

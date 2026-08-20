@@ -69,3 +69,19 @@ Wave 4 did not add FFmpeg/libav or a second native backend. The existing media_k
 | Web MPEG-TS / RTSP / RTMP / RTP/UDP / SRT | No legitimate browser backend selected | Preserve explicit unsupported capability outcome; no proxy/relay |
 
 The complete runtime record is [`docs/evidence/wave4-native-runtime.md`](evidence/wave4-native-runtime.md), and the tuple-level status is [`docs/evidence/wave4-media-engine-capability-matrix.md`](evidence/wave4-media-engine-capability-matrix.md).
+
+## Wave 5 native runtime addendum
+
+Wave 5 retains media_kit/libmpv as the native backend. The corrected Linux probe uses the production Xtream adapter and a local synthetic MPEG-TS fixture; it opened and played the stream, exposed 320×180 H.264 video, observed 40 decoded frames, exposed AAC audio parameters, completed pause/seek/resume/stop, observed buffering events, and disposed the player. This is a bounded Linux synthetic result, not a universal or real-provider backend claim.
+
+| Decision area | Wave 5 result | Boundary |
+|---|---|---|
+| Native backend | Retain `media_kit/libmpv` | No second backend or proxy was added |
+| Xtream → media path | Synthetic Xtream control chain resolved a live MPEG-TS stream into the native engine | Real provider credentials were not available |
+| Video acceptance | Linux synthetic MPEG-TS: 40 decoded-frame observations at 320×180 | Fixture/platform-specific |
+| Audio | `audioInitialized: true` and audio parameters were exposed, but no usable device existed | Physical audio acceptance remains `BLOCKED_EXTERNAL`; diagnostic was recorded |
+| Buffering/recovery | Buffering events observed; complete runtime recovery transition not established | Do not promote to full recovery acceptance |
+| Web HLS | Preserve the existing hls.js/MSE `WebHlsPlaybackEngine` evidence | Web HLS is not Android HLS evidence |
+| Special protocols | Web RTSP/RTMP/RTP/UDP/SRT remain explicit unavailable outcomes | No proxy, relay, or speculative backend |
+
+Supporting records: [`docs/evidence/wave5-runtime-closure.md`](evidence/wave5-runtime-closure.md), [`docs/evidence/runtime/wave5-synthetic-xtream-native.json`](evidence/runtime/wave5-synthetic-xtream-native.json), and [`docs/evidence/wave5-runtime-matrix.md`](evidence/wave5-runtime-matrix.md).

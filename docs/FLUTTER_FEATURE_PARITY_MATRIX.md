@@ -88,3 +88,20 @@ Wave 4 produced bounded native Linux video evidence through the existing media_k
 | Hardware acceleration | NOT_VERIFIED | NOT_VERIFIED | Requires target GPU/runtime evidence |
 | Provider-authenticated Live/VOD/Series playback | BLOCKED_EXTERNAL | BLOCKED_EXTERNAL | No authorized provider runtime evidence |
 | Performance, signing, release | BLOCKED_EXTERNAL | BLOCKED_EXTERNAL | Build/artifact status is kept separate from runtime/device/release status |
+
+## Wave 5 runtime addendum
+
+Wave 5 verifies a bounded Linux synthetic Xtream → native media path without strengthening historical platform claims.
+
+| Capability | Wave 5 evidence | Status | Boundary |
+|---|---|---|---|
+| Xtream authentication/server/account/expiration | Local synthetic Xtream server through production adapter; account username, status, limits, timezone, and expiration recorded | `RUNTIME_VERIFIED` | Synthetic/local only; no authorized real provider credentials |
+| Live/VOD/Series/seasons/episodes/EPG catalogue chain | One item observed for each requested synthetic catalogue path and one EPG programme | `RUNTIME_VERIFIED` | Control-plane/catalogue evidence; real UI target path remains unverified |
+| Stream resolution | Resolved live stream classified as MPEG-TS, live, provider/content identities recorded, redacted loopback origin | `RUNTIME_VERIFIED` | Synthetic origin only |
+| Linux native MPEG-TS video | media_kit/libmpv opened and played local H.264/AAC MPEG-TS; 320×180 video and 40 decoded-frame observations | `RUNTIME_VERIFIED` | Linux synthetic fixture only |
+| Audio initialization | Audio parameters exposed and `audioInitialized: true` | `PARTIAL` | No usable audio device; physical playback remains `BLOCKED_EXTERNAL` |
+| Controls/buffering/disposal | Pause, seek, resume, stop, buffering events, and disposal observed | `RUNTIME_VERIFIED` | Complete runtime recovery and rapid channel-zap acceptance remain unverified |
+| Android/iOS/macOS/Windows target runtime | No target runtime evidence | `BLOCKED_EXTERNAL` | Missing SDK/device/runner prerequisites; no cross-platform inference |
+| Real full-chain acceptance | Not established | `BLOCKED_EXTERNAL` | Specification requires a real target, real stream/provider acceptance, audio, recovery, and disposal |
+
+Supporting records: [`docs/evidence/wave5-runtime-closure.md`](evidence/wave5-runtime-closure.md), [`docs/evidence/runtime/wave5-synthetic-xtream-native.json`](evidence/runtime/wave5-synthetic-xtream-native.json), and [`docs/evidence/wave5-runtime-matrix.md`](evidence/wave5-runtime-matrix.md).

@@ -1,10 +1,10 @@
 {
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
-  "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
-  "current_milestone": "wave4_f63e104_hosted_green_linux_native_video_runtime_bounded",
-  "current_task": "wave4_audio_subtitle_target_matrix_authorized_provider_performance_signing_release_and_final_audit",
+  "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy; preserve synthetic versus real-target boundaries.",
+  "status": "wave5_linux_synthetic_xtream_native_control_plane_video_audio_params_real_target_pending",
+  "current_milestone": "wave5_local_linux_synthetic_xtream_native_40_frames_130_tests_quality_gate",
+  "current_task": "wave5_real_target_android_audio_recovery_subtitles_performance_other_targets_final_hosted_gate",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -111,7 +111,31 @@
     "wave4_platform_matrix": "BLOCKED_EXTERNAL_android_ios_windows_macos_devices_runners_signing_release_unavailable",
     "wave4_local_gate": "DONE_130_tests_analyzer_web_linux_build_artifact_json_automation_security_boundary_whitespace_passed",
     "wave4_hosted_gate": "DONE_f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_jobs_96320293700_96320293771_96320293816_96320293823_96320293845_artifact_96321448506_vercel_32334146930_callback_32334340255_all_success",
-    "wave4_final_audit": "PENDING_final_one_file_report_after_metadata_reconciliation_and_checkpoint"
+    "wave4_final_audit": "PENDING_final_one_file_report_after_metadata_reconciliation_and_checkpoint",
+    "W5-01": "DONE_environment_discovery_blockers_recorded",
+    "W5-02": "BLOCKED_EXTERNAL_android_sdk_adb_emulator_device_unavailable",
+    "W5-03": "DONE_synthetic_xtream_chain_native_linux_evidence_real_provider_pending",
+    "W5-04": "BLOCKED_EXTERNAL_real_ui_provider_target_runtime_unavailable",
+    "W5-05": "BLOCKED_EXTERNAL_real_vod_target_runtime_unavailable",
+    "W5-06": "BLOCKED_EXTERNAL_real_series_target_runtime_unavailable",
+    "W5-07": "BLOCKED_EXTERNAL_android_hls_target_unavailable",
+    "W5-08": "DONE_bounded_linux_synthetic_mpegts_40_frames_audio_params_controls_disposal",
+    "W5-09": "BLOCKED_EXTERNAL_physical_audio_device_unavailable",
+    "W5-10": "NOT_VERIFIED_subtitle_rendered_output_unavailable",
+    "W5-11": "PARTIAL_synthetic_buffering_observed_recovery_transition_pending",
+    "W5-12": "BLOCKED_EXTERNAL_rapid_channel_zap_target_runtime_unavailable",
+    "W5-13": "PARTIAL_synthetic_expiration_mapping_verified_full_state_matrix_pending",
+    "W5-14": "BLOCKED_EXTERNAL_authorized_target_persistence_input_unavailable",
+    "W5-15": "BLOCKED_EXTERNAL_profile_target_unavailable",
+    "W5-16": "PARTIAL_linux_synthetic_only_other_targets_blocked",
+    "W5-17": "DONE_wave5_runtime_matrix",
+    "W5-18": "BLOCKED_EXTERNAL_full_real_target_acceptance_not_met",
+    "W5-19": "DONE_local_security_boundary_gate",
+    "W5-20": "DONE_LOCAL_HOSTED_FINAL_CHECKPOINT_PENDING",
+    "W5-21": "DONE_PRE_AUDIT_metadata_and_documentation_reconciled",
+    "wave5_environment": "DONE_linux_available_android_audio_chrome_other_target_blockers_recorded",
+    "wave5_probe": "DONE_synthetic_xtream_native_linux_40_frames_audio_params_controls_buffering_disposal",
+    "wave5_local_gate": "DONE_130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -169,7 +193,11 @@
     "wave4_native_runtime": "docs/evidence/wave4-native-runtime.md",
     "wave4_raw_runtime": "docs/evidence/runtime/",
     "wave4_observability_test": "test/wave4_runtime_observability_test.dart",
-    "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_passed"
+    "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_passed",
+    "wave5_runtime_closure": "docs/evidence/wave5-runtime-closure.md",
+    "wave5_synthetic_xtream_native": "docs/evidence/runtime/wave5-synthetic-xtream-native.json",
+    "wave5_runtime_matrix": "docs/evidence/wave5-runtime-matrix.md",
+    "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed"
   },
   "blockers": [
     {
@@ -219,6 +247,30 @@
       "status": "known",
       "reason": "No authorized provider or target runner is available for full server-to-decoder-to-audio evidence; no native media dependency or proxy workaround is permitted.",
       "continuation": "Use controlled authorized/synthetic fixtures on target runners and keep build/runtime/device/release statuses separate."
+    },
+    {
+      "id": "WAVE5_ANDROID_RUNTIME",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No Android SDK, ADB, emulator, or authorized physical device.",
+      "continuation": "Acquire legitimate Android runtime and execute Android-first acceptance."
+    },
+    {
+      "id": "WAVE5_AUDIO_DEVICE",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "No usable Linux audio device; probe recorded no-sound diagnostic.",
+      "continuation": "Verify physical or approved virtual audio output on a target runtime."
+    },
+    {
+      "id": "WAVE5_AUTHORIZED_PROVIDER",
+      "status": "NOT_PROVIDED",
+      "reason": "No authorized real IPTV credentials or provider stream supplied.",
+      "continuation": "Use authorized credentials or approved fixtures only."
+    },
+    {
+      "id": "WAVE5_OTHER_TARGETS",
+      "status": "BLOCKED_EXTERNAL",
+      "reason": "iOS/macOS/Windows runtime environments unavailable.",
+      "continuation": "Collect independent runtime evidence per target."
     }
   ]
 }

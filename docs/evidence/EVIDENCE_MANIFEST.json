@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave4_f63e104_hosted_green_linux_native_video_bounded_audio_platform_provider_release_pending",
+  "updated_milestone": "wave5_local_linux_synthetic_xtream_native_40_frames_130_tests_real_target_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -491,6 +491,36 @@
       "id": "wave4-final-hosted-gate",
       "path": "docs/evidence/wave4-native-runtime.md",
       "status": "f63e104_flutter_ci_security_build_matrix_all_platform_jobs_artifact_validation_vercel_and_callback_success"
+    },
+    {
+      "id": "wave5-runtime-environment",
+      "path": "docs/evidence/wave5-runtime-environment.md",
+      "status": "verified-blockers-recorded"
+    },
+    {
+      "id": "wave5-official-research",
+      "path": "docs/evidence/wave5-official-research.md",
+      "status": "official-guidance-recorded"
+    },
+    {
+      "id": "wave5-synthetic-xtream-native",
+      "path": "docs/evidence/runtime/wave5-synthetic-xtream-native.json",
+      "status": "verified-linux-synthetic-control-plane-native-mpegts-40-frames-audio-params-controls-buffering-disposal"
+    },
+    {
+      "id": "wave5-runtime-closure",
+      "path": "docs/evidence/wave5-runtime-closure.md",
+      "status": "verified-synthetic-bounded-real-target-pending"
+    },
+    {
+      "id": "wave5-runtime-matrix",
+      "path": "docs/evidence/wave5-runtime-matrix.md",
+      "status": "platform-protocol-matrix-reconciled"
+    },
+    {
+      "id": "wave5-local-quality-gate",
+      "path": "docs/evidence/wave5-local-quality.md;build/wave5-runtime/final-gate/",
+      "status": "verified-local-130-tests-analyzer-web-linux-probe-json-automation-security-artifact-diff"
     }
   ]
 }

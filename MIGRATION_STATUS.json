@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
-  "last_verified_milestone": "wave4_f63e104_hosted_green_linux_native_mp4_33_mpegts_39_hls_44_130_tests_runtime_device_release_pending",
+  "status": "wave5_linux_synthetic_xtream_native_control_plane_video_audio_params_real_target_pending",
+  "last_verified_milestone": "wave5_local_linux_synthetic_xtream_native_40_frames_320x180_audio_params_130_tests_real_target_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -10,7 +10,7 @@
     "ios": "scaffolded_unverified_requires_macos_runner",
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
-    "linux": "native_build_and_video_runtime_verified_mp4_33_mpegts_39_hls_44_320x180_audio_device_unavailable",
+    "linux": "native_synthetic_xtream_mpegts_runtime_verified_40_frames_320x180_audio_device_unavailable",
     "web": "controlled_webhls_19_frames_preserved_vercel_ready_static_and_shell_health_pass_direct_mpegts_unsupported",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
@@ -29,14 +29,14 @@
     "catalog_application": "wave1_verified_provider_scoped_catalogue_cache_refresh_invalidate_search_filter_category_pagination_lazy_load_and_stale_guard; presentation_runtime_pending",
     "m3u": "wave1_verified_utf8_bom_and_tvg_country_language_radio_catchup_catchup_source_tvg_url_normalization; hls_runtime_pending",
     "m3u8_hls": "in_progress_structured_master_media_parser_tests",
-    "xtream": "wave3_typed_server_account_expiration_connection_capability_mapping_synthetic_contract_verified_authorized_runtime_pending",
+    "xtream": "wave5_synthetic_server_auth_server_account_expiration_live_vod_series_epg_resolution_native_runtime_verified_authorized_real_provider_pending",
     "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
     "epg_xmltv": "wave1_verified_provider_independent_epg_service_xmltv_xtream_m3u_tvg_url_cache_mapping_current_next_and_stale_refresh_contracts",
     "persistence": "in_progress_drift_2_34_3_real_sqlite_and_web_assets_verified; wave1_provider_scoped_control_plane_boundary_verified_native_web_runtime_matrix_pending",
     "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
     "safe_logging": "verified_redaction_canaries",
-    "playback": "wave4_media_kit_libmpv_linux_video_verified_mp4_33_mpegts_39_hls_44_first_frame_controls_buffer_disposal_audio_subtitle_gpu_performance_targets_pending",
-    "platform_playback": "linux_fixture_video_runtime_verified_bounded_other_native_targets_audio_subtitles_gpu_performance_device_release_pending_webhls_19_frames_preserved",
+    "playback": "wave5_linux_synthetic_media_kit_libmpv_mpegts_40_frames_320x180_audio_params_controls_buffering_disposal_verified_recovery_real_target_pending",
+    "platform_playback": "linux_synthetic_runtime_verified_bounded_android_ios_macos_windows_blocked_external_web_hls_separate",
     "responsive_ui": "wave4_dynamic_runtime_diagnostics_server_account_expiration_media_protocol_container_backend_codec_resolution_fps_tracks_buffer_frames_recovery_error_platform",
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
@@ -52,7 +52,7 @@
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_130_tests_wave4_runtime_observability_first_frame_account_username_wave3_capability_expiration_codec_registry_provider_snapshot_and_wave2_contracts",
+    "flutter_tests": "passed_130_tests_wave5_probe_analyzer_web_release_quality_gate",
     "provider_application_tests": "passed_wave3_typed_server_account_expiration_snapshot_propagation",
     "catalog_application_tests": "passed_provider_scoped_catalogue_load_refresh_cache_search_filter_category_pagination_lazy_load_and_stale_result_tests",
     "epg_application_tests": "passed_epg_application_and_provider_independent_epg_service_xmltv_xtream_m3u_cache_current_next_and_invalidation_tests",
@@ -63,12 +63,14 @@
     "secure_storage_tests": "passed_injected_key_value_canary",
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed_wave4_first_frame_timestamp_propagation_wave2_session_lifecycle_buffer_recovery_generation_track_mute_and_live_history",
-    "media_kit_adapter": "linux_native_rendered_surface_probe_passed_mp4_33_mpegts_39_hls_44_frames_320x180_controls_buffer_disposal_audio_device_unavailable",
+    "media_kit_adapter": "wave5_linux_synthetic_xtream_mpegts_40_frames_320x180_audio_params_controls_buffering_disposal_passed_audio_device_unavailable",
     "web_release_build": "passed_wave4_flutter_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
     "platform_builds": "wave4_f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_all_platform_jobs_artifact_validation_96321448506_vercel_32334146930_32334340255_success_runtime_device_release_signing_pending",
     "protocol_aware_tests": "passed_wave3_media_capability_result_attached_to_backend_selection",
-    "mpegts_fixture": "linux_native_media_kit_decoded_39_frames_320x180_controls_buffer_disposal_passed_audio_device_unavailable"
+    "mpegts_fixture": "linux_native_media_kit_decoded_39_frames_320x180_controls_buffer_disposal_passed_audio_device_unavailable",
+    "wave5_probe": "passed_linux_release_synthetic_xtream_chain_native_media_kit_json_exit_clean",
+    "wave5_local_quality_gate": "passed_format_analyze_130_tests_web_linux_probe_json_automation_security_artifact_diff"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -212,7 +214,13 @@
     "wave4_native_raw_runtime": "docs/evidence/runtime/wave4-native-mp4-probe.json_docs/evidence/runtime/wave4-native-mpegts-probe.json_docs/evidence/runtime/wave4-native-hls-probe.json",
     "wave4_observability_test": "test/wave4_runtime_observability_test.dart",
     "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_protected_report_checks_passed",
-    "wave4_final_hosted_gate": "f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_jobs_96320293700_96320293771_96320293816_96320293823_96320293845_artifact_96321448506_vercel_32334146930_callback_32334340255_all_success"
+    "wave4_final_hosted_gate": "f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_jobs_96320293700_96320293771_96320293816_96320293823_96320293845_artifact_96321448506_vercel_32334146930_callback_32334340255_all_success",
+    "wave5_runtime_environment": "docs/evidence/wave5-runtime-environment.md",
+    "wave5_official_research": "docs/evidence/wave5-official-research.md",
+    "wave5_runtime_closure": "docs/evidence/wave5-runtime-closure.md",
+    "wave5_synthetic_xtream_native": "docs/evidence/runtime/wave5-synthetic-xtream-native.json",
+    "wave5_runtime_matrix": "docs/evidence/wave5-runtime-matrix.md",
+    "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed"
   },
   "blockers": [
     {
@@ -326,6 +334,41 @@
       "required_action": "Capture subtitle rendering, hardware acceleration, startup-to-first-frame, buffering/recovery, CPU/memory/GPU, and power evidence on target environments.",
       "automatable_after_prerequisite": true,
       "status": "known"
+    },
+    {
+      "id": "WAVE5_ANDROID_RUNTIME",
+      "severity": "target_runtime_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "Wave 5 environment discovery found no Android SDK, ADB, emulator, or authorized physical Android device; flutter build apk reports no Android SDK.",
+      "required_action": "Provide an authorized Android emulator/device and SDK, then run the Android-first full chain with decoded frame, audio, buffering, recovery, controls, and disposal evidence."
+    },
+    {
+      "id": "WAVE5_AUDIO_DEVICE",
+      "severity": "native_runtime_audio_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "Linux synthetic probe exposed audio parameters and audioInitialized true but recorded Could not open/initialize audio device -> no sound; no usable PulseAudio or /dev/snd device exists.",
+      "required_action": "Run on an authorized target with a working audio device or approved observable virtual sink and verify actual playback, mute, volume, and track behavior."
+    },
+    {
+      "id": "WAVE5_AUTHORIZED_PROVIDER",
+      "severity": "provider_runtime_blocker",
+      "status": "NOT_PROVIDED",
+      "evidence": "No authorized real Xtream credentials or sanctioned provider stream were supplied.",
+      "required_action": "Use only an authorized provider or approved fixture for real Live/VOD/Series acceptance; never add a proxy or credential-forwarding workaround."
+    },
+    {
+      "id": "WAVE5_OTHER_TARGETS",
+      "severity": "platform_runtime_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "iOS/macOS/Windows target runtimes are unavailable in the sandbox; hosted build artifacts do not prove runtime.",
+      "required_action": "Run independent target-specific runtime/device/release checks without cross-platform inference."
+    },
+    {
+      "id": "WAVE5_PERFORMANCE_SUBTITLES_RECOVERY",
+      "severity": "acceptance_blocker",
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "No profile-mode target, subtitle rendered-output fixture, or complete runtime recovery transition is available.",
+      "required_action": "Acquire the target prerequisites and record performance, subtitle rendering, and buffering/recovery evidence."
     }
   ]
 }

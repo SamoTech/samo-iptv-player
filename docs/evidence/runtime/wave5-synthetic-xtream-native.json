@@ -1,0 +1,95 @@
+{
+  "syntheticServer": true,
+  "serverHost": "127.0.0.1",
+  "serverPort": 35977,
+  "authenticated": true,
+  "serverInfo": {
+    "hostname": "127.0.0.1",
+    "port": 35977,
+    "protocol": "http",
+    "timezone": "UTC",
+    "serverTimestamp": "2026-08-20T07:28:46.000Z",
+    "status": "Active"
+  },
+  "accountInfo": {
+    "username": "wave5-user",
+    "status": "Active",
+    "isTrial": false,
+    "activeConnections": 1,
+    "maxConnections": 2,
+    "sessionIdPresent": true
+  },
+  "expiration": {
+    "expiresAt": "2026-09-19T07:28:46.000Z",
+    "timezone": "UTC"
+  },
+  "capabilities": [
+    "accountInfo",
+    "categories",
+    "epg",
+    "expiration",
+    "liveTv",
+    "movies",
+    "multipleConnections",
+    "search",
+    "series",
+    "serverInfo"
+  ],
+  "catalogue": {
+    "liveCategories": 1,
+    "liveChannels": 1,
+    "movies": 1,
+    "series": 1,
+    "seasons": 1,
+    "episodes": 1
+  },
+  "epgCount": 1,
+  "streamResolution": {
+    "protocol": "mpegTs",
+    "container": "mpegTs",
+    "streamType": "live",
+    "redactedOrigin": "http://127.0.0.1:35977",
+    "providerIdentity": "wave5-synthetic",
+    "contentIdentity": "wave5-synthetic:1"
+  },
+  "media": {
+    "backend": "media_kit/libmpv",
+    "sourceProtocol": "mpegTs",
+    "sourceContainer": "mpegTs",
+    "video": {
+      "width": 320,
+      "height": 180,
+      "rotate": 0,
+      "aspect": 1.7777777910232544
+    },
+    "openCompleted": true,
+    "playCompleted": true,
+    "audioInitialized": true,
+    "audio": {
+      "format": "floatp",
+      "channels": "mono",
+      "channelCount": 1,
+      "sampleRate": 48000
+    },
+    "decodedFrameCount": 40,
+    "firstFrameAtUtc": "2026-08-20T07:28:47.609225Z",
+    "firstAudioAtUtc": "2026-08-20T07:28:47.507589Z"
+  },
+  "controls": {
+    "pause": true,
+    "seek": true,
+    "resume": true,
+    "stop": true
+  },
+  "bufferingEvents": [
+    "ended",
+    "started",
+    "ended"
+  ],
+  "errors": [
+    "player:Could not open codec.",
+    "player:Could not open/initialize audio device -> no sound."
+  ],
+  "disposed": true,
+  "finishedAtUtc": "2026-08-20T07:28:52.598145Z"
+}
