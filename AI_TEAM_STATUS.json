@@ -3,7 +3,7 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Do not add architecture, synthetic-only milestones, media backends, codecs, proxies, relays, or credential forwarding without a real runtime gap. Optimize for first real IPTV video and observable audio on a real target.",
   "status": "wave7_first_real_iptv_acceptance_pending_external_runtime_provider_audio",
-  "current_milestone": "wave7_runtime_acquisition_real_provider_target_pending_local_135_gate_passed",
+  "current_milestone": "wave7_10c73e3_hosted_green_final_audit_real_target_pending",
   "current_task": "wave7_first_real_target_video_audio_acceptance",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -184,8 +184,10 @@
     "W7-17": "BLOCKED_EXTERNAL_profile_mode_target_absent",
     "W7-18": "NOT_VERIFIED_no_target_codec_gap_justifies_new_implementation",
     "W7-19": "BLOCKED_EXTERNAL_independent_platform_runtimes_absent",
-    "W7-20": "IN_PROGRESS_local_gate_passed_documentation_reconciled_final_checkpoint_pending",
-    "wave7_local_gate": "DONE_135_tests_analyzer_web_linux_json_workflow_security_artifact_placeholder_diff"
+    "W7-20": "DONE_FINAL_AUDIT_WRITTEN_WAVE7_NOT_COMPLETE_REAL_TARGET_PENDING",
+    "wave7_local_gate": "DONE_135_tests_analyzer_web_linux_json_workflow_security_artifact_placeholder_diff",
+    "wave7_hosted_gate": "DONE_10c73e_CI_32349460553_SECURITY_32349460567_BUILD_MATRIX_32349460734_ARTIFACT_VERCEL_SOURCE_32349460620_SUCCESS",
+    "wave7_final_audit": "DONE_WAVE7_FINAL_REPORT_REAL_TARGET_PENDING"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -271,7 +273,9 @@
     "wave7_recovery": "docs/evidence/wave7-recovery.md",
     "wave7_subtitles": "docs/evidence/wave7-subtitles.md",
     "wave7_performance": "docs/evidence/wave7-performance.md",
-    "wave7_local_quality": "docs/evidence/wave7-local-quality.md"
+    "wave7_local_quality": "docs/evidence/wave7-local-quality.md",
+    "wave7_hosted_gate": "docs/evidence/github-actions/10c73e3.md",
+    "wave7_final_audit": "docs/evidence/wave7-final-audit.md_wave7_not_complete_real_target_pending"
   },
   "blockers": [
     {

@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave7_runtime_acquisition_real_provider_target_pending_local_135_gate_passed",
+  "updated_milestone": "wave7_10c73e3_hosted_green_final_audit_real_target_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -646,6 +646,16 @@
       "id": "wave7-local-quality",
       "path": "docs/evidence/wave7-local-quality.md;build/wave7-runtime/final-gate/",
       "status": "verified-135-tests-analyzer-web-linux-json-workflow-security-artifact-placeholder-diff"
+    },
+    {
+      "id": "wave7-hosted-final-gate",
+      "path": "docs/evidence/github-actions/10c73e3.md",
+      "status": "verified-final-wave7-checkpoint-ci-security-build-matrix-artifact-vercel-source-success-vercel-health-callback-skipped"
+    },
+    {
+      "id": "wave7-final-audit",
+      "path": "docs/evidence/wave7-final-audit.md",
+      "status": "final-wave7-audit-wave7-not-complete-real-target-pending"
     }
   ]
 }
