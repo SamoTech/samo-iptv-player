@@ -7,10 +7,17 @@ import 'package:samo_iptv_player/application/application.dart';
 import 'package:samo_iptv_player/core/failures.dart';
 import 'package:samo_iptv_player/domain/domain.dart';
 
-final class _ApplicationFakeAdapter implements IptvProviderAdapter {
+final class _ApplicationFakeAdapter
+    implements IptvProviderAdapter, ProviderInformationSource {
   _ApplicationFakeAdapter(ProviderConfiguration configuration)
     : provider = configuration.asProvider.copyWithForTest(
-        capabilities: const {ProviderCapability.liveTv, ProviderCapability.epg},
+        capabilities: const {
+          ProviderCapability.liveTv,
+          ProviderCapability.epg,
+          ProviderCapability.serverInfo,
+          ProviderCapability.accountInfo,
+          ProviderCapability.expiration,
+        },
       );
 
   @override
@@ -18,6 +25,21 @@ final class _ApplicationFakeAdapter implements IptvProviderAdapter {
 
   var logoutCount = 0;
   Future<ProviderHealth>? pendingHealth;
+
+  @override
+  final ServerInfo serverInfo = ServerInfo(
+    providerId: 'fake',
+    serverUrl: Uri.parse('https://fake.example.test'),
+    timezone: 'UTC',
+  );
+
+  @override
+  final AccountInfo accountInfo = AccountInfo(
+    providerId: 'fake',
+    status: 'Active',
+    expiresAt: DateTime.utc(2099),
+    expirationTimezone: 'UTC',
+  );
 
   @override
   Set<ProviderCapability> get capabilities => provider.capabilities;
@@ -294,6 +316,21 @@ void main() {
       expect(
         container.read(providerControllerProvider).activeProviderId,
         'one',
+      );
+      expect(
+        container.read(providerControllerProvider).serverInfo?.serverUrl?.host,
+        'fake.example.test',
+      );
+      expect(
+        container.read(providerControllerProvider).accountInfo?.accountStatus,
+        AccountStatus.active,
+      );
+      expect(
+        container
+            .read(providerControllerProvider)
+            .providerCapabilities
+            ?.expiration,
+        isTrue,
       );
       await controller.checkHealth('one');
       expect(

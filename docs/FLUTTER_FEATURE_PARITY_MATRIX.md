@@ -62,3 +62,13 @@ A row may move to `Verified` only when its Flutter implementation, tests, securi
 
 [1]: https://github.com/SamoTech/samotech-iptv-player "Existing implementation and evidence repository"
 [2]: https://docs.flutter.dev/platform-integration "Flutter platform integration documentation"
+
+## Wave 3 capability additions
+
+| Requirement | Flutter implementation | Current evidence status |
+|---|---|---|
+| Server/account/expiration dashboard | Typed Xtream models, application snapshot state, and data-driven dashboard card | Synthetic provider contract verified; authorized remote runtime pending |
+| Provider capability separation | Existing `ProviderCapabilities` extended with server/account/expiration/connection/archive/radio/timeshift getters | Deterministic model tests pass |
+| Media capability registry | `MediaCapabilityRegistry` classifies platform/provider/protocol/container/codec/backend/security tuples | Controlled Web HLS tuple verified; native/provider tuples not verified; Web direct MPEG-TS unsupported |
+| Codec metadata | `VideoCodecInfo` and `AudioCodecInfo` carry profile/level/bit depth/pixel format/decoder and audio metadata | Schema and deterministic tests pass; target decoder support remains evidence-gated |
+| Provider dashboard UI | `ProviderDashboardCard` renders typed state and `NOT_AVAILABLE` for missing fields | Analyzer/full test suite pass; browser/provider runtime persistence pending |

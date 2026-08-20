@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 
 import '../core/failures.dart';
-import '../domain/models.dart';
+import '../domain/domain.dart';
 import 'provider_architecture.dart';
 import 'runtime_dependencies.dart';
 import 'storage_contract.dart';
@@ -36,6 +36,9 @@ final class ProviderApplicationState {
     this.providers = const [],
     this.activeProviderId,
     this.capabilities = const {},
+    this.providerCapabilities,
+    this.serverInfo,
+    this.accountInfo,
     this.health,
     this.lastError,
   });
@@ -44,6 +47,9 @@ final class ProviderApplicationState {
   final List<Provider> providers;
   final String? activeProviderId;
   final Set<ProviderCapability> capabilities;
+  final ProviderCapabilities? providerCapabilities;
+  final ServerInfo? serverInfo;
+  final AccountInfo? accountInfo;
   final ProviderHealth? health;
   final AppFailure? lastError;
 
@@ -52,9 +58,13 @@ final class ProviderApplicationState {
     List<Provider>? providers,
     String? activeProviderId,
     Set<ProviderCapability>? capabilities,
+    ProviderCapabilities? providerCapabilities,
+    ServerInfo? serverInfo,
+    AccountInfo? accountInfo,
     ProviderHealth? health,
     AppFailure? lastError,
     bool clearActiveProvider = false,
+    bool clearProviderSnapshot = false,
     bool clearHealth = false,
     bool clearError = false,
   }) => ProviderApplicationState(
@@ -64,9 +74,26 @@ final class ProviderApplicationState {
         ? null
         : activeProviderId ?? this.activeProviderId,
     capabilities: capabilities ?? this.capabilities,
+    providerCapabilities: clearProviderSnapshot
+        ? null
+        : providerCapabilities ?? this.providerCapabilities,
+    serverInfo: clearProviderSnapshot ? null : serverInfo ?? this.serverInfo,
+    accountInfo: clearProviderSnapshot ? null : accountInfo ?? this.accountInfo,
     health: clearHealth ? null : health ?? this.health,
     lastError: clearError ? null : lastError ?? this.lastError,
   );
+}
+
+final class ProviderApplicationSnapshot {
+  const ProviderApplicationSnapshot({
+    required this.capabilities,
+    this.serverInfo,
+    this.accountInfo,
+  });
+
+  final ProviderCapabilities capabilities;
+  final ServerInfo? serverInfo;
+  final AccountInfo? accountInfo;
 }
 
 final class ProviderApplicationService {
@@ -287,6 +314,20 @@ final class ProviderApplicationService {
     return Set.unmodifiable(adapter.capabilities);
   }
 
+  ProviderApplicationSnapshot snapshot(String providerId) {
+    final adapter = _adapter(providerId);
+    final information = adapter is ProviderInformationSource
+        ? adapter as ProviderInformationSource
+        : null;
+    return ProviderApplicationSnapshot(
+      capabilities: ProviderCapabilities(
+        Set.unmodifiable(adapter.capabilities),
+      ),
+      serverInfo: information?.serverInfo,
+      accountInfo: information?.accountInfo,
+    );
+  }
+
   Future<ProviderHealth> checkProviderHealth(String providerId) async {
     final adapter = _adapter(providerId);
     final generation = _guard.capture(providerId);
@@ -351,15 +392,7 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
         factory: factory,
         credentials: credentials,
       );
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        providers: _service.providers,
-        activeProviderId: configuration.identity.value,
-        capabilities: _service.getProviderCapabilities(
-          configuration.identity.value,
-        ),
-        clearError: true,
-      );
+      _syncProviderState(configuration.identity.value);
     });
   }
 
@@ -376,74 +409,51 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
         factory: factory,
         credentials: credentials,
       );
-      final activeProviderId = _service.registry.activeProviderId;
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        providers: _service.providers,
-        activeProviderId: activeProviderId,
-        capabilities: activeProviderId == null
-            ? const {}
-            : _service.getProviderCapabilities(activeProviderId),
-        clearActiveProvider: activeProviderId == null,
-        clearError: true,
-      );
+      _syncProviderState(_service.registry.activeProviderId);
     });
   }
 
   Future<void> removeProvider(String providerId) async {
     await _run(() async {
       await _service.removeProvider(providerId);
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        providers: _service.providers,
-        capabilities: state.activeProviderId == providerId ? const {} : null,
-        clearActiveProvider: state.activeProviderId == providerId,
-        clearError: true,
-      );
+      final removedActive = state.activeProviderId == providerId;
+      if (removedActive) {
+        _syncProviderState(null);
+      } else {
+        state = state.copyWith(
+          phase: ProviderApplicationPhase.ready,
+          providers: _service.providers,
+          clearError: true,
+        );
+      }
     });
   }
 
   Future<void> switchProvider(String providerId) async {
     await _run(() async {
       await _service.switchProvider(providerId);
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        providers: _service.providers,
-        activeProviderId: providerId,
-        capabilities: _service.getProviderCapabilities(providerId),
-        clearError: true,
-      );
+      _syncProviderState(providerId);
     });
   }
 
   Future<void> deactivateProvider(String providerId) async {
     await _run(() async {
       await _service.deactivateProvider(providerId);
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        activeProviderId: state.activeProviderId == providerId
-            ? null
-            : state.activeProviderId,
-        capabilities: state.activeProviderId == providerId ? const {} : null,
-        clearError: true,
-      );
+      if (state.activeProviderId == providerId) {
+        _syncProviderState(null);
+      } else {
+        state = state.copyWith(
+          phase: ProviderApplicationPhase.ready,
+          clearError: true,
+        );
+      }
     });
   }
 
   Future<void> hydrateProviders({required ProviderFactory factory}) async {
     await _run(() async {
       await _service.hydrateProviders(factory: factory);
-      final activeProviderId = _service.registry.activeProviderId;
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        providers: _service.providers,
-        activeProviderId: activeProviderId,
-        capabilities: activeProviderId == null
-            ? const {}
-            : _service.getProviderCapabilities(activeProviderId),
-        clearActiveProvider: activeProviderId == null,
-        clearError: true,
-      );
+      _syncProviderState(_service.registry.activeProviderId);
     });
   }
 
@@ -453,28 +463,52 @@ class ProviderController extends riverpod.Notifier<ProviderApplicationState> {
   ) async {
     await _run(() async {
       await _service.refreshProviderSession(providerId, credentials);
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        health: null,
-        clearError: true,
-      );
+      _syncProviderState(providerId, clearHealth: true);
     });
   }
 
   Future<void> checkHealth(String providerId) async {
     await _run(() async {
       final health = await _service.checkProviderHealth(providerId);
-      state = state.copyWith(
-        phase: ProviderApplicationPhase.ready,
-        health: health,
-        clearError: true,
-      );
+      _syncProviderState(providerId, health: health);
     });
   }
 
   void loadCapabilities(String providerId) {
+    _syncProviderState(providerId, phase: state.phase);
+  }
+
+  void _syncProviderState(
+    String? providerId, {
+    ProviderApplicationPhase phase = ProviderApplicationPhase.ready,
+    ProviderHealth? health,
+    bool clearHealth = false,
+  }) {
+    if (providerId == null) {
+      state = state.copyWith(
+        phase: phase,
+        providers: _service.providers,
+        capabilities: const {},
+        clearActiveProvider: true,
+        clearProviderSnapshot: true,
+        health: health,
+        clearHealth: clearHealth,
+        clearError: true,
+      );
+      return;
+    }
+    final snapshot = _service.snapshot(providerId);
     state = state.copyWith(
-      capabilities: _service.getProviderCapabilities(providerId),
+      phase: phase,
+      providers: _service.providers,
+      activeProviderId: providerId,
+      capabilities: snapshot.capabilities.asSet,
+      providerCapabilities: snapshot.capabilities,
+      serverInfo: snapshot.serverInfo,
+      accountInfo: snapshot.accountInfo,
+      health: health,
+      clearHealth: clearHealth,
+      clearError: true,
     );
   }
 

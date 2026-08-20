@@ -9,6 +9,7 @@ import 'diagnostics_panel.dart';
 import 'player_screen.dart';
 import 'provider_manager_screen.dart';
 import 'provider_setup_dialog.dart';
+import 'provider_dashboard_card.dart';
 
 enum IptvDestination {
   liveTv,
@@ -67,6 +68,12 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
           favoritesState,
           historyState,
         );
+        final content = Column(
+          children: [
+            ProviderDashboardCard(state: providerState),
+            Expanded(child: body),
+          ],
+        );
         return Scaffold(
           appBar: AppBar(
             title: const Text('Samo IPTV Player'),
@@ -90,10 +97,10 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
                       destinations: _railDestinations,
                     ),
                     const VerticalDivider(width: 1),
-                    Expanded(child: body),
+                    Expanded(child: content),
                   ],
                 )
-              : body,
+              : content,
           bottomNavigationBar: wide
               ? null
               : NavigationBar(

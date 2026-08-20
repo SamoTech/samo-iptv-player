@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave2_media_control_plane_d8591b0_hosted_green_runtime_pending",
+  "updated_milestone": "wave3_full_media_capability_slice_local_green_runtime_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -431,6 +431,26 @@
       "id": "wave2-final-hosted-gate",
       "path": "github-actions-32327846704;32327846689;32327846691;96303778817;32327846701;32327968180;32328158669",
       "status": "verified-final-checkpoint-all-success"
+    },
+    {
+      "id": "wave3-official-research",
+      "path": "docs/evidence/wave3-official-research.md",
+      "status": "official-media_kit-hlsjs-flutter-ffmpeg-guidance-recorded"
+    },
+    {
+      "id": "wave3-full-media-player",
+      "path": "docs/evidence/wave3-full-media-player.md",
+      "status": "local-capability-slice-runtime-blockers-explicit"
+    },
+    {
+      "id": "wave3-capability-registry",
+      "path": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart",
+      "status": "deterministic-registry-and-codec-metadata-verified"
+    },
+    {
+      "id": "wave3-provider-dashboard",
+      "path": "lib/presentation/provider_dashboard_card.dart;lib/application/provider_application.dart",
+      "status": "typed-state-driven-not-available-safe-dashboard"
     }
   ]
 }

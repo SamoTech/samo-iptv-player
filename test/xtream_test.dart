@@ -59,12 +59,19 @@ void main() {
           'exp_date': '1798804800',
           'active_cons': '1',
           'max_connections': '2',
+          'is_trial': '1',
+          'created_at': '1790000000',
         },
         'server_info': {
           'server_name': 'Synthetic Portal',
+          'server_url': 'https://portal.example.test',
+          'hostname': 'portal.example.test',
           'version': '1.0',
           'timezone': 'UTC',
           'https_port': '443',
+          'time_now_ts': '1798804800',
+          'message': 'Synthetic server',
+          'capabilities': ['hls', 'epg'],
         },
       };
       transport.responses['get_live_categories'] = [
@@ -123,6 +130,14 @@ void main() {
       expect(adapter.accountInfo!.status, 'Active');
       expect(adapter.accountInfo!.maxConnections, 2);
       expect(adapter.serverInfo!.name, 'Synthetic Portal');
+      expect(adapter.accountInfo!.accountStatus, AccountStatus.active);
+      expect(adapter.accountInfo!.isTrial, isTrue);
+      expect(adapter.accountInfo!.expiration.status, SubscriptionStatus.active);
+      expect(adapter.serverInfo!.serverUrl?.host, 'portal.example.test');
+      expect(adapter.serverInfo!.hostname, 'portal.example.test');
+      expect(adapter.serverInfo!.httpsAvailable, isTrue);
+      expect(adapter.serverInfo!.serverTimestamp, isNotNull);
+      expect(adapter.serverInfo!.capabilities, contains('hls'));
       expect((await adapter.getCategories()).single.name, 'News');
       expect((await adapter.getLiveChannels()).single.stream!.id, 'live:10');
       expect((await adapter.getMovies()).single.rating, 8.5);
@@ -179,12 +194,19 @@ void main() {
           'exp_date': '1798804800',
           'active_cons': '1',
           'max_connections': '2',
+          'is_trial': '1',
+          'created_at': '1790000000',
         },
         'server_info': {
           'server_name': 'Synthetic Portal',
+          'server_url': 'https://portal.example.test',
+          'hostname': 'portal.example.test',
           'version': '1.0',
           'timezone': 'UTC',
           'https_port': '443',
+          'time_now_ts': '1798804800',
+          'message': 'Synthetic server',
+          'capabilities': ['hls', 'epg'],
         },
       };
       await adapter.authenticate(

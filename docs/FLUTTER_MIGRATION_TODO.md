@@ -211,3 +211,18 @@ The attached Wave 2 specification was converted into the dependency-ordered plan
 | W2.10 | Native target runtime, direct MPEG-TS decoded frame, target audio initialization, per-platform runtime matrix, performance, signing, release, and final hosted checkpoint | BLOCKED_EXTERNAL / PENDING | `docs/evidence/media-kit-runtime-capability.md`; `docs/evidence/protocol-platform-status.md`; `docs/WAVE2_EXECUTION_TODO.md` |
 
 Wave 2 evidence and machine-readable status are registered in `docs/evidence/wave2-media-control-plane.md`, `MIGRATION_STATUS.json`, `AI_TEAM_STATUS.json`, and `docs/evidence/EVIDENCE_MANIFEST.json`. `docs/FINAL_AUDIT_REPORT.md` remains untouched and reserved for the final milestone.
+
+## Wave 3 — Full media player capability slice (2026-08-20)
+
+| Wave 3 task | Scope | Status | Evidence |
+|---|---|---|---|
+| W3-01 | Read the complete authoritative Wave 3 specification and reconcile it with the Wave 2 final audit | DONE | `pasted_content.txt` lines 1–1659; `docs/WAVE2_FINAL_AUDIT_REPORT.md` |
+| W3-02 | Research official media_kit, hls.js, Flutter video, and FFmpeg guidance before implementation | DONE | `docs/evidence/wave3-official-research.md` |
+| W3-03 | Add typed server/account/expiration models and Xtream field mapping with explicit unavailable values | DONE at synthetic contract level | `lib/domain/xtream_models.dart`, `lib/infrastructure/xtream.dart`, `test/xtream_test.dart` |
+| W3-04 | Propagate typed provider information through application state and add a data-driven server dashboard | DONE at application/UI contract level | `lib/application/provider_application.dart`, `lib/presentation/provider_dashboard_card.dart`, `test/provider_application_test.dart` |
+| W3-05 | Add separate provider/media capability models and codec metadata schemas | DONE at model/contract level | `lib/application/provider_architecture.dart`, `lib/application/media_capability_registry.dart`, `lib/domain/media_metadata.dart` |
+| W3-06 | Integrate the platform/protocol/container/codec/backend evidence registry into backend selection | DONE at deterministic contract level | `lib/application/playback_capabilities.dart`, `test/wave3_capability_registry_test.dart` |
+| W3-07 | Run local quality, deterministic tests, Web release, and actual artifact validation | DONE locally | 127 tests, analyzer, Web release, workflow/JSON/placeholder/diff checks, Web ZIP SHA256 manifest |
+| W3-08 | Verify authorized provider-to-demux/codec/decode/audio chains on at least one target | BLOCKED_EXTERNAL | Requires authorized/synthetic target fixtures and runtime/device evidence; no decoder or proxy workaround is allowed |
+| W3-09 | Complete independent six-platform runtime/performance/signing/release matrices | BLOCKED_EXTERNAL | Requires platform runners/devices, performance profiling, signing, and release environments |
+| W3-10 | Commit/push this implementation checkpoint, wait for all required hosted workflows, repair failures, and record exact IDs | PENDING | Final checkpoint policy: wait only on the final implementation push |

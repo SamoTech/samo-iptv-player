@@ -31,6 +31,12 @@ enum ProviderCapability {
   timeshift,
   search,
   categories,
+  serverInfo,
+  accountInfo,
+  expiration,
+  multipleConnections,
+  archive,
+  radio,
 }
 
 final class Provider {
@@ -428,9 +434,9 @@ enum StreamType { live, vod, unknown }
 
 enum StreamContainer { hls, mpegTs, mp4, fmp4, mkv, flv, webm, unknown }
 
-enum VideoCodec { h264, h265, vp8, vp9, av1, unknown }
+enum VideoCodec { h264, h265, mpeg2, mpeg4, vp8, vp9, av1, unknown }
 
-enum AudioCodec { aac, mp3, opus, ac3, eac3, unknown }
+enum AudioCodec { aac, heaac, mp3, ac3, eac3, opus, vorbis, mp2, pcm, unknown }
 
 enum StreamSecurityClassification {
   public,

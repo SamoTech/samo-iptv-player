@@ -48,3 +48,16 @@ The following matrix separates target availability from playback verification. T
 | Linux | NOT_VERIFIED | PARTIAL transport only | NOT_VERIFIED | NOT_VERIFIED | NOT_VERIFIED | NOT_VERIFIED | Local native toolchain blocked by missing clang/CMake/Ninja/GTK; Web build is separate | Linux device enumerated, but native app runtime not executed | Release status not verified |
 
 `NOT_VERIFIED` means no decoded-frame evidence exists for the exact platform/protocol row. The direct MPEG-TS Linux `PARTIAL` entry refers only to the localhost fixture’s HTTP 200, `video/mp2t`, and ffprobe/container evidence; it is not application decode evidence.
+
+## Wave 3 capability-registry addendum
+
+`MediaCapabilityRegistry` is now the explicit evidence layer between protocol-aware resolution and backend selection. It separates provider capabilities from media capabilities and records codec/container/backend/platform/security inputs. The registry’s deterministic rows are:
+
+| Tuple | Registry result | Meaning |
+|---|---|---|
+| Web + HLS + HLS container + H.264/AAC + WebHls + local fixture | VERIFIED | Bounded to the existing 19 decoded-frame Web HLS evidence |
+| Web + MPEG-TS + no backend | UNSUPPORTED | No browser MPEG-TS backend; no proxy or conversion |
+| Android/native + HLS + media_kit + H.264/AAC | NOT_VERIFIED | Candidate backend without target decoded-frame/audio evidence |
+| Native target + other codec/container | NOT_VERIFIED or BLOCKED_EXTERNAL | Requires target runtime, decoder, and licensing/build evidence |
+
+The full Wave 3 matrix, server/account/expiration status, codec schemas, and blockers are recorded in `docs/evidence/wave3-full-media-player.md`.

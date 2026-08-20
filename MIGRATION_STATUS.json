@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "in_progress_wave2_media_control_plane_runtime_device_release_pending",
-  "last_verified_milestone": "wave2_media_control_plane_d8591b0_hosted_green_119_tests_web_release_passed_runtime_device_release_pending",
+  "status": "in_progress_wave3_full_media_capability_slice_runtime_device_release_pending",
+  "last_verified_milestone": "wave3_capability_slice_local_green_127_tests_web_release_artifact_validation_runtime_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -25,19 +25,19 @@
     "flutter_project_bootstrap": "complete_scaffold_verified_web",
     "domain": "complete_initial_slice",
     "provider_contract": "wave1_verified_connection_manager_lifecycle_generation_cancellation_serialization; provider_ui_runtime_pending",
-    "provider_application": "wave1_verified_activation_deactivation_replace_remove_refresh_health_and_stale_guards; remote_provider_runtime_pending",
+    "provider_application": "wave3_typed_server_account_expiration_snapshot_dashboard_contract_verified_authorized_provider_runtime_pending",
     "catalog_application": "wave1_verified_provider_scoped_catalogue_cache_refresh_invalidate_search_filter_category_pagination_lazy_load_and_stale_guard; presentation_runtime_pending",
     "m3u": "wave1_verified_utf8_bom_and_tvg_country_language_radio_catchup_catchup_source_tvg_url_normalization; hls_runtime_pending",
     "m3u8_hls": "in_progress_structured_master_media_parser_tests",
-    "xtream": "wave1_verified_typed_adapter_account_server_epg_vod_info_simple_data_table_and_resolution_contracts; authorized_runtime_pending",
+    "xtream": "wave3_typed_server_account_expiration_connection_capability_mapping_synthetic_contract_verified_authorized_runtime_pending",
     "mag_stalker": "in_progress_evidence_bounded_adapter_lab_tests",
     "epg_xmltv": "wave1_verified_provider_independent_epg_service_xmltv_xtream_m3u_tvg_url_cache_mapping_current_next_and_stale_refresh_contracts",
     "persistence": "in_progress_drift_2_34_3_real_sqlite_and_web_assets_verified; wave1_provider_scoped_control_plane_boundary_verified_native_web_runtime_matrix_pending",
     "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
     "safe_logging": "verified_redaction_canaries",
-    "playback": "wave2_verified_single_playback_session_lifecycle_owner_generation_safe_zap_buffering_bounded_recovery_backend_neutral_tracks_mute_and_launch_boundary; controlled_webhls_verified_native_hls_mpegts_audio_device_performance_release_pending",
+    "playback": "wave2_session_and_webhls_preserved_wave3_media_registry_codec_metadata_and_backend_selection_evidence_attached_native_hls_mpegts_audio_device_performance_release_pending",
     "platform_playback": "wave2_contracts_verified_webhls_controlled_fixture_19_frames_preserved; native_targets_audio_device_runtime_and_direct_web_mpegts_blocked_external",
-    "responsive_ui": "in_progress_responsive_material3_shell_provider_manager_catalogue_details_library_favorites_history_categories_epg_context_player_surface_and_lifecycle_web_verified_native_pending",
+    "responsive_ui": "wave3_typed_provider_server_account_expiration_dashboard_added_application_state_driven_authorized_provider_persistence_runtime_pending",
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
     "ci_cd": "verified_d8591b0_flutter_ci_32327846704_security_32327846689_build_matrix_32327846691_artifact_validation_96303778817_vercel_32327846701_callbacks_32327968180_32328158669_success",
@@ -45,14 +45,15 @@
     "web_deployment": "vercel_selected_native_git_integration_project_ready_http_assets_headers_spa_health_pass_browser_shell_diagnostics_boundary_verified; dfefcd1_mag_boundary_ready_warning_verified; supported_provider_persistence_and_final_vercel_runtime_regression_pending; cloudflare_historical_superseded",
     "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_parser_boundary_and_application_webhls_controlled_fixture_19_frames; production_hls_and_native_runtime_unverified",
     "safe_diagnostics": "verified_settings_panel_hls_classifier_sanitized_map_timestamp_platform_version_commit_and_refresh_boundary",
-    "protocol_aware_playback": "wave2_session_lifecycle_and_backend_neutral_track_buffer_recovery_contracts_verified; production_provider_hls_native_and_mpegts_runtime_pending"
+    "protocol_aware_playback": "wave2_session_lifecycle_and_backend_neutral_track_buffer_recovery_contracts_verified; production_provider_hls_native_and_mpegts_runtime_pending",
+    "media_capability_registry": "wave3_documented_verified_not_verified_unsupported_blocked_external_platform_protocol_container_codec_backend_registry_deterministic_tests_passed"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_119_tests_wave2_session_tracks_buffer_recovery_launch_boundary",
-    "provider_application_tests": "passed_provider_lifecycle_connection_manager_activation_replacement_removal_cancellation_serialization_and_stale_result_tests",
+    "flutter_tests": "passed_127_tests_wave3_expiration_codec_registry_provider_snapshot_and_wave2_contracts",
+    "provider_application_tests": "passed_wave3_typed_server_account_expiration_snapshot_propagation",
     "catalog_application_tests": "passed_provider_scoped_catalogue_load_refresh_cache_search_filter_category_pagination_lazy_load_and_stale_result_tests",
     "epg_application_tests": "passed_epg_application_and_provider_independent_epg_service_xmltv_xtream_m3u_cache_current_next_and_invalidation_tests",
     "hls_tests": "passed_parser_discovery_mime_transport_header_safe_diagnostic_classifier_and_controlled_webhls_runtime_contracts; production_and_native_decode_pending",
@@ -63,10 +64,10 @@
     "security_logging_canaries": "passed",
     "playback_state_tests": "passed_wave2_session_lifecycle_buffer_recovery_generation_track_mute_and_live_history_tests",
     "media_kit_adapter": "analyzer_clean_media_kit_track_inventory_selection_mapping_added; controlled_webhls_preserved_native_target_runtime_pending",
-    "web_release_build": "passed_flutter_build_web_release_with_sqlite_wasm_drift_worker_headers_redirects_and_vendored_hls_assets",
+    "web_release_build": "passed_wave3_flutter_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
-    "platform_builds": "hosted_d8591b0_flutter_ci_security_build_matrix_all_platform_jobs_artifact_validation_and_vercel_validation_success; runtime_device_release_signing_pending",
-    "protocol_aware_tests": "passed_provider_media_separation_web_unsupported_native_unverified_credential_redaction_health_diagnostics",
+    "platform_builds": "hosted_wave2_green_wave3_hosted_checkpoint_pending_runtime_device_release_signing_pending",
+    "protocol_aware_tests": "passed_wave3_media_capability_result_attached_to_backend_selection",
     "mpegts_fixture": "passed_ffprobe_h264_aac_local_video_mp2t_transport_and_smart_import_provider_integration; Web_direct_mpegts_no_decoded_frame_native_target_pending"
   },
   "security": {
@@ -198,7 +199,11 @@
     "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
     "wave2_session_tests": "test/wave2_playback_session_test.dart_119_full_tests_passed",
     "wave2_implementation_commit": "395885b62eb5916e8b81ba2b60b07754b2cafddd",
-    "wave2_final_hosted_gate": "d8591b0_flutter_ci_32327846704_security_32327846689_build_matrix_32327846691_artifact_96303778817_vercel_32327846701_32327968180_32328158669_all_success"
+    "wave2_final_hosted_gate": "d8591b0_flutter_ci_32327846704_security_32327846689_build_matrix_32327846691_artifact_96303778817_vercel_32327846701_32327968180_32328158669_all_success",
+    "wave3_full_media_player": "docs/evidence/wave3-full-media-player.md",
+    "wave3_official_research": "docs/evidence/wave3-official-research.md",
+    "wave3_local_quality": "127_tests_analyzer_web_release_json_workflow_placeholder_diff_and_actual_web_zip_artifact_manifest_passed",
+    "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart"
   },
   "blockers": [
     {
@@ -272,6 +277,14 @@
       "evidence": "Current sandbox has no Android SDK, iOS/macOS/Windows runner, and incomplete Linux native dependencies; only a Linux device is enumerated.",
       "required_action": "Use the correct target runner/device and record build, runtime, decoded frame, and release statuses separately.",
       "automatable_after_prerequisite": true
+    },
+    {
+      "id": "WAVE3_RUNTIME_CLOSURE",
+      "severity": "playback_runtime_verification_blocker",
+      "evidence": "Wave 3 capability contracts and the controlled Web HLS evidence are present, but authorized provider/native target decoded-frame, audio, subtitle, performance, device, signing, and release evidence is not available in the current boundary.",
+      "required_action": "Use authorized or synthetic controlled fixtures on each target runner and record server/account/catalogue/stream/demux/codec/decode/audio/control/disposal evidence separately.",
+      "automatable_after_prerequisite": true,
+      "status": "known"
     }
   ]
 }

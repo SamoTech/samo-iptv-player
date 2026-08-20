@@ -47,3 +47,9 @@ The controller now exposes `StreamHealthState` and `PlaybackDiagnostic` with pro
 The controlled direct MPEG-TS fixture passed FFmpeg/ffprobe and localhost `video/mp2t` transport checks, and Smart Import/provider resolution loaded it into the application. The Web application produced no decoded frame for direct MPEG-TS; after backend-dispatch correction, direct Web MPEG-TS selects no backend rather than entering the HLS engine. The controlled HLS fixture produced 19 application decoded frames at 320×180 through WebHlsPlaybackEngine. The Web shell and release bundle passed; native target rows remain separate and `NOT_VERIFIED` unless a target-specific decoded-frame observation exists.
 
 See `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`, `docs/evidence/protocol-fixtures.md`, `docs/evidence/protocol-platform-status.md`, and `build/protocol-static-boundary-scan.txt` for the current evidence boundary.
+
+## Wave 3 media capability registry addendum
+
+Backend selection now carries a `MediaCapabilityResult` from `MediaCapabilityRegistry` in addition to the established `PlaybackCapabilities` decision. The registry uses explicit `documented`, `verified`, `notVerified`, `unsupported`, and `blockedExternal` outcomes and accepts platform, provider type, stream protocol, container, codec, backend, and security classification. It never treats a URL suffix as codec evidence.
+
+The registry returns `verified` only for the existing controlled Web HLS tuple with known H.264/AAC metadata and local-fixture security classification. Native media_kit remains the documented candidate for native targets but returns `notVerified` until target decoded-frame and audio evidence exists. Direct Web MPEG-TS remains `unsupported` because no browser backend is selected; no proxy or HLS conversion was introduced. See `docs/evidence/wave3-full-media-player.md` and `docs/evidence/wave3-official-research.md`.

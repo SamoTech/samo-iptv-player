@@ -32,6 +32,21 @@ final class ProviderCapabilities {
   bool contains(ProviderCapability capability) => values.contains(capability);
 
   Set<ProviderCapability> get asSet => values;
+
+  bool get liveTv => contains(ProviderCapability.liveTv);
+  bool get vod => contains(ProviderCapability.movies);
+  bool get series => contains(ProviderCapability.series);
+  bool get epg => contains(ProviderCapability.epg);
+  bool get catchup => contains(ProviderCapability.catchup);
+  bool get timeshift => contains(ProviderCapability.timeshift);
+  bool get search => contains(ProviderCapability.search);
+  bool get serverInfo => contains(ProviderCapability.serverInfo);
+  bool get accountInfo => contains(ProviderCapability.accountInfo);
+  bool get expiration => contains(ProviderCapability.expiration);
+  bool get multipleConnections =>
+      contains(ProviderCapability.multipleConnections);
+  bool get archive => contains(ProviderCapability.archive);
+  bool get radio => contains(ProviderCapability.radio);
 }
 
 final class ProviderConfiguration {

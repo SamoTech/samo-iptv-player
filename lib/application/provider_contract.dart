@@ -1,5 +1,10 @@
 import '../core/failures.dart';
-import '../domain/models.dart';
+import '../domain/domain.dart';
+
+abstract interface class ProviderInformationSource {
+  ServerInfo? get serverInfo;
+  AccountInfo? get accountInfo;
+}
 
 abstract interface class IptvProviderAdapter {
   Provider get provider;

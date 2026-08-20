@@ -2,9 +2,9 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "wave2_media_control_plane_hosted_green_runtime_device_release_pending",
-  "current_milestone": "wave2_media_control_plane_d8591b0_hosted_green",
-  "current_task": "native_hls_mpegts_audio_platform_runtime_performance_and_release_evidence",
+  "status": "wave3_full_media_capability_slice_local_green_hosted_pending_runtime_device_release_pending",
+  "current_milestone": "wave3_full_media_player_capability_slice",
+  "current_task": "wave3_runtime_closure_native_hls_mpegts_audio_subtitle_platform_performance_and_release_evidence",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -97,7 +97,9 @@
     "wave1_hosted_gate": "d1664b5_flutter_ci_32293709969_security_32293709988_build_matrix_32293709947_all_platform_jobs_artifact_validation_96203969797_vercel_32293710014_dispatch_32293995561_success",
     "task15_playback_decision": "wave2_verified_single_playback_session_lifecycle_generation_safe_zap_buffering_bounded_recovery_tracks_mute_and_launch_boundary; target_runtime_pending",
     "wave2_media_control_plane": "DONE_d8591b0_local_119_tests_analyzer_web_release_hosted_ci_security_build_matrix_artifact_and_vercel_success",
-    "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_authorized_provider_fixtures_signing_release"
+    "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_authorized_provider_fixtures_signing_release",
+    "wave3_full_media_player_capability_slice": "DONE_local_127_tests_typed_server_account_expiration_dashboard_codec_metadata_media_registry_backend_selection",
+    "wave3_runtime_closure": "BLOCKED_EXTERNAL_authorized_target_fixtures_native_decoded_frames_audio_subtitles_performance_device_signing_release"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -143,7 +145,11 @@
     "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
     "wave2_local_quality": "119_tests_analyzer_clean_focused_session_tests_passed",
     "wave2_implementation_commit": "395885b62eb5916e8b81ba2b60b07754b2cafddd",
-    "wave2_final_hosted_gate": "d8591b0_32327846704_32327846689_32327846691_96303778817_32327846701_32327968180_32328158669_all_success"
+    "wave2_final_hosted_gate": "d8591b0_32327846704_32327846689_32327846691_96303778817_32327846701_32327968180_32328158669_all_success",
+    "wave3_full_media_player": "docs/evidence/wave3-full-media-player.md",
+    "wave3_official_research": "docs/evidence/wave3-official-research.md",
+    "wave3_local_quality": "127_tests_analyzer_web_release_actual_web_zip_artifact_manifest_workflow_json_placeholder_diff_passed",
+    "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart"
   },
   "blockers": [
     {
@@ -187,6 +193,12 @@
       "status": "known",
       "reason": "No authorized controlled HLS fixture has produced a decoded frame in Web or native runtime evidence; parser metadata tests and Web MP4 are separate evidence.",
       "continuation": "Complete fixture generation and stage-by-stage Web/native HLS runtime acceptance without treating buffering or HTTP 200 as success."
+    },
+    {
+      "id": "WAVE3_RUNTIME_CLOSURE",
+      "status": "known",
+      "reason": "No authorized provider or target runner is available for full server-to-decoder-to-audio evidence; no native media dependency or proxy workaround is permitted.",
+      "continuation": "Use controlled authorized/synthetic fixtures on target runners and keep build/runtime/device/release statuses separate."
     }
   ]
 }

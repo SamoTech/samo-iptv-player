@@ -1,4 +1,5 @@
 import '../domain/models.dart';
+import 'media_capability_registry.dart';
 
 /// Target platform used for capability resolution. It is explicit so tests do
 /// not infer native support from the host running the test suite.
@@ -68,12 +69,14 @@ final class PlaybackBackendSelection {
     required this.capabilities,
     required this.reason,
     this.evidence,
+    this.mediaCapability,
   });
 
   final ResolvedStream stream;
   final PlaybackCapabilities capabilities;
   final String reason;
   final String? evidence;
+  final MediaCapabilityResult? mediaCapability;
 
   PlaybackCapabilityStatus get status => capabilities.status;
   PlaybackBackend get backend => capabilities.backend;
@@ -186,9 +189,11 @@ abstract interface class PlaybackBackendSelector {
 final class PlaybackBackendResolver implements PlaybackBackendSelector {
   const PlaybackBackendResolver({
     this.capabilityResolver = const PlaybackCapabilityResolver(),
+    this.mediaCapabilityRegistry = const MediaCapabilityRegistry(),
   });
 
   final PlaybackCapabilityResolver capabilityResolver;
+  final MediaCapabilityRegistry mediaCapabilityRegistry;
 
   @override
   PlaybackBackendSelection select(
@@ -201,6 +206,11 @@ final class PlaybackBackendResolver implements PlaybackBackendSelector {
     required PlaybackPlatform platform,
   }) {
     final capabilities = capabilityResolver.resolve(stream, platform: platform);
+    final mediaCapability = mediaCapabilityRegistry.classifyResolvedStream(
+      stream,
+      platform: platform,
+      backend: capabilities.backend,
+    );
     final reason = switch (capabilities.status) {
       PlaybackCapabilityStatus.verified =>
         capabilities.backend == PlaybackBackend.webHls
@@ -228,6 +238,7 @@ final class PlaybackBackendResolver implements PlaybackBackendSelector {
       capabilities: capabilities,
       reason: reason,
       evidence: _evidenceFor(capabilities),
+      mediaCapability: mediaCapability,
     );
   }
 

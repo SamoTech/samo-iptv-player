@@ -231,7 +231,8 @@ final class XtreamTranslator {
   }
 }
 
-final class XtreamAdapter implements IptvProviderAdapter {
+final class XtreamAdapter
+    implements IptvProviderAdapter, ProviderInformationSource {
   XtreamAdapter({
     required this.provider,
     required this.transport,
@@ -245,7 +246,9 @@ final class XtreamAdapter implements IptvProviderAdapter {
   final XtreamTranslator translator;
   ProviderCredentials? _credentials;
   ProviderSession? _session;
+  @override
   AccountInfo? accountInfo;
+  @override
   ServerInfo? serverInfo;
 
   @override
@@ -256,6 +259,10 @@ final class XtreamAdapter implements IptvProviderAdapter {
     ProviderCapability.epg,
     ProviderCapability.search,
     ProviderCapability.categories,
+    ProviderCapability.serverInfo,
+    ProviderCapability.accountInfo,
+    ProviderCapability.expiration,
+    ProviderCapability.multipleConnections,
   };
 
   XtreamRequestBuilder get _builder {
@@ -294,28 +301,45 @@ final class XtreamAdapter implements IptvProviderAdapter {
       _credentials = null;
       throw const ProviderAuthenticationFailure();
     }
+    final rawAccountStatus =
+        _text(userInfo['status'] ?? response['status']) ?? 'unknown';
+    final serverTimezone = _text(server['timezone']);
     accountInfo = AccountInfo(
       providerId: provider.id,
-      status:
-          userInfo['status']?.toString() ??
-          response['status']?.toString() ??
-          'unknown',
+      status: rawAccountStatus,
       expiresAt: _unixTimestamp(userInfo['exp_date']),
-      activeConnections: int.tryParse(
-        userInfo['active_cons']?.toString() ?? '',
-      ),
-      maxConnections: int.tryParse(
-        userInfo['max_connections']?.toString() ?? '',
-      ),
+      expirationTimezone: serverTimezone,
+      isTrial: _boolish(userInfo['is_trial'] ?? userInfo['trial']) ?? false,
+      createdAt: _unixTimestamp(userInfo['created_at'] ?? userInfo['created']),
+      activeConnections: _positiveInt(userInfo['active_cons']),
+      maxConnections: _positiveInt(userInfo['max_connections']),
     );
+    final httpsPort = _positiveInt(server['https_port']);
     serverInfo = ServerInfo(
       providerId: provider.id,
-      name: server['server_name']?.toString(),
-      version: server['version']?.toString(),
-      timezone: server['timezone']?.toString(),
-      protocol: server['https_port']?.toString() == null
-          ? 'http'
-          : 'http/https',
+      serverUrl: _optionalHttpUrl(
+        server['url'] ?? server['server_url'] ?? response['server_url'],
+      ),
+      hostname: _text(
+        server['host'] ?? server['hostname'] ?? server['server_host'],
+      ),
+      port: _positiveInt(
+        server['port'] ?? server['http_port'] ?? server['https_port'],
+      ),
+      name: _text(server['server_name']),
+      version: _text(server['version']),
+      timezone: serverTimezone,
+      serverTimestamp: _unixTimestamp(
+        server['time_now_ts'] ?? server['timestamp'] ?? server['time_now'],
+      ),
+      message: _text(server['message'] ?? response['message']),
+      status: _text(server['status'] ?? response['status']),
+      protocol: httpsPort == null ? 'http' : 'http/https',
+      httpsAvailable: httpsPort != null || _boolish(server['https']) == true,
+      allowedConnections: _positiveInt(userInfo['max_connections']),
+      activeConnections: _positiveInt(userInfo['active_cons']),
+      maxConnections: _positiveInt(userInfo['max_connections']),
+      capabilities: _stringSet(server['capabilities']),
     );
     _session = ProviderSession(
       providerId: provider.id,
@@ -551,6 +575,61 @@ final class XtreamAdapter implements IptvProviderAdapter {
     return seconds == null || seconds <= 0
         ? null
         : DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
+  }
+
+  String? _text(Object? value) {
+    final text = value?.toString().trim();
+    return text == null || text.isEmpty ? null : text;
+  }
+
+  Uri? _optionalHttpUrl(Object? value) {
+    final uri = Uri.tryParse(_text(value) ?? '');
+    if (uri == null ||
+        uri.host.isEmpty ||
+        (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return null;
+    }
+    return uri;
+  }
+
+  int? _positiveInt(Object? raw) {
+    final value = int.tryParse(raw?.toString() ?? '');
+    return value == null || value <= 0 ? null : value;
+  }
+
+  bool? _boolish(Object? raw) {
+    if (raw is bool) return raw;
+    switch (raw?.toString().trim().toLowerCase()) {
+      case '1':
+      case 'true':
+      case 'yes':
+        return true;
+      case '0':
+      case 'false':
+      case 'no':
+        return false;
+      default:
+        return null;
+    }
+  }
+
+  Set<String> _stringSet(Object? raw) {
+    if (raw is Iterable) {
+      return Set.unmodifiable(
+        raw
+            .map((value) => value.toString().trim())
+            .where((value) => value.isNotEmpty),
+      );
+    }
+    if (raw is Map) {
+      return Set.unmodifiable(
+        raw.entries
+            .where((entry) => _boolish(entry.value) != false)
+            .map((entry) => entry.key.toString().trim())
+            .where((value) => value.isNotEmpty),
+      );
+    }
+    return const {};
   }
 
   Future<Object?> _request(Uri endpoint) async {

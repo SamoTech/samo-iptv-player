@@ -20,3 +20,4 @@ export 'playback_diagnostics.dart';
 export 'playback_runtime.dart';
 export 'playback_tracks.dart';
 export 'playback_launch_service.dart';
+export 'media_capability_registry.dart';
