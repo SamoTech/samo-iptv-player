@@ -188,6 +188,6 @@ The Wave 1 control-plane milestone is complete at the implementation and hosted 
 | W1.6 | Provider-independent EPG service for Xtream, XMLTV, and M3U tvg-url sources, with current/next, cache, mapping, invalidation, and stale refresh protection | DONE | `lib/application/epg_application.dart`; `test/epg_service_wave1_test.dart` |
 | W1.7 | Catch-up/timeshift capability and archive request contracts with explicit unsupported/not-verified behavior | DONE | `lib/application/catchup_contract.dart`; deterministic validation tests |
 | W1.8 | Nullable stream URL and placeholder removal; unresolved catalogue streams rejected before resolution/playback | DONE | `lib/domain/models.dart`, resolver/playback guards, production placeholder scan |
-| W1.9 | Local quality gate and final hosted gate | DONE | `docs/evidence/wave1-control-plane.md`; 112 tests; final workflows green |
+| W1.9 | Local quality gate and final hosted gate | DONE | `docs/evidence/wave1-control-plane.md`; 112 tests; final formatter-repair checkpoint `b925c42` workflows green |
 
 **Wave 1 acceptance boundary:** control-plane implementation and deterministic tests are green. No claim is made for authorized remote provider compatibility, native decoded-frame runtime, device smoke, browser credentialed persistence input, signing/notarization, or public production release. The final one-file audit remains reserved for the final migration milestone.

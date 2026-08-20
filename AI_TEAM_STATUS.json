@@ -3,7 +3,7 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
   "status": "wave1_control_plane_closed_hosted_green_runtime_device_release_pending",
-  "current_milestone": "wave1_control_plane_closed_d1664b5_112_tests_hosted_green",
+  "current_milestone": "wave1_control_plane_closed_b925c42_hosted_green",
   "current_task": "next_native_media_runtime_and_device_evidence_after_wave1_control_plane_closure",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -131,7 +131,8 @@
     "protocol_web_smoke": "build/protocol-web-browser-smoke.md",
     "wave1_control_plane": "docs/evidence/wave1-control-plane.md",
     "wave1_local_quality": "112_tests_analyzer_web_release_json_and_diff_passed",
-    "wave1_hosted_gate": "github_actions_32293709969_32293709988_32293709947_32293710014_32293995561_success"
+    "wave1_hosted_gate": "b925c42_github_actions_32323919185_32323919147_32323919149_32323919218_success_artifact_validation_96292256054",
+    "wave1_formatter_repair": "fb4e3ef_failed_formatting_b925c42_repaired_and_green"
   },
   "blockers": [
     {

@@ -2,8 +2,9 @@
 
 **Project:** SamoTech IPTV Player  
 **Baseline commit:** `3dc423c`  
-**Final Wave 1 commit:** `d1664b5c7a890659406dcfd1aad33a1f039d3807`  
-**Date:** 2026-08-19  
+**Implementation commit:** `d1664b5c7a890659406dcfd1aad33a1f039d3807`
+**Final documentation/format-repair checkpoint:** `b925c42ed558495974df64ce74d63488fbed57ab`
+**Date:** 2026-08-20
 **Status:** **Implemented and locally verified; final hosted code/build/security gates green. Runtime, device, release-signing, and authorized-provider limitations remain explicit.**
 
 ## Objective
@@ -88,7 +89,7 @@ The implementation preserves the no-proxy boundary: no arbitrary IPTV proxy, cre
 
 ## Final hosted verification
 
-Only the final Wave 1 push was waited on and inspected, as required. The final SHA was `d1664b5c7a890659406dcfd1aad33a1f039d3807`.
+The implementation checkpoint `d1664b5c` was verified first. A later documentation checkpoint `fb4e3ef` failed only at hosted Dart formatting because the sandbox reset restored four Dart files with noncanonical formatting. The formatter-only repair checkpoint `b925c42ed558495974df64ce74d63488fbed57ab` was then pushed and is the final hosted checkpoint waited on and inspected.
 
 | Workflow or job | ID | Result |
 |---|---:|---|
@@ -103,6 +104,21 @@ Only the final Wave 1 push was waited on and inspected, as required. The final S
 | Validate hosted artifacts and checksums | `96203969797` | SUCCESS |
 | Vercel Flutter Web validation and health (push) | [32293710014](https://github.com/SamoTech/samo-iptv-player/actions/runs/32293710014) | SUCCESS; deployment verification job skipped |
 | Vercel deployment verification (repository dispatch) | [32293995561](https://github.com/SamoTech/samo-iptv-player/actions/runs/32293995561) | SUCCESS; verification job `96200993938` SUCCESS |
+
+The final formatter-repair checkpoint produced the following terminal hosted results:
+
+| Final checkpoint workflow or job | ID | Result |
+|---|---:|---|
+| Flutter CI | [32323919185](https://github.com/SamoTech/samo-iptv-player/actions/runs/32323919185) | SUCCESS; formatting, analyzer, tests, generated-code, dependency, and secret checks |
+| Security | [32323919147](https://github.com/SamoTech/samo-iptv-player/actions/runs/32323919147) | SUCCESS |
+| Build Matrix | [32323919149](https://github.com/SamoTech/samo-iptv-player/actions/runs/32323919149) | SUCCESS |
+| Android/Web release builds | `96291241658` | SUCCESS |
+| Linux release build | `96291241560` | SUCCESS |
+| Windows release build | `96291241692` | SUCCESS |
+| macOS release build | `96291241678` | SUCCESS |
+| iOS unsigned validation build | `96291241700` | SUCCESS |
+| Validate hosted artifacts and checksums | `96292256054` | SUCCESS |
+| Vercel Flutter Web validation and health | [32323919218](https://github.com/SamoTech/samo-iptv-player/actions/runs/32323919218) | SUCCESS; source validation passed and actual-deployment check was skipped |
 
 Hosted build success verifies compilation and artifact integrity. It does not promote the public Vercel deployment to a production release, and it does not establish native decoded-frame playback, device smoke, secure-storage runtime canaries, universal HLS, or authorized production provider compatibility.
 
