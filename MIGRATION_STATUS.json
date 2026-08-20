@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "wave3_capability_slice_hosted_green_runtime_device_release_pending",
-  "last_verified_milestone": "wave3_4426f9c_hosted_green_127_tests_web_release_runtime_device_release_pending",
+  "status": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
+  "last_verified_milestone": "wave4_linux_native_mp4_33_mpegts_39_hls_44_130_tests_local_gate",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -10,8 +10,8 @@
     "ios": "scaffolded_unverified_requires_macos_runner",
     "windows": "scaffolded_unverified_requires_windows_runner",
     "macos": "scaffolded_unverified_requires_macos_runner",
-    "linux": "build_verified_on_eb86386_runtime_device_release_unverified_linux_workflow_hardening_hosted_green",
-    "web": "release_bundle_drift_assets_headers_local_http_health_and_vercel_build_script_verified_controlled_hls_webhls_19_frames_direct_mpegts_not_verified_vercel_mag_boundary_ready_supported_provider_persistence_pending",
+    "linux": "native_build_and_video_runtime_verified_mp4_33_mpegts_39_hls_44_320x180_audio_device_unavailable",
+    "web": "controlled_webhls_19_frames_preserved_vercel_ready_static_and_shell_health_pass_direct_mpegts_unsupported",
     "android_tv": "deferred_pending_focus_and_platform_feasibility"
   },
   "features": {
@@ -25,7 +25,7 @@
     "flutter_project_bootstrap": "complete_scaffold_verified_web",
     "domain": "complete_initial_slice",
     "provider_contract": "wave1_verified_connection_manager_lifecycle_generation_cancellation_serialization; provider_ui_runtime_pending",
-    "provider_application": "wave3_typed_server_account_expiration_snapshot_dashboard_contract_verified_authorized_provider_runtime_pending",
+    "provider_application": "wave3_typed_server_account_expiration_username_snapshot_dashboard_wave4_diagnostics_observation_authorized_runtime_pending",
     "catalog_application": "wave1_verified_provider_scoped_catalogue_cache_refresh_invalidate_search_filter_category_pagination_lazy_load_and_stale_guard; presentation_runtime_pending",
     "m3u": "wave1_verified_utf8_bom_and_tvg_country_language_radio_catchup_catchup_source_tvg_url_normalization; hls_runtime_pending",
     "m3u8_hls": "in_progress_structured_master_media_parser_tests",
@@ -35,9 +35,9 @@
     "persistence": "in_progress_drift_2_34_3_real_sqlite_and_web_assets_verified; wave1_provider_scoped_control_plane_boundary_verified_native_web_runtime_matrix_pending",
     "secure_credentials": "in_progress_flutter_secure_storage_11_0_0_adapter_injected_canaries",
     "safe_logging": "verified_redaction_canaries",
-    "playback": "wave2_session_and_webhls_preserved_wave3_media_registry_codec_metadata_and_backend_selection_evidence_attached_native_hls_mpegts_audio_device_performance_release_pending",
-    "platform_playback": "wave2_contracts_verified_webhls_controlled_fixture_19_frames_preserved; native_targets_audio_device_runtime_and_direct_web_mpegts_blocked_external",
-    "responsive_ui": "wave3_typed_provider_server_account_expiration_dashboard_added_application_state_driven_authorized_provider_persistence_runtime_pending",
+    "playback": "wave4_media_kit_libmpv_linux_video_verified_mp4_33_mpegts_39_hls_44_first_frame_controls_buffer_disposal_audio_subtitle_gpu_performance_targets_pending",
+    "platform_playback": "linux_fixture_video_runtime_verified_bounded_other_native_targets_audio_subtitles_gpu_performance_device_release_pending_webhls_19_frames_preserved",
+    "responsive_ui": "wave4_dynamic_runtime_diagnostics_server_account_expiration_media_protocol_container_backend_codec_resolution_fps_tracks_buffer_frames_recovery_error_platform",
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
     "ci_cd": "verified_d8591b0_flutter_ci_32327846704_security_32327846689_build_matrix_32327846691_artifact_validation_96303778817_vercel_32327846701_callbacks_32327968180_32328158669_success",
@@ -52,7 +52,7 @@
     "phase_baseline": "passed_30_tests",
     "flutter_format": "passed",
     "flutter_analyze": "passed_no_issues",
-    "flutter_tests": "passed_127_tests_wave3_capability_expiration_codec_registry_provider_snapshot_and_wave2_contracts",
+    "flutter_tests": "passed_130_tests_wave4_runtime_observability_first_frame_account_username_wave3_capability_expiration_codec_registry_provider_snapshot_and_wave2_contracts",
     "provider_application_tests": "passed_wave3_typed_server_account_expiration_snapshot_propagation",
     "catalog_application_tests": "passed_provider_scoped_catalogue_load_refresh_cache_search_filter_category_pagination_lazy_load_and_stale_result_tests",
     "epg_application_tests": "passed_epg_application_and_provider_independent_epg_service_xmltv_xtream_m3u_cache_current_next_and_invalidation_tests",
@@ -62,13 +62,13 @@
     "drift_database_tests": "passed_real_sqlite_in_memory",
     "secure_storage_tests": "passed_injected_key_value_canary",
     "security_logging_canaries": "passed",
-    "playback_state_tests": "passed_wave2_session_lifecycle_buffer_recovery_generation_track_mute_and_live_history_tests",
-    "media_kit_adapter": "analyzer_clean_media_kit_track_inventory_selection_mapping_added; controlled_webhls_preserved_native_target_runtime_pending",
-    "web_release_build": "passed_wave3_flutter_build_web_release",
+    "playback_state_tests": "passed_wave4_first_frame_timestamp_propagation_wave2_session_lifecycle_buffer_recovery_generation_track_mute_and_live_history",
+    "media_kit_adapter": "linux_native_rendered_surface_probe_passed_mp4_33_mpegts_39_hls_44_frames_320x180_controls_buffer_disposal_audio_device_unavailable",
+    "web_release_build": "passed_wave4_flutter_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
-    "platform_builds": "wave3_4426f9c_hosted_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_all_platform_jobs_artifact_validation_and_vercel_32330681629_32330870778_success_runtime_device_release_signing_pending",
+    "platform_builds": "wave4_local_linux_release_build_and_wave3_hosted_six_target_artifacts_success_runtime_device_release_signing_pending",
     "protocol_aware_tests": "passed_wave3_media_capability_result_attached_to_backend_selection",
-    "mpegts_fixture": "passed_ffprobe_h264_aac_local_video_mp2t_transport_and_smart_import_provider_integration; Web_direct_mpegts_no_decoded_frame_native_target_pending"
+    "mpegts_fixture": "linux_native_media_kit_decoded_39_frames_320x180_controls_buffer_disposal_passed_audio_device_unavailable"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -204,7 +204,14 @@
     "wave3_official_research": "docs/evidence/wave3-official-research.md",
     "wave3_local_quality": "127_tests_analyzer_web_release_json_workflow_placeholder_diff_and_actual_web_zip_artifact_manifest_passed",
     "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart",
-    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
+    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success",
+    "wave4_runtime_environment": "docs/evidence/wave4-runtime-environment.md",
+    "wave4_official_research": "docs/evidence/wave4-official-research.md",
+    "wave4_media_engine_matrix": "docs/evidence/wave4-media-engine-capability-matrix.md",
+    "wave4_native_runtime": "docs/evidence/wave4-native-runtime.md",
+    "wave4_native_raw_runtime": "docs/evidence/runtime/wave4-native-mp4-probe.json_docs/evidence/runtime/wave4-native-mpegts-probe.json_docs/evidence/runtime/wave4-native-hls-probe.json",
+    "wave4_observability_test": "test/wave4_runtime_observability_test.dart",
+    "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_protected_report_checks_passed"
   },
   "blockers": [
     {
@@ -284,6 +291,38 @@
       "severity": "playback_runtime_verification_blocker",
       "evidence": "Wave 3 capability contracts and the controlled Web HLS evidence are present, but authorized provider/native target decoded-frame, audio, subtitle, performance, device, signing, and release evidence is not available in the current boundary.",
       "required_action": "Use authorized or synthetic controlled fixtures on each target runner and record server/account/catalogue/stream/demux/codec/decode/audio/control/disposal evidence separately.",
+      "automatable_after_prerequisite": true,
+      "status": "known"
+    },
+    {
+      "id": "WAVE4_AUDIO_DEVICE",
+      "severity": "native_runtime_audio_blocker",
+      "evidence": "Linux native MP4, MPEG-TS, and HLS probes report Could not open/initialize audio device -> no sound; audioInitialized remained False.",
+      "required_action": "Run the same application path on an authorized target with a working audio device or approved observable virtual sink.",
+      "automatable_after_prerequisite": true,
+      "status": "known"
+    },
+    {
+      "id": "WAVE4_TARGET_RUNTIME_MATRIX",
+      "severity": "platform_device_release_blocker",
+      "evidence": "Only Linux is locally available; Android SDK/emulator, iOS/macOS/Windows targets, Chrome, signing, and release environments are unavailable.",
+      "required_action": "Use target-specific runners/devices and record build, runtime, device, audio, subtitle, performance, signing, and release status separately.",
+      "automatable_after_prerequisite": true,
+      "status": "known"
+    },
+    {
+      "id": "WAVE4_AUTHORIZED_PROVIDER_CHAIN",
+      "severity": "provider_runtime_blocker",
+      "evidence": "Control-plane and bounded iptv-org list/transport probes pass, but no authorized provider account or sanctioned provider-to-decoder fixture is available.",
+      "required_action": "Run Live/VOD/Series/EPG/catch-up/history through an authorized or approved synthetic provider fixture without logging credentials.",
+      "automatable_after_prerequisite": false,
+      "status": "known"
+    },
+    {
+      "id": "WAVE4_SUBTITLE_GPU_PERFORMANCE",
+      "severity": "runtime_acceptance_blocker",
+      "evidence": "No subtitle rendered-output fixture, usable GPU acceleration evidence, or approved profile-mode performance runner is available.",
+      "required_action": "Capture subtitle rendering, hardware acceleration, startup-to-first-frame, buffering/recovery, CPU/memory/GPU, and power evidence on target environments.",
       "automatable_after_prerequisite": true,
       "status": "known"
     }

@@ -566,6 +566,7 @@ final class _IptvShellScreenState extends ConsumerState<IptvShellScreen> {
         catalogState: catalogState,
         favoritesState: favoritesState,
         historyState: historyState,
+        playbackState: ref.watch(playbackDiagnosticsProvider),
         onRetry: () => setState(() {}),
       ),
       Card(

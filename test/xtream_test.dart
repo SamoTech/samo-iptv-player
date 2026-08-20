@@ -55,6 +55,7 @@ void main() {
       transport.responses['auth'] = {
         'user_info': {
           'auth': 1,
+          'username': 'fixture-user',
           'status': 'Active',
           'exp_date': '1798804800',
           'active_cons': '1',
@@ -128,6 +129,7 @@ void main() {
         const ProviderCredentials(username: 'user', password: 'pass'),
       );
       expect(adapter.accountInfo!.status, 'Active');
+      expect(adapter.accountInfo!.username, 'fixture-user');
       expect(adapter.accountInfo!.maxConnections, 2);
       expect(adapter.serverInfo!.name, 'Synthetic Portal');
       expect(adapter.accountInfo!.accountStatus, AccountStatus.active);
@@ -190,6 +192,7 @@ void main() {
       transport.responses['auth'] = {
         'user_info': {
           'auth': 1,
+          'username': 'fixture-user',
           'status': 'Active',
           'exp_date': '1798804800',
           'active_cons': '1',
@@ -213,6 +216,7 @@ void main() {
         const ProviderCredentials(username: 'user', password: 'pass'),
       );
       expect(adapter.accountInfo!.status, 'Active');
+      expect(adapter.accountInfo!.username, 'fixture-user');
       expect(adapter.accountInfo!.maxConnections, 2);
       expect(adapter.serverInfo!.name, 'Synthetic Portal');
       transport.shouldTimeout = true;

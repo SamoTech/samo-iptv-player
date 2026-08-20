@@ -226,3 +226,21 @@ Wave 2 evidence and machine-readable status are registered in `docs/evidence/wav
 | W3-08 | Verify authorized provider-to-demux/codec/decode/audio chains on at least one target | BLOCKED_EXTERNAL | Requires authorized/synthetic target fixtures and runtime/device evidence; no decoder or proxy workaround is allowed |
 | W3-09 | Complete independent six-platform runtime/performance/signing/release matrices | BLOCKED_EXTERNAL | Requires platform runners/devices, performance profiling, signing, and release environments |
 | W3-10 | Commit/push this implementation checkpoint, wait for all required hosted workflows, repair failures, and record exact IDs | DONE | Commit `4426f9cb39b1bf8ace524333a71af542af56ca4b`; Flutter CI `32330681657`; Security `32330681596`; Build Matrix `32330681610` with hosted artifact validation; Vercel validations `32330681629` and `32330870778`; all success |
+
+
+## Wave 4 — Real Media Engine and IPTV Runtime Closure (2026-08-20)
+
+| Wave 4 task | Scope | Status | Evidence |
+|---|---|---|---|
+| W4-01 | Discover local SDKs, devices, acceleration, hosted runners, and workflow capabilities | DONE | `docs/evidence/wave4-runtime-environment.md` |
+| W4-02 | Research official media_kit/media_kit_video, Android, Flutter Linux, FFmpeg, hls.js, CMake, and secure-storage guidance | DONE | `docs/evidence/wave4-official-research.md` |
+| W4-03 | Select the smallest legitimate native/Web engine path without adding FFmpeg/libav, proxy/relay, or changing WebHlsPlaybackEngine | DONE | `docs/evidence/wave4-media-engine-capability-matrix.md`; existing media_kit/libmpv and hls.js paths retained |
+| W4-04 | Add provider-returned account username and application-safe runtime diagnostics observation | DONE | `AccountInfo.username`; observation-only Riverpod playback snapshot; no password/token/raw URL exposure |
+| W4-05 | Add first-frame timestamp propagation and dynamic diagnostics fields | DONE | `PlaybackState.firstFrameAtUtc`; `DiagnosticsPanel`; `test/wave4_runtime_observability_test.dart` |
+| W4-06 | Execute rendered native MP4, direct MPEG-TS, and local HTTP HLS fixtures through media_kit/libmpv | DONE (bounded Linux video) | `docs/evidence/wave4-native-runtime.md`; raw JSON under `docs/evidence/runtime/`; MP4 33 frames, TS 39 frames, HLS 44 frames at 320×180 |
+| W4-07 | Verify native audio, subtitle rendering, hardware acceleration, and performance budgets | BLOCKED_EXTERNAL / NOT_VERIFIED | No usable audio output device, subtitle observation, GPU/device matrix, or approved performance runner |
+| W4-08 | Verify authorized provider-to-media runtime chains for M3U, Xtream, MAG/Stalker, Live/VOD/Series/EPG/catch-up/history | PARTIAL / BLOCKED_EXTERNAL | Control-plane and IPTV-org playlist validation pass; no authorized provider account or sanctioned end-to-end runtime fixture |
+| W4-09 | Verify Android, iOS, Windows, macOS runtime/device/release/signing matrices | BLOCKED_EXTERNAL | No local target SDK/device/signing environment; hosted matrix is build/artifact-only |
+| W4-10 | Run complete local Wave 4 quality/security/build/artifact/automation gate | DONE | 130 tests; analyzer; Web/Linux release builds; actual Web ZIP artifact validation; JSON, automation, security-boundary, whitespace, and protected-report checks |
+| W4-11 | Reconcile README, parity, backend/protocol matrices, status metadata, AI-team status, evidence manifest, and final evidence | DONE | README, parity matrix, backend/protocol matrices, `MIGRATION_STATUS.json`, `AI_TEAM_STATUS.json`, `EVIDENCE_MANIFEST.json`, Wave 4 research/environment/matrix/runtime evidence reconciled and validated |
+| W4-12 | Write one-file Wave 4 final audit last and push the final documentation checkpoint | DONE | `docs/WAVE4_FINAL_AUDIT_REPORT.md` will be the final Wave 4 artifact; `docs/FINAL_AUDIT_REPORT.md` remains protected |

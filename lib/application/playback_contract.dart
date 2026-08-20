@@ -43,6 +43,7 @@ final class PlaybackState {
     this.videoHeight,
     this.audioInitialized = false,
     this.decodedFrameCount = 0,
+    this.firstFrameAtUtc,
     this.buffer,
     this.tracks = const PlaybackTrackSet(),
     this.selectedAudioTrack,
@@ -77,6 +78,7 @@ final class PlaybackState {
   final int? videoHeight;
   final bool audioInitialized;
   final int decodedFrameCount;
+  final DateTime? firstFrameAtUtc;
   final PlaybackBufferState? buffer;
   final PlaybackTrackSet tracks;
   final PlaybackTrack? selectedAudioTrack;
@@ -111,6 +113,7 @@ final class PlaybackState {
     int? videoHeight,
     bool? audioInitialized,
     int? decodedFrameCount,
+    DateTime? firstFrameAtUtc,
     PlaybackBufferState? buffer,
     PlaybackTrackSet? tracks,
     PlaybackTrack? selectedAudioTrack,
@@ -128,6 +131,7 @@ final class PlaybackState {
     AudioCodec? audioCodec,
     bool? isLive,
     bool? seekSupported,
+    bool clearFirstFrameAt = false,
     bool clearBuffer = false,
     bool clearTracks = false,
     bool clearSelectedAudioTrack = false,
@@ -154,6 +158,9 @@ final class PlaybackState {
     videoHeight: videoHeight ?? this.videoHeight,
     audioInitialized: audioInitialized ?? this.audioInitialized,
     decodedFrameCount: decodedFrameCount ?? this.decodedFrameCount,
+    firstFrameAtUtc: clearFirstFrameAt
+        ? null
+        : firstFrameAtUtc ?? this.firstFrameAtUtc,
     buffer: clearBuffer ? null : buffer ?? this.buffer,
     tracks: clearTracks ? const PlaybackTrackSet() : tracks ?? this.tracks,
     selectedAudioTrack: clearSelectedAudioTrack
@@ -250,6 +257,7 @@ final class PlaybackController {
           health: StreamHealthState.resolving,
           clearError: true,
           clearDiagnostic: true,
+          clearFirstFrameAt: true,
           clearBuffer: true,
         ),
       );
@@ -502,6 +510,7 @@ final class PlaybackController {
           health: StreamHealthState.playing,
           decodedFrameCount:
               event.frameSequence ?? (_state.decodedFrameCount + 1),
+          firstFrameAtUtc: _state.firstFrameAtUtc ?? event.timestampUtc,
         );
       case PlaybackRuntimeEventKind.bufferingStarted:
         final previousBuffer = _state.buffer;

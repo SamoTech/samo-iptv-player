@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 
 import 'storage_contract.dart';
+import 'playback_contract.dart';
 import 'provider_architecture.dart';
 import 'provider_contract.dart';
 import '../core/failures.dart';
@@ -18,6 +19,21 @@ final sessionStoreProvider = riverpod.Provider<SessionStore>(
 final providerFactoryProvider = riverpod.Provider<ProviderFactory>(
   (ref) => const UnconfiguredProviderFactory(),
 );
+
+/// Last sanitized playback snapshot for diagnostics UI.
+/// The PlaybackSession remains the sole lifecycle owner; this is observation only.
+final playbackDiagnosticsProvider =
+    riverpod.NotifierProvider<PlaybackDiagnosticsNotifier, PlaybackState?>(
+      PlaybackDiagnosticsNotifier.new,
+    );
+
+final class PlaybackDiagnosticsNotifier
+    extends riverpod.Notifier<PlaybackState?> {
+  @override
+  PlaybackState? build() => null;
+
+  void publish(PlaybackState value) => state = value;
+}
 
 final class UnconfiguredProviderFactory implements ProviderFactory {
   const UnconfiguredProviderFactory();

@@ -53,3 +53,19 @@ See `docs/evidence/PLAYBACK_PROTOCOL_MATRIX.md`, `docs/evidence/protocol-fixture
 Backend selection now carries a `MediaCapabilityResult` from `MediaCapabilityRegistry` in addition to the established `PlaybackCapabilities` decision. The registry uses explicit `documented`, `verified`, `notVerified`, `unsupported`, and `blockedExternal` outcomes and accepts platform, provider type, stream protocol, container, codec, backend, and security classification. It never treats a URL suffix as codec evidence.
 
 The registry returns `verified` only for the existing controlled Web HLS tuple with known H.264/AAC metadata and local-fixture security classification. Native media_kit remains the documented candidate for native targets but returns `notVerified` until target decoded-frame and audio evidence exists. Direct Web MPEG-TS remains `unsupported` because no browser backend is selected; no proxy or HLS conversion was introduced. See `docs/evidence/wave3-full-media-player.md` and `docs/evidence/wave3-official-research.md`.
+
+
+## Wave 4 native runtime addendum
+
+Wave 4 did not add FFmpeg/libav or a second native backend. The existing media_kit/libmpv path was made runnable on the available Linux environment by installing the official Flutter/Linux, Libsecret, and libmpv prerequisites and staging the CMake install into a workspace-local `DESTDIR`. The rendered production-style `VideoController`/`Video` surface then produced bounded H.264 video evidence for synthetic MP4, direct MPEG-TS, and local HTTP HLS fixtures.
+
+| Backend/path | Evidence | Decision |
+|---|---|---|
+| Native media_kit/libmpv on Linux | MP4 33 frames, MPEG-TS 39 frames, HLS 44 frames at 320×180; controls, buffering observations, and disposal passed | Retain as the native candidate; video status is bounded `RUNTIME_VERIFIED` on Linux fixtures |
+| Native audio | libmpv reported `Could not open/initialize audio device -> no sound`; no audio initialization event | Keep `NOT_VERIFIED/BLOCKED_EXTERNAL`; do not claim audio support |
+| Native subtitles/GPU/performance | No approved fixture/device/measurement evidence | Keep `NOT_VERIFIED/BLOCKED_EXTERNAL` |
+| Web HLS | Existing hls.js 1.7.0/MSE controlled fixture remains 19 decoded frames at 320×180 | Preserve existing WebHlsPlaybackEngine; no modification in Wave 4 |
+| FFmpeg/libav second backend | No proven media_kit gap after Linux video runtime was enabled; licensing/ABI/provenance plan would be required | Not added |
+| Web MPEG-TS / RTSP / RTMP / RTP/UDP / SRT | No legitimate browser backend selected | Preserve explicit unsupported capability outcome; no proxy/relay |
+
+The complete runtime record is [`docs/evidence/wave4-native-runtime.md`](evidence/wave4-native-runtime.md), and the tuple-level status is [`docs/evidence/wave4-media-engine-capability-matrix.md`](evidence/wave4-media-engine-capability-matrix.md).

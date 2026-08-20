@@ -72,3 +72,19 @@ A row may move to `Verified` only when its Flutter implementation, tests, securi
 | Media capability registry | `MediaCapabilityRegistry` classifies platform/provider/protocol/container/codec/backend/security tuples | Controlled Web HLS tuple verified; native/provider tuples not verified; Web direct MPEG-TS unsupported |
 | Codec metadata | `VideoCodecInfo` and `AudioCodecInfo` carry profile/level/bit depth/pixel format/decoder and audio metadata | Schema and deterministic tests pass; target decoder support remains evidence-gated |
 | Provider dashboard UI | `ProviderDashboardCard` renders typed state and `NOT_AVAILABLE` for missing fields | Analyzer/full test suite pass; browser/provider runtime persistence pending |
+
+
+## Wave 4 real-media runtime addendum
+
+Wave 4 produced bounded native Linux video evidence through the existing media_kit/libmpv backend and rendered media_kit_video surface. The exact fixture rows are recorded in [`docs/evidence/wave4-native-runtime.md`](evidence/wave4-native-runtime.md) and [`docs/evidence/wave4-media-engine-capability-matrix.md`](evidence/wave4-media-engine-capability-matrix.md).
+
+| Capability | Linux fixture status | Other target status | Product claim boundary |
+|---|---|---|---|
+| H.264 video in MP4 | RUNTIME_VERIFIED: 33 decoded frames, 320×180 | NOT_VERIFIED | Bounded to synthetic local Linux fixture |
+| H.264 video in direct MPEG-TS | RUNTIME_VERIFIED: 39 decoded frames, 320×180 | NOT_VERIFIED; Web remains UNSUPPORTED | Direct TS remains distinct from HLS; no proxy/transcode |
+| H.264 video in local HTTP HLS | RUNTIME_VERIFIED: 44 decoded frames, 320×180 | Web separately VERIFIED only for the existing 19-frame hls.js fixture; other native targets NOT_VERIFIED | No universal HLS claim |
+| AAC output initialization | BLOCKED_EXTERNAL: no usable audio output device | NOT_VERIFIED | No audio success claim |
+| Subtitle rendering | NOT_VERIFIED | NOT_VERIFIED | Requires subtitle fixture and observed rendered output |
+| Hardware acceleration | NOT_VERIFIED | NOT_VERIFIED | Requires target GPU/runtime evidence |
+| Provider-authenticated Live/VOD/Series playback | BLOCKED_EXTERNAL | BLOCKED_EXTERNAL | No authorized provider runtime evidence |
+| Performance, signing, release | BLOCKED_EXTERNAL | BLOCKED_EXTERNAL | Build/artifact status is kept separate from runtime/device/release status |

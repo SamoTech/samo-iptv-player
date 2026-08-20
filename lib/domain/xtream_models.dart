@@ -69,6 +69,7 @@ final class AccountInfo {
   AccountInfo({
     required this.providerId,
     required this.status,
+    this.username,
     this.expiresAt,
     this.activeConnections,
     this.maxConnections,
@@ -87,6 +88,7 @@ final class AccountInfo {
            );
 
   final String providerId;
+  final String? username;
 
   /// Retained as the provider's raw status for compatibility and diagnostics.
   final String status;

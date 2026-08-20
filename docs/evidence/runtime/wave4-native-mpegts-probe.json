@@ -1,0 +1,270 @@
+{
+  "sourceBasename": "synthetic-h264-aac.ts",
+  "startedAtUtc": "2026-08-20T04:39:08.273351Z",
+  "openCompleted": true,
+  "playCompleted": true,
+  "pauseCompleted": true,
+  "resumeCompleted": true,
+  "seekCompleted": true,
+  "stopCompleted": true,
+  "disposed": true,
+  "decodedFrameCount": 39,
+  "audioInitialized": false,
+  "bufferingEvents": [
+    "ended",
+    "started",
+    "ended"
+  ],
+  "errors": [
+    "player:Could not open codec.",
+    "player:Could not open/initialize audio device -> no sound."
+  ],
+  "trackSnapshots": [
+    {
+      "video": [
+        {
+          "id": "auto",
+          "codec": null,
+          "width": null,
+          "height": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "width": null,
+          "height": null
+        }
+      ],
+      "audio": [
+        {
+          "id": "auto",
+          "codec": null,
+          "channels": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "channels": null
+        }
+      ],
+      "subtitle": [
+        {
+          "id": "auto",
+          "codec": null,
+          "language": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "language": null
+        }
+      ]
+    },
+    {
+      "video": [
+        {
+          "id": "auto",
+          "codec": null,
+          "width": null,
+          "height": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "width": null,
+          "height": null
+        },
+        {
+          "id": "1",
+          "codec": "h264",
+          "width": 320,
+          "height": 180
+        }
+      ],
+      "audio": [
+        {
+          "id": "auto",
+          "codec": null,
+          "channels": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "channels": null
+        },
+        {
+          "id": "1",
+          "codec": "aac",
+          "channels": 1
+        }
+      ],
+      "subtitle": [
+        {
+          "id": "auto",
+          "codec": null,
+          "language": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "language": null
+        }
+      ]
+    },
+    {
+      "video": [
+        {
+          "id": "auto",
+          "codec": null,
+          "width": null,
+          "height": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "width": null,
+          "height": null
+        }
+      ],
+      "audio": [
+        {
+          "id": "auto",
+          "codec": null,
+          "channels": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "channels": null
+        }
+      ],
+      "subtitle": [
+        {
+          "id": "auto",
+          "codec": null,
+          "language": null
+        },
+        {
+          "id": "no",
+          "codec": null,
+          "language": null
+        }
+      ]
+    }
+  ],
+  "videoParameters": [
+    {
+      "width": null,
+      "height": null,
+      "rotate": null,
+      "aspect": null
+    },
+    {
+      "width": 320,
+      "height": 180,
+      "rotate": null,
+      "aspect": null
+    },
+    {
+      "width": 320,
+      "height": 180,
+      "rotate": 0,
+      "aspect": 1.7777777910232544
+    }
+  ],
+  "positionsMs": [
+    0,
+    88,
+    121,
+    188,
+    221,
+    254,
+    321,
+    354,
+    388,
+    421,
+    454,
+    521,
+    554,
+    621,
+    688,
+    721,
+    754,
+    788,
+    821,
+    888,
+    921,
+    1021,
+    1054,
+    1121,
+    1154,
+    1221,
+    1254,
+    1321,
+    1388,
+    1421,
+    1488,
+    1554,
+    1588,
+    1621,
+    1688,
+    1721,
+    1754,
+    1821,
+    1888,
+    1921,
+    1954,
+    2021,
+    2054,
+    2121,
+    2154,
+    2221,
+    2288,
+    2321,
+    2388,
+    2421,
+    2488,
+    2521,
+    2588,
+    2654,
+    2688,
+    2721,
+    2821,
+    2921,
+    3021,
+    3088,
+    3154,
+    3188,
+    3221,
+    3288,
+    3354,
+    3388,
+    3454,
+    3488,
+    3588,
+    3654,
+    3721,
+    1000,
+    1088,
+    1154,
+    1188,
+    1254,
+    1288,
+    1321,
+    1354,
+    1388,
+    1454,
+    1488,
+    1521,
+    1554,
+    1588,
+    1621,
+    1721,
+    1788,
+    1854,
+    0
+  ],
+  "finishedAtUtc": "2026-08-20T04:39:13.284862Z",
+  "firstFrameAtUtc": "2026-08-20T04:39:08.829918Z",
+  "firstAudioAtUtc": null
+}

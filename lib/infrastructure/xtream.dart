@@ -307,6 +307,7 @@ final class XtreamAdapter
     accountInfo = AccountInfo(
       providerId: provider.id,
       status: rawAccountStatus,
+      username: _text(userInfo['username']),
       expiresAt: _unixTimestamp(userInfo['exp_date']),
       expirationTimezone: serverTimezone,
       isTrial: _boolish(userInfo['is_trial'] ?? userInfo['trial']) ?? false,

@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave3_4426f9c_hosted_green_runtime_pending",
+  "updated_milestone": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -456,6 +456,36 @@
       "id": "wave3-final-hosted-gate",
       "path": "docs/evidence/wave3-full-media-player.md",
       "status": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
+    },
+    {
+      "id": "wave4-runtime-environment",
+      "path": "docs/evidence/wave4-runtime-environment.md",
+      "status": "verified-linux-toolchain-and-device-boundary"
+    },
+    {
+      "id": "wave4-official-research",
+      "path": "docs/evidence/wave4-official-research.md",
+      "status": "official-sources-recorded"
+    },
+    {
+      "id": "wave4-media-engine-capability-matrix",
+      "path": "docs/evidence/wave4-media-engine-capability-matrix.md",
+      "status": "bounded-platform-container-codec-matrix"
+    },
+    {
+      "id": "wave4-native-runtime",
+      "path": "docs/evidence/wave4-native-runtime.md",
+      "status": "linux-native-video-bounded-audio-blocked"
+    },
+    {
+      "id": "wave4-native-runtime-raw",
+      "path": "docs/evidence/runtime/",
+      "status": "raw-mp4-mpegts-hls-probe-and-fixture-json"
+    },
+    {
+      "id": "wave4-runtime-observability-test",
+      "path": "test/wave4_runtime_observability_test.dart",
+      "status": "deterministic-first-frame-account-and-safe-map-tests"
     }
   ]
 }

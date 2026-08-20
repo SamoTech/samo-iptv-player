@@ -2,9 +2,9 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "wave3_capability_slice_hosted_green_runtime_device_release_pending",
-  "current_milestone": "wave3_4426f9c_hosted_green",
-  "current_task": "wave3_runtime_closure_native_hls_mpegts_audio_subtitle_platform_performance_and_release_evidence",
+  "status": "wave4_linux_native_video_bounded_audio_platform_provider_release_pending",
+  "current_milestone": "wave4_linux_native_video_runtime_bounded_local_gate",
+  "current_task": "wave4_audio_subtitle_target_matrix_authorized_provider_performance_signing_release_and_final_audit",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -100,7 +100,17 @@
     "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_authorized_provider_fixtures_signing_release",
     "wave3_full_media_player_capability_slice": "DONE_local_127_tests_typed_server_account_expiration_dashboard_codec_metadata_media_registry_backend_selection",
     "wave3_runtime_closure": "BLOCKED_EXTERNAL_authorized_target_fixtures_native_decoded_frames_audio_subtitles_performance_device_signing_release",
-    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
+    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success",
+    "wave4_environment": "DONE_linux_toolchain_device_and_hosted_runner_capability_discovered",
+    "wave4_official_research": "DONE_media_kit_video_android_flutter_linux_ffmpeg_hlsjs_cmake_secure_storage_sources_recorded",
+    "wave4_diagnostics": "DONE_observation_only_snapshot_first_frame_timestamp_dynamic_sanitized_panel_and_tests",
+    "wave4_native_video_runtime": "DONE_BOUNDED_linux_mp4_33_mpegts_39_hls_44_frames_320x180_controls_buffer_disposal",
+    "wave4_audio": "BLOCKED_EXTERNAL_linux_audio_device_unavailable",
+    "wave4_subtitles_gpu_performance": "BLOCKED_EXTERNAL_fixture_target_gpu_profile_runner_unavailable",
+    "wave4_authorized_provider_chain": "PARTIAL_BLOCKED_EXTERNAL_control_plane_and_iptv_org_transport_only",
+    "wave4_platform_matrix": "BLOCKED_EXTERNAL_android_ios_windows_macos_devices_runners_signing_release_unavailable",
+    "wave4_local_gate": "DONE_130_tests_analyzer_web_linux_build_artifact_json_automation_security_boundary_whitespace_passed",
+    "wave4_final_audit": "PENDING_final_one_file_report_after_metadata_reconciliation_and_checkpoint"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -151,7 +161,14 @@
     "wave3_official_research": "docs/evidence/wave3-official-research.md",
     "wave3_local_quality": "127_tests_analyzer_web_release_actual_web_zip_artifact_manifest_workflow_json_placeholder_diff_passed",
     "wave3_media_capability_registry": "lib/application/media_capability_registry.dart;lib/domain/media_metadata.dart;test/wave3_capability_registry_test.dart",
-    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success"
+    "wave3_final_hosted_gate": "4426f9c_flutter_ci_32330681657_security_32330681596_build_matrix_32330681610_artifact_validation_success_vercel_32330681629_32330870778_success",
+    "wave4_runtime_environment": "docs/evidence/wave4-runtime-environment.md",
+    "wave4_official_research": "docs/evidence/wave4-official-research.md",
+    "wave4_media_engine_matrix": "docs/evidence/wave4-media-engine-capability-matrix.md",
+    "wave4_native_runtime": "docs/evidence/wave4-native-runtime.md",
+    "wave4_raw_runtime": "docs/evidence/runtime/",
+    "wave4_observability_test": "test/wave4_runtime_observability_test.dart",
+    "wave4_local_quality": "130_tests_analyzer_web_linux_release_actual_web_zip_artifact_json_automation_security_boundary_whitespace_passed"
   },
   "blockers": [
     {

@@ -33,6 +33,7 @@ final class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       widget.media,
       historySink: ref.read(libraryApplicationServiceProvider),
       onState: (state) {
+        ref.read(playbackDiagnosticsProvider.notifier).publish(state);
         if (!mounted) return;
         setState(() {
           _playbackState = state;
