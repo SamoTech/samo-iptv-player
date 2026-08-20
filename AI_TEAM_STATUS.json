@@ -3,7 +3,7 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy; preserve synthetic versus real-target boundaries.",
   "status": "wave5_linux_synthetic_xtream_native_control_plane_video_audio_params_real_target_pending",
-  "current_milestone": "wave5_local_linux_synthetic_xtream_native_40_frames_130_tests_quality_gate",
+  "current_milestone": "wave5_ef6284e_hosted_green_linux_synthetic_runtime_real_target_pending",
   "current_task": "wave5_real_target_android_audio_recovery_subtitles_performance_other_targets_final_hosted_gate",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -131,11 +131,13 @@
     "W5-17": "DONE_wave5_runtime_matrix",
     "W5-18": "BLOCKED_EXTERNAL_full_real_target_acceptance_not_met",
     "W5-19": "DONE_local_security_boundary_gate",
-    "W5-20": "DONE_LOCAL_HOSTED_FINAL_CHECKPOINT_PENDING",
+    "W5-20": "DONE_FINAL_TODO_CHECKPOINT_ef6284e_HOSTED_GREEN_CI_SECURITY_BUILD_MATRIX_ARTIFACT_VERCEL_SOURCE_VALIDATION",
     "W5-21": "DONE_PRE_AUDIT_metadata_and_documentation_reconciled",
     "wave5_environment": "DONE_linux_available_android_audio_chrome_other_target_blockers_recorded",
     "wave5_probe": "DONE_synthetic_xtream_native_linux_40_frames_audio_params_controls_buffering_disposal",
-    "wave5_local_gate": "DONE_130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff"
+    "wave5_local_gate": "DONE_130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff",
+    "wave5_hosted_gate": "DONE_ef6284e_CI_32345103445_SECURITY_32345103418_BUILD_MATRIX_32345103527_ARTIFACT_VERCEL_SOURCE_32345103451_SUCCESS",
+    "wave5_final_audit": "DONE_REPORT_WRITTEN_WAVE5_NOT_COMPLETE_REAL_TARGET_PENDING"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -197,7 +199,9 @@
     "wave5_runtime_closure": "docs/evidence/wave5-runtime-closure.md",
     "wave5_synthetic_xtream_native": "docs/evidence/runtime/wave5-synthetic-xtream-native.json",
     "wave5_runtime_matrix": "docs/evidence/wave5-runtime-matrix.md",
-    "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed"
+    "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed",
+    "wave5_hosted_gate": "docs/evidence/github-actions/ef6284e.md",
+    "wave5_final_audit": "docs/WAVE5_FINAL_AUDIT_REPORT.md_wave5_not_complete_real_target_pending"
   },
   "blockers": [
     {

@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "wave5_linux_synthetic_xtream_native_control_plane_video_audio_params_real_target_pending",
-  "last_verified_milestone": "wave5_local_linux_synthetic_xtream_native_40_frames_320x180_audio_params_130_tests_real_target_pending",
+  "last_verified_milestone": "wave5_ef6284e_hosted_green_ci_security_build_matrix_artifact_verification_linux_synthetic_runtime_real_target_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -66,11 +66,12 @@
     "media_kit_adapter": "wave5_linux_synthetic_xtream_mpegts_40_frames_320x180_audio_params_controls_buffering_disposal_passed_audio_device_unavailable",
     "web_release_build": "passed_wave4_flutter_build_web_release",
     "diff_check": "passed_task43_runtime_sample_playlist_deployment_hls_and_documentation_changes",
-    "platform_builds": "wave4_f63e104_flutter_ci_32334146882_security_32334146850_build_matrix_32334146926_all_platform_jobs_artifact_validation_96321448506_vercel_32334146930_32334340255_success_runtime_device_release_signing_pending",
+    "platform_builds": "wave5_ef6284e_flutter_ci_security_build_matrix_all_platform_jobs_artifact_validation_vercel_source_validation_success_runtime_device_release_signing_pending",
     "protocol_aware_tests": "passed_wave3_media_capability_result_attached_to_backend_selection",
     "mpegts_fixture": "linux_native_media_kit_decoded_39_frames_320x180_controls_buffer_disposal_passed_audio_device_unavailable",
     "wave5_probe": "passed_linux_release_synthetic_xtream_chain_native_media_kit_json_exit_clean",
-    "wave5_local_quality_gate": "passed_format_analyze_130_tests_web_linux_probe_json_automation_security_artifact_diff"
+    "wave5_local_quality_gate": "passed_format_analyze_130_tests_web_linux_probe_json_automation_security_artifact_diff",
+    "wave5_hosted_gate": "ef6284e_flutter_ci_32345103445_security_32345103418_build_matrix_32345103527_artifact_validation_vercel_source_32345103451_success_vercel_deployment_health_callback_skipped"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -220,7 +221,9 @@
     "wave5_runtime_closure": "docs/evidence/wave5-runtime-closure.md",
     "wave5_synthetic_xtream_native": "docs/evidence/runtime/wave5-synthetic-xtream-native.json",
     "wave5_runtime_matrix": "docs/evidence/wave5-runtime-matrix.md",
-    "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed"
+    "wave5_local_quality_gate": "130_tests_analyzer_web_linux_probe_json_automation_security_artifact_diff_passed",
+    "wave5_hosted_gate": "docs/evidence/github-actions/ef6284e.md",
+    "wave5_final_audit": "docs/WAVE5_FINAL_AUDIT_REPORT.md_wave5_not_complete_real_target_pending"
   },
   "blockers": [
     {
