@@ -1,0 +1,3 @@
+1d915856288d23aa900d5a77c43dd68d6bd0ffeab0f17af50028bb3de29fcdc4  /home/ubuntu/samo-iptv-player-wave8-git/build/phase9-local-artifacts/samo-iptv-player-android-release.apk
+bc131fff49c769bd087138d2edbf8e10bf2ad979bb0b24ebe23e343b0fd5762d  /home/ubuntu/samo-iptv-player-wave8-git/build/phase9-local-artifacts/samo-iptv-player-linux-x64.tar.gz
+24867f1a680cbdfb93e9cad2e87305426eab0172c2f1cf97fab7b47fe96f299a  /home/ubuntu/samo-iptv-player-wave8-git/build/phase9-local-artifacts/samo-iptv-player-web-release.tar.gz

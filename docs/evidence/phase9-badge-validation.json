@@ -1,0 +1,226 @@
+{
+  "badge_count": 11,
+  "checked_at": "2026-08-20T12:02:29.941236+00:00",
+  "destination_count": 13,
+  "destinations": [
+    {
+      "content_type": "image/svg+xml; charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-ci.yml/badge.svg?branch=main",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-ci.yml/badge.svg?branch=main"
+    },
+    {
+      "content_type": "image/svg+xml; charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/security.yml/badge.svg?branch=main",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/security.yml/badge.svg?branch=main"
+    },
+    {
+      "content_type": "text/html; charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://github.com/SamoTech/samo-iptv-player/releases",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://github.com/SamoTech/samo-iptv-player/releases"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/badge/Dart-3.13.0-0175C2?logo=dart&logoColor=white",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/badge/Dart-3.13.0-0175C2?logo=dart&logoColor=white"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/badge/Flutter-3.47.0-02569B?logo=flutter&logoColor=white",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/badge/Flutter-3.47.0-02569B?logo=flutter&logoColor=white"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/github/downloads/SamoTech/samo-iptv-player/total?label=release%20downloads",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/downloads/SamoTech/samo-iptv-player/total?label=release%20downloads"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/github/forks/SamoTech/samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/forks/SamoTech/samo-iptv-player"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/github/issues/SamoTech/samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/issues/SamoTech/samo-iptv-player"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/github/stars/SamoTech/samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/stars/SamoTech/samo-iptv-player"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/github/v/release/SamoTech/samo-iptv-player?display_name=tag&label=latest%20release",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/v/release/SamoTech/samo-iptv-player?display_name=tag&label=latest%20release"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://img.shields.io/website?url=https%3A%2F%2Fsamo-iptv-player.vercel.app&label=web%20status",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/website?url=https%3A%2F%2Fsamo-iptv-player.vercel.app&label=web%20status"
+    },
+    {
+      "content_type": "text/html; charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://samo-iptv-player.vercel.app/",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://samo-iptv-player.vercel.app"
+    },
+    {
+      "content_type": "image/svg+xml",
+      "content_type_ok": true,
+      "expect_image": false,
+      "final_url": "https://visitor-badge.laobi.icu/badge?page_id=SamoTech.samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://visitor-badge.laobi.icu/badge?page_id=SamoTech.samo-iptv-player"
+    }
+  ],
+  "image_badges": [
+    {
+      "content_type": "image/svg+xml; charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-ci.yml/badge.svg?branch=main",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-ci.yml/badge.svg?branch=main"
+    },
+    {
+      "content_type": "image/svg+xml; charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/security.yml/badge.svg?branch=main",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://github.com/SamoTech/samo-iptv-player/actions/workflows/security.yml/badge.svg?branch=main"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/badge/Dart-3.13.0-0175C2?logo=dart&logoColor=white",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/badge/Dart-3.13.0-0175C2?logo=dart&logoColor=white"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/badge/Flutter-3.47.0-02569B?logo=flutter&logoColor=white",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/badge/Flutter-3.47.0-02569B?logo=flutter&logoColor=white"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/github/downloads/SamoTech/samo-iptv-player/total?label=release%20downloads",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/downloads/SamoTech/samo-iptv-player/total?label=release%20downloads"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/github/forks/SamoTech/samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/forks/SamoTech/samo-iptv-player"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/github/issues/SamoTech/samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/issues/SamoTech/samo-iptv-player"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/github/stars/SamoTech/samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/stars/SamoTech/samo-iptv-player"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/github/v/release/SamoTech/samo-iptv-player?display_name=tag&label=latest%20release",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/github/v/release/SamoTech/samo-iptv-player?display_name=tag&label=latest%20release"
+    },
+    {
+      "content_type": "image/svg+xml;charset=utf-8",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://img.shields.io/website?url=https%3A%2F%2Fsamo-iptv-player.vercel.app&label=web%20status",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://img.shields.io/website?url=https%3A%2F%2Fsamo-iptv-player.vercel.app&label=web%20status"
+    },
+    {
+      "content_type": "image/svg+xml",
+      "content_type_ok": true,
+      "expect_image": true,
+      "final_url": "https://visitor-badge.laobi.icu/badge?page_id=SamoTech.samo-iptv-player",
+      "http_ok": true,
+      "status": 200,
+      "url": "https://visitor-badge.laobi.icu/badge?page_id=SamoTech.samo-iptv-player"
+    }
+  ],
+  "status": "PASS"
+}

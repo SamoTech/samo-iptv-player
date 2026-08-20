@@ -1,8 +1,8 @@
 {
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
-  "status": "wave8_stop_condition_invoked_not_complete_real_target_provider_audio_pending",
-  "last_verified_milestone": "wave8_b969ea3_hosted_green_android_build_virtual_audio_real_target_pending",
+  "status": "phase9_release_engineering_local_gate_passed_hosted_checkpoint_pending",
+  "last_verified_milestone": "phase9_local_gate_passed_release_dry_run_hosted_final_checkpoint_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -41,12 +41,13 @@
     "smart_import": "verified_detect_classify_review_validate_add_health_real_m3u_xtream_mag_boundary_edge_cases_provider_manager_ui_hosted_build_and_public_dialog_verified_input_detection_and_provider_add_pending",
     "external_project_research": "verified_read_only_full_inventory_and_focused_code_issue_license_dependency_security_review_no_code_reuse",
     "ci_cd": "verified_d8591b0_flutter_ci_32327846704_security_32327846689_build_matrix_32327846691_artifact_validation_96303778817_vercel_32327846701_callbacks_32327968180_32328158669_success",
-    "release": "in_progress_tag_manual_pipeline_platform_artifacts_sha256_manifest_passed_tag_signing_pending",
+    "release": "phase9_automation_artifacts_checksums_manifest_and_publication_gates_in_progress",
     "web_deployment": "vercel_selected_native_git_integration_project_ready_http_assets_headers_spa_health_pass_browser_shell_diagnostics_boundary_verified; dfefcd1_mag_boundary_ready_warning_verified; supported_provider_persistence_and_final_vercel_runtime_regression_pending; cloudflare_historical_superseded",
     "hls_investigation": "verified_evidence_matrix_safe_taxonomy_deterministic_discovery_mime_transport_header_tests_parser_boundary_and_application_webhls_controlled_fixture_19_frames; production_hls_and_native_runtime_unverified",
     "safe_diagnostics": "wave7_security_boundary_preserved_no_credentials_in_evidence",
     "protocol_aware_playback": "wave2_session_lifecycle_and_backend_neutral_track_buffer_recovery_contracts_verified; production_provider_hls_native_and_mpegts_runtime_pending",
-    "media_capability_registry": "wave3_documented_verified_not_verified_unsupported_blocked_external_platform_protocol_container_codec_backend_registry_deterministic_tests_passed"
+    "media_capability_registry": "wave3_documented_verified_not_verified_unsupported_blocked_external_platform_protocol_container_codec_backend_registry_deterministic_tests_passed",
+    "discovery": "phase9_readme_badges_visitor_and_download_destinations_in_progress"
   },
   "tests": {
     "phase_baseline": "passed_30_tests",
@@ -267,7 +268,21 @@
     "wave8_security": "docs/evidence/wave8-security.md",
     "wave8_local_quality": "docs/evidence/wave8-local-quality.md",
     "wave8_hosted_gate": "docs/evidence/github-actions/b969ea3.md",
-    "wave8_final_audit": "docs/evidence/wave8-final-audit.md"
+    "wave8_final_audit": "docs/evidence/wave8-final-audit.md",
+    "phase9_official_research": "docs/evidence/phase9-official-research.md",
+    "phase9_release": "docs/evidence/phase9-release.md",
+    "phase9_platform_matrix": "docs/evidence/release-platform-matrix.md",
+    "phase9_artifacts": "docs/evidence/release-artifacts.md",
+    "phase9_badges": "docs/evidence/release-badges.md",
+    "phase9_release_manifest": "docs/evidence/RELEASE_MANIFEST.json",
+    "phase9_third_party_notices": "THIRD_PARTY_NOTICES.md",
+    "phase9_local_quality": "docs/evidence/phase9-local-quality.md",
+    "phase9_final_audit": "docs/evidence/phase9-final-audit.md",
+    "phase9_web_validation": "docs/evidence/phase9-web-validation.json",
+    "phase9_badge_validation": "docs/evidence/phase9-badge-validation.json",
+    "phase9_license_validation": "docs/evidence/phase9-license-validation.json",
+    "phase9_local_artifact_manifest": "docs/evidence/phase9-local-artifact-manifest.json",
+    "phase9_local_checksums": "docs/evidence/phase9-local-SHA256SUMS.txt"
   },
   "blockers": [
     {

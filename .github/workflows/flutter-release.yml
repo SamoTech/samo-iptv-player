@@ -6,64 +6,190 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: Existing semantic version tag, for example v1.0.0
+        description: Semantic version tag matching pubspec.yaml, for example v0.1.5
         required: true
         type: string
+      publish:
+        description: Publish a public GitHub Release after all validation succeeds
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
+  security-events: write
 
 jobs:
+  prepare:
+    name: Prepare release request
+    runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.prepare.outputs.release_tag }}
+      source_ref: ${{ steps.prepare.outputs.source_ref }}
+      publish: ${{ steps.prepare.outputs.publish }}
+      version: ${{ steps.prepare.outputs.version }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Validate semantic version and select publication mode
+        id: prepare
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_REF: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag_name }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -Eeuo pipefail
+          package_version="$(sed -n 's/^version: *//p' pubspec.yaml | head -n 1 | cut -d+ -f1)"
+          release_tag="$EVENT_REF"
+          source_ref="$EVENT_REF"
+          publish=true
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            release_tag="$INPUT_TAG"
+            source_ref="$EVENT_REF"
+            publish="$INPUT_PUBLISH"
+          fi
+          [[ "$release_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+            echo "Release tag must match vMAJOR.MINOR.PATCH: $release_tag" >&2
+            exit 1
+          }
+          [[ "${release_tag#v}" == "$package_version" ]] || {
+            echo "Release tag ${release_tag#v} does not match pubspec version $package_version" >&2
+            exit 1
+          }
+          {
+            echo "release_tag=$release_tag"
+            echo "source_ref=$source_ref"
+            echo "publish=$publish"
+            echo "version=$package_version"
+          } >> "$GITHUB_OUTPUT"
+          echo "Validated $release_tag for source $source_ref; publish=$publish"
+
+  ci:
+    name: Run Flutter CI prerequisites
+    needs: prepare
+    uses: ./.github/workflows/flutter-ci.yml
+    secrets: inherit
+
+  security:
+    name: Run security prerequisites
+    needs: prepare
+    uses: ./.github/workflows/security.yml
+    secrets: inherit
+
   build:
-    name: Build release artifacts
+    name: Build and validate platform matrix
+    needs: [prepare, ci, security]
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
 
   publish:
-    name: Validate and publish GitHub Release
-    needs: build
+    name: Package, checksum, validate, and publish
+    needs: [prepare, build]
     runs-on: ubuntu-latest
     env:
-      RELEASE_TAG: ${{ inputs.tag_name || github.ref_name }}
+      RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+      RELEASE_COMMIT: ${{ github.sha }}
+      RELEASE_CREATED_AT: ${{ github.event.head_commit.timestamp || github.event.repository.updated_at }}
+      RELEASE_STATUS: ${{ needs.prepare.outputs.publish == 'true' && 'PUBLISHED' || 'DRY_RUN_VALIDATED' }}
+      RELEASE_URL: ${{ needs.prepare.outputs.publish == 'true' && format('https://github.com/{0}/releases/tag/{1}', github.repository, needs.prepare.outputs.release_tag) || '' }}
     steps:
-      - name: Check out repository at release ref
+      - name: Check out source
         uses: actions/checkout@v7
         with:
-          ref: ${{ env.RELEASE_TAG }}
-
-      - name: Validate semantic version tag and pubspec version
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-            echo "Release tag must match vMAJOR.MINOR.PATCH; received $RELEASE_TAG" >&2
-            exit 1
-          }
-          package_version="$(sed -n 's/^version: *//p' pubspec.yaml | head -n 1 | cut -d+ -f1)"
-          [[ "${RELEASE_TAG#v}" == "$package_version" ]] || {
-            echo "Tag ${RELEASE_TAG#v} does not match pubspec version $package_version" >&2
-            exit 1
-          }
-
-      - name: Download all build artifacts
+          ref: ${{ needs.prepare.outputs.source_ref }}
+          fetch-depth: 0
+      - name: Download build artifacts
         uses: actions/download-artifact@v8
         with:
           pattern: '*'
           path: .
           merge-multiple: true
-
-      - name: Validate artifacts and create release manifest
+      - name: Validate packages, archives, checksums, and manifest
         run: ./scripts/validate_artifacts.sh dist
-
-      - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Validate release manifest fields
+        run: |
+          jq -e \
+            --arg version "${{ needs.prepare.outputs.version }}" \
+            --arg tag "$RELEASE_TAG" \
+            --arg commit "$RELEASE_COMMIT" \
+            '.version == $version and .tag == $tag and .commit == $commit and (.artifacts | length >= 5) and all(.artifacts[]; .filename and (.bytes > 0) and .sha256 and .verification_status == "VERIFIED_ARCHIVE_AND_SHA256")' \
+            dist/release-manifest.json >/dev/null
+      - name: Upload validated release bundle
+        uses: actions/upload-artifact@v7
         with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          generate_release_notes: true
-          files: |
+          name: release-validation-${{ needs.prepare.outputs.release_tag }}
+          path: |
+            dist/SHA256SUMS.txt
             dist/SHA256SUMS
             dist/release-manifest.json
-            '*.apk'
-            '*.aab'
-            '*.zip'
-            '*.tar.xz'
+            samo-iptv-player-*.apk
+            samo-iptv-player-*.aab
+            samo-iptv-player-*.zip
+            samo-iptv-player-*.tar.gz
+      - name: Publish GitHub Release
+        if: needs.prepare.outputs.publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.release_tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/SHA256SUMS.txt
+            dist/release-manifest.json
+            samo-iptv-player-*.apk
+            samo-iptv-player-*.aab
+            samo-iptv-player-*.zip
+            samo-iptv-player-*.tar.gz
+
+  metadata:
+    name: Update release metadata
+    if: needs.prepare.outputs.publish == 'true'
+    needs: [prepare, publish]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main for metadata update
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download validated release manifest
+        uses: actions/download-artifact@v8
+        with:
+          name: release-validation-${{ needs.prepare.outputs.release_tag }}
+          path: dist
+      - name: Resolve published release URL
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+        run: echo "url=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json url --jq .url)" >> "$GITHUB_OUTPUT"
+      - name: Update README and machine-readable manifest
+        env:
+          RELEASE_URL: ${{ steps.release.outputs.url }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          python3 scripts/update_release_metadata.py \
+            --manifest dist/release-manifest.json \
+            --release-url "$RELEASE_URL" \
+            --tag "$RELEASE_TAG" \
+            --commit "$RELEASE_COMMIT" \
+            --release-date "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      - name: Commit metadata only when release metadata changed
+        env:
+          RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
+        run: |
+          set -Eeuo pipefail
+          if git diff --quiet -- README.md docs/evidence/RELEASE_MANIFEST.json; then
+            echo 'No release metadata change required.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md docs/evidence/RELEASE_MANIFEST.json
+          git commit -m "docs(release): publish ${RELEASE_TAG} metadata [skip ci]"
+          git push origin main

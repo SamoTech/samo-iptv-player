@@ -1,0 +1,63 @@
+{
+  "schema": "samo-tech-iptv-release-manifest/v1",
+  "version": "0.1.5",
+  "version_full": "0.1.5+1",
+  "tag": null,
+  "commit": "21542ef6b89afe2f58e190ed7adfc5a2c858bbf1",
+  "release_url": null,
+  "repository": "SamoTech/samo-iptv-player",
+  "created_at": "2026-08-20T11:30:53.990897Z",
+  "release_status": "NOT_PUBLISHED",
+  "runtime_acceptance": "NOT_CLAIMED",
+  "platforms": [
+    {
+      "platform": "Android",
+      "build_status": "BUILD_AVAILABLE",
+      "artifact_status": "RELEASE_ARTIFACT_AVAILABLE_IN_CI",
+      "runtime_status": "NOT_VERIFIED",
+      "signing_status": "BLOCKED_EXTERNAL",
+      "distribution_status": "GITHUB_RELEASE_PREPARED_PLAY_CREDENTIALS_BLOCKED"
+    },
+    {
+      "platform": "Web",
+      "build_status": "BUILD_AVAILABLE",
+      "artifact_status": "RELEASE_ARTIFACT_AVAILABLE_IN_CI",
+      "runtime_status": "VERIFIED_WEB_BOOTSTRAP_ONLY",
+      "signing_status": "NOT_APPLICABLE",
+      "distribution_status": "VERCEL_AVAILABLE"
+    },
+    {
+      "platform": "Windows",
+      "build_status": "BUILD_AVAILABLE",
+      "artifact_status": "RELEASE_ARTIFACT_AVAILABLE_IN_CI",
+      "runtime_status": "NOT_VERIFIED",
+      "signing_status": "BLOCKED_EXTERNAL",
+      "distribution_status": "GITHUB_RELEASE_PREPARED"
+    },
+    {
+      "platform": "Linux",
+      "build_status": "BUILD_AVAILABLE",
+      "artifact_status": "RELEASE_ARTIFACT_AVAILABLE_IN_CI",
+      "runtime_status": "NOT_VERIFIED_FOR_RELEASE_ARTIFACT",
+      "signing_status": "BLOCKED_EXTERNAL",
+      "distribution_status": "GITHUB_RELEASE_PREPARED"
+    },
+    {
+      "platform": "macOS",
+      "build_status": "BUILD_AVAILABLE",
+      "artifact_status": "RELEASE_ARTIFACT_AVAILABLE_IN_CI",
+      "runtime_status": "NOT_VERIFIED",
+      "signing_status": "BLOCKED_EXTERNAL_UNSIGNED_NOTARIZATION",
+      "distribution_status": "GITHUB_RELEASE_PREPARED"
+    },
+    {
+      "platform": "iOS",
+      "build_status": "BUILD_AVAILABLE",
+      "artifact_status": "UNSIGNED_VALIDATION_IN_CI",
+      "runtime_status": "NOT_VERIFIED",
+      "signing_status": "BLOCKED_EXTERNAL_APPLE_CREDENTIALS",
+      "distribution_status": "NO_APP_STORE_CLAIM"
+    }
+  ],
+  "artifacts": []
+}

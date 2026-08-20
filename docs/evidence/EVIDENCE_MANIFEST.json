@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave8_b969ea3_hosted_green_android_build_virtual_audio_real_target_pending",
+  "updated_milestone": "phase9_local_gate_passed_release_dry_run_hosted_final_checkpoint_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -726,6 +726,76 @@
       "id": "wave8-final-audit",
       "path": "docs/evidence/wave8-final-audit.md",
       "status": "final-audit-written-stop-condition-invoked-wave8-not-complete-protected-report-unchanged"
+    },
+    {
+      "id": "phase9-official-research",
+      "path": "docs/evidence/phase9-official-research.md",
+      "status": "official-github-flutter-media-license-research-recorded"
+    },
+    {
+      "id": "phase9-release",
+      "path": "docs/evidence/phase9-release.md",
+      "status": "implemented-local-gate-pass-hosted-final-checkpoint-pending"
+    },
+    {
+      "id": "phase9-platform-matrix",
+      "path": "docs/evidence/release-platform-matrix.md",
+      "status": "six-platform-build-artifact-runtime-signing-distribution-classification"
+    },
+    {
+      "id": "phase9-release-artifacts",
+      "path": "docs/evidence/release-artifacts.md",
+      "status": "artifact-naming-validation-and-publication-boundary"
+    },
+    {
+      "id": "phase9-release-badges",
+      "path": "docs/evidence/release-badges.md",
+      "status": "real-badge-visitor-download-source-contract"
+    },
+    {
+      "id": "phase9-release-manifest",
+      "path": "docs/evidence/RELEASE_MANIFEST.json",
+      "status": "not-published-machine-readable-manifest-no-fabricated-urls"
+    },
+    {
+      "id": "phase9-third-party-notices",
+      "path": "THIRD_PARTY_NOTICES.md",
+      "status": "direct-and-web-license-records-native-binary-provenance-external"
+    },
+    {
+      "id": "phase9-local-quality",
+      "path": "docs/evidence/phase9-local-quality.md",
+      "status": "verified-format-analyze-135-tests-web-linux-android-workflow-json-artifact-badge-security-license-boundary"
+    },
+    {
+      "id": "phase9-final-audit",
+      "path": "docs/evidence/phase9-final-audit.md",
+      "status": "phase9-final-audit-pending"
+    },
+    {
+      "id": "phase9-web-validation",
+      "path": "docs/evidence/phase9-web-validation.json",
+      "status": "verified-current-vercel-http-bootstrap-headers-assets-spa-pass"
+    },
+    {
+      "id": "phase9-badge-validation",
+      "path": "docs/evidence/phase9-badge-validation.json",
+      "status": "verified-badge-and-destination-http-content-type-pass"
+    },
+    {
+      "id": "phase9-license-validation",
+      "path": "docs/evidence/phase9-license-validation.json",
+      "status": "verified-direct-and-web-license-coverage-native-provenance-external"
+    },
+    {
+      "id": "phase9-local-artifact-manifest",
+      "path": "docs/evidence/phase9-local-artifact-manifest.json",
+      "status": "verified-three-real-local-fixture-packages-archive-sha256-manifest"
+    },
+    {
+      "id": "phase9-local-checksums",
+      "path": "docs/evidence/phase9-local-SHA256SUMS.txt",
+      "status": "verified-three-local-fixture-package-sha256-values"
     }
   ]
 }

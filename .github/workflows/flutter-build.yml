@@ -37,14 +37,20 @@ jobs:
         run: flutter build web --release
       - name: Validate Web bootstrap
         run: test -s build/web/flutter_bootstrap.js
+      - name: Package Android artifacts
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk samo-iptv-player-android-release.apk
+          cp build/app/outputs/bundle/release/app-release.aab samo-iptv-player-android-release.aab
+      - name: Package Web artifact
+        run: tar -czf samo-iptv-player-web-release.tar.gz -C build web
       - name: Upload Android and Web artifacts
         uses: actions/upload-artifact@v7
         with:
           name: android-web-release
           path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
-            build/web
+            samo-iptv-player-android-release.apk
+            samo-iptv-player-android-release.aab
+            samo-iptv-player-web-release.tar.gz
 
   linux:
     name: Linux release build
@@ -125,12 +131,12 @@ jobs:
       - name: Build Linux
         run: flutter build linux --release
       - name: Package Linux bundle
-        run: tar -cJf samo-iptv-player-linux-x64.tar.xz -C build/linux/x64/release bundle
+        run: tar -czf samo-iptv-player-linux-x64.tar.gz -C build/linux/x64/release bundle
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v7
         with:
           name: linux-release
-          path: samo-iptv-player-linux-x64.tar.xz
+          path: samo-iptv-player-linux-x64.tar.gz
 
   windows:
     name: Windows release build
@@ -176,12 +182,19 @@ jobs:
       - name: Build macOS
         run: flutter build macos --release
       - name: Package macOS application
-        run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/samo_iptv_player.app samo-iptv-player-macos-universal.zip
+        run: |
+          arch="$(uname -m)"
+          case "$arch" in
+            arm64) artifact_arch=arm64 ;;
+            x86_64) artifact_arch=x64 ;;
+            *) echo "Unsupported macOS runner architecture: $arch" >&2; exit 1 ;;
+          esac
+          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/samo_iptv_player.app "samo-iptv-player-macos-${artifact_arch}.zip"
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v7
         with:
           name: macos-release
-          path: samo-iptv-player-macos-universal.zip
+          path: samo-iptv-player-macos-*.zip
 
   ios:
     name: iOS unsigned validation build
@@ -200,12 +213,12 @@ jobs:
       - name: Build unsigned iOS application
         run: flutter build ios --release --no-codesign
       - name: Package unsigned iOS app for validation
-        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app samo-iptv-player-ios-unsigned.zip
+        run: ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app samo-iptv-player-ios-unsigned-validation.zip
       - name: Upload unsigned iOS artifact
         uses: actions/upload-artifact@v7
         with:
           name: ios-unsigned-validation
-          path: samo-iptv-player-ios-unsigned.zip
+          path: samo-iptv-player-ios-unsigned-validation.zip
 
   artifact-validation:
     name: Validate hosted artifacts and checksums

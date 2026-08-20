@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-08-20T12:02:30.000952+00:00",
+  "direct_packages_checked": [
+    "cupertino_icons",
+    "flutter_riverpod",
+    "xml",
+    "drift",
+    "drift_flutter",
+    "flutter_secure_storage",
+    "media_kit",
+    "media_kit_video",
+    "media_kit_libs_video",
+    "http",
+    "web"
+  ],
+  "hls_notice": "build/web/vendor/hlsjs-LICENSE",
+  "native_media_status": "BLOCKED_EXTERNAL_EXACT_BINARY_PROVENANCE_AND_SOURCE_OFFER_PENDING",
+  "status": "PASS_WITH_EXPLICIT_NATIVE_BOUNDARY"
+}
