@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave2_media_control_plane_implementation_395885b_local_green_final_hosted_pending",
+  "updated_milestone": "wave2_media_control_plane_d8591b0_hosted_green_runtime_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -420,12 +420,17 @@
     {
       "id": "wave2-media-control-plane",
       "path": "docs/evidence/wave2-media-control-plane.md",
-      "status": "implementation_395885b_local_119_tests_final_hosted_checkpoint_pending"
+      "status": "d8591b0_local_119_tests_hosted_ci_security_build_artifact_vercel_green_runtime_device_release_pending"
     },
     {
       "id": "wave2-session-tests",
       "path": "test/wave2_playback_session_test.dart",
       "status": "lifecycle-zap-buffer-recovery-track-mute-live-history-tests"
+    },
+    {
+      "id": "wave2-final-hosted-gate",
+      "path": "github-actions-32327846704;32327846689;32327846691;96303778817;32327846701;32327968180;32328158669",
+      "status": "verified-final-checkpoint-all-success"
     }
   ]
 }

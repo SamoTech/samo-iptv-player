@@ -64,3 +64,19 @@ Official media_kit and Flutter guidance is recorded in `docs/evidence/wave2-offi
 The following are not claimed complete: authorized native HLS runtime, direct MPEG-TS decoded frames, per-platform Android/iOS/Windows/macOS/Linux runtime matrices, target audio initialization, subtitle-format acceptance, device controls, performance measurements, production provider persistence in browser sessions, signing, release packaging, and production deployment. These require external target runners, devices, authorized fixtures, or credentials and are recorded as `BLOCKED_EXTERNAL` or `NOT_VERIFIED`, not as failures of unrelated layers.
 
 `FINAL_AUDIT_REPORT.md` remains untouched and is reserved for the final migration milestone.
+
+## Final hosted checkpoint
+
+The final hosted verification for implementation checkpoint `d8591b0ce26cabec8f58e86f97736e68c5e81da3` completed successfully. All runs below were queried by exact head SHA; no intermediate push was used as the acceptance checkpoint.
+
+| Workflow or dependent job | ID | Result |
+|---|---:|---|
+| Flutter CI | `32327846704` | Success |
+| Security | `32327846689` | Success |
+| Flutter Build Matrix | `32327846691` | Success |
+| Hosted artifact validation job | `96303778817` | Success |
+| Vercel source validation | `32327846701` | Success |
+| Vercel deployment-health callback | `32327968180` | Success |
+| Vercel deployment-health callback | `32328158669` | Success |
+
+The Build Matrix run completed all target jobs and its dependent artifact validation. These are hosted build, security, artifact, and deployment-health results; they do not upgrade native decoded-frame, audio, device, signing, or release claims.

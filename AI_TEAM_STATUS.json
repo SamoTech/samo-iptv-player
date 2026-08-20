@@ -2,9 +2,9 @@
   "project": "Samo IPTV Player",
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Keep provider protocols separate from media protocols; do not claim playback without decoded-frame evidence; inspect only the final hosted checkpoint per user policy.",
-  "status": "wave2_media_control_plane_local_green_runtime_device_release_pending",
-  "current_milestone": "wave2_media_control_plane_implementation_395885b_local_green_final_hosted_pending",
-  "current_task": "native_hls_mpegts_audio_platform_runtime_and_device_evidence_after_wave2_contract_closure",
+  "status": "wave2_media_control_plane_hosted_green_runtime_device_release_pending",
+  "current_milestone": "wave2_media_control_plane_d8591b0_hosted_green",
+  "current_task": "native_hls_mpegts_audio_platform_runtime_performance_and_release_evidence",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
     "task_board": "docs/AI_AGENT_TASK_BOARD.md",
@@ -96,8 +96,8 @@
     "wave1_local_quality": "d1664b5_format_analyze_test_112_web_release_json_and_diff_gate_passed",
     "wave1_hosted_gate": "d1664b5_flutter_ci_32293709969_security_32293709988_build_matrix_32293709947_all_platform_jobs_artifact_validation_96203969797_vercel_32293710014_dispatch_32293995561_success",
     "task15_playback_decision": "wave2_verified_single_playback_session_lifecycle_generation_safe_zap_buffering_bounded_recovery_tracks_mute_and_launch_boundary; target_runtime_pending",
-    "wave2_media_control_plane": "DONE_local_119_tests_analyzer_clean_session_tracks_buffer_recovery_zap_and_security_boundary",
-    "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_and_authorized_provider_fixtures"
+    "wave2_media_control_plane": "DONE_d8591b0_local_119_tests_analyzer_web_release_hosted_ci_security_build_matrix_artifact_and_vercel_success",
+    "wave2_external_runtime": "BLOCKED_EXTERNAL_native_hls_mpegts_audio_platform_device_performance_authorized_provider_fixtures_signing_release"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -142,7 +142,8 @@
     "wave2_architecture_audit": "docs/evidence/wave2-architecture-audit.md",
     "wave2_media_control_plane": "docs/evidence/wave2-media-control-plane.md",
     "wave2_local_quality": "119_tests_analyzer_clean_focused_session_tests_passed",
-    "wave2_implementation_commit": "395885b62eb5916e8b81ba2b60b07754b2cafddd"
+    "wave2_implementation_commit": "395885b62eb5916e8b81ba2b60b07754b2cafddd",
+    "wave2_final_hosted_gate": "d8591b0_32327846704_32327846689_32327846691_96303778817_32327846701_32327968180_32328158669_all_success"
   },
   "blockers": [
     {
