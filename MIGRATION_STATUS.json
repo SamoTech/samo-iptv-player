@@ -2,7 +2,7 @@
   "project": "SamoTech IPTV Player",
   "migration": "python-to-flutter",
   "status": "wave6_real_target_runtime_pending_android_audio_provider_external",
-  "last_verified_milestone": "wave6_environment_blockers_expiration_tests_135_local_gate_real_target_pending",
+  "last_verified_milestone": "wave6_0f16267_hosted_green_local_135_tests_real_target_pending",
   "flutter_version": "3.47.0",
   "dart_version": "3.13.0",
   "platforms": {
@@ -73,7 +73,8 @@
     "wave5_local_quality_gate": "passed_format_analyze_130_tests_web_linux_probe_json_automation_security_artifact_diff",
     "wave5_hosted_gate": "ef6284e_flutter_ci_32345103445_security_32345103418_build_matrix_32345103527_artifact_validation_vercel_source_32345103451_success_vercel_deployment_health_callback_skipped",
     "wave6_expiration": "passed_5_active_expiring_soon_expired_unknown_utc_timezone_missing_timestamp_tests",
-    "wave6_local_gate": "passed_format_analyze_135_tests_web_linux_json_workflow_artifact_security_placeholder_diff"
+    "wave6_local_gate": "passed_format_analyze_135_tests_web_linux_json_workflow_artifact_security_placeholder_diff",
+    "wave6_hosted_gate": "0f16267_flutter_ci_32347575297_security_32347575264_build_matrix_32347575339_artifact_vercel_source_32347575256_success_vercel_deployment_callback_skipped"
   },
   "security": {
     "legacy_audit_recorded": true,
@@ -235,7 +236,9 @@
     "wave6_performance": "docs/evidence/wave6-performance.md",
     "wave6_runtime_matrix": "docs/evidence/wave6-runtime-matrix.md",
     "wave6_local_gate": "135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff_passed",
-    "wave6_runtime_acceptance": "docs/evidence/wave6-runtime-acceptance.md"
+    "wave6_runtime_acceptance": "docs/evidence/wave6-runtime-acceptance.md",
+    "wave6_hosted_gate": "docs/evidence/github-actions/0f16267.md",
+    "wave6_final_audit": "docs/WAVE6_FINAL_AUDIT_REPORT.md_wave6_not_complete_real_target_pending"
   },
   "blockers": [
     {

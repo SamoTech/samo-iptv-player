@@ -3,7 +3,7 @@
   "orchestrator": "AGENT_00_CHIEF_ORCHESTRATOR",
   "directive": "Do not build another architecture layer, repeat a synthetic-only milestone, add FFmpeg merely because Android is unavailable, or promote partial success to final acceptance. Preserve the media_kit/libmpv boundary.",
   "status": "wave6_real_target_runtime_pending_android_audio_provider_external",
-  "current_milestone": "wave6_environment_blockers_expiration_tests_135_local_gate_real_target_pending",
+  "current_milestone": "wave6_0f16267_hosted_green_real_target_pending",
   "current_task": "wave6_authorized_target_provider_audio_recovery_subtitles_performance_final_gate",
   "team": {
     "roster_document": "docs/AI_AGENT_TEAM.md",
@@ -159,10 +159,12 @@
     "W6-19": "PARTIAL_existing_sanitized_diagnostics_target_fields_pending",
     "W6-20": "DONE_BASELINE_SECURITY_BOUNDARY_wave6_final_scan_passed_locally",
     "W6-21": "IN_PROGRESS_135_tests_with_5_expiration_gap_tests",
-    "W6-22": "PENDING_final_wave6_checkpoint",
-    "W6-23": "IN_PROGRESS_evidence_and_documentation_reconciled_final_report_pending",
+    "W6-22": "DONE_FINAL_CHECKPOINT_0f16267_HOSTED_GREEN_CI_SECURITY_BUILD_MATRIX_ARTIFACT_VERCEL_SOURCE_VALIDATION",
+    "W6-23": "DONE_REPORT_WRITTEN_WAVE6_NOT_COMPLETE_REAL_TARGET_PENDING",
     "wave6_environment": "DONE_android_audio_firebase_self_hosted_other_target_blockers_recorded",
-    "wave6_local_gate": "DONE_135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff"
+    "wave6_local_gate": "DONE_135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff",
+    "wave6_hosted_gate": "DONE_0f16267_CI_32347575297_SECURITY_32347575264_BUILD_MATRIX_32347575339_ARTIFACT_VERCEL_SOURCE_32347575256_SUCCESS",
+    "wave6_final_audit": "DONE_WAVE6_FINAL_REPORT_REAL_TARGET_PENDING"
   },
   "evidence": {
     "baseline": "docs/evidence/phase-baseline.txt",
@@ -236,7 +238,9 @@
     "wave6_performance": "docs/evidence/wave6-performance.md",
     "wave6_runtime_matrix": "docs/evidence/wave6-runtime-matrix.md",
     "wave6_local_gate": "135_tests_analyzer_web_linux_json_workflow_artifact_security_placeholder_diff_passed",
-    "wave6_runtime_acceptance": "docs/evidence/wave6-runtime-acceptance.md"
+    "wave6_runtime_acceptance": "docs/evidence/wave6-runtime-acceptance.md",
+    "wave6_hosted_gate": "docs/evidence/github-actions/0f16267.md",
+    "wave6_final_audit": "docs/WAVE6_FINAL_AUDIT_REPORT.md_wave6_not_complete_real_target_pending"
   },
   "blockers": [
     {

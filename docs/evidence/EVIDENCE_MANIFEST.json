@@ -1,6 +1,6 @@
 {
   "project": "SamoTech IPTV Player",
-  "updated_milestone": "wave6_environment_blockers_135_tests_real_target_pending",
+  "updated_milestone": "wave6_0f16267_hosted_green_local_135_tests_real_target_pending",
   "entries": [
     {
       "id": "phase-baseline",
@@ -586,6 +586,16 @@
       "id": "wave6-runtime-acceptance",
       "path": "docs/evidence/wave6-runtime-acceptance.md",
       "status": "wave6-not-complete-real-target-audio-recovery-provider-pending"
+    },
+    {
+      "id": "wave6-hosted-final-gate",
+      "path": "docs/evidence/github-actions/0f16267.md",
+      "status": "verified-final-wave6-checkpoint-ci-security-build-matrix-artifact-vercel-source-success-vercel-health-callback-skipped"
+    },
+    {
+      "id": "wave6-final-audit",
+      "path": "docs/WAVE6_FINAL_AUDIT_REPORT.md",
+      "status": "final-wave6-audit-wave6-not-complete-real-target-pending"
     }
   ]
 }
