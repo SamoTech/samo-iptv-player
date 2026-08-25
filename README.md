@@ -2,58 +2,14 @@
 
 [![Build](https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-ci.yml/badge.svg)](https://github.com/SamoTech/samo-iptv-player/actions/workflows/flutter-ci.yml)
 [![Security](https://github.com/SamoTech/samo-iptv-player/actions/workflows/security.yml/badge.svg)](https://github.com/SamoTech/samo-iptv-player/actions/workflows/security.yml)
-[![Release](https://img.shields.io/github/v/release/SamoTech/samo-iptv-player?display_name=tag&sort=semver)](https://github.com/SamoTech/samo-iptv-player/releases)
 [![Stars](https://img.shields.io/github/stars/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/stargazers)
 [![Forks](https://img.shields.io/github/forks/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/network/members)
 [![Issues](https://img.shields.io/github/issues/SamoTech/samo-iptv-player)](https://github.com/SamoTech/samo-iptv-player/issues)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart)](https://dart.dev/)
-[![Web](https://img.shields.io/badge/Web-Live-4285F4)](https://samo-iptv-player.vercel.app/)
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=SamoTech.samo-iptv-player)](https://visitor-badge.laobi.icu/)
 
 A provider-agnostic Flutter IPTV media-player project for Android, iOS, Windows, macOS, Linux, and Web, with evidence-bounded provider protocols and media playback capabilities.
-
-## Live Web App
-
-Open the verified Web application at [samo-iptv-player.vercel.app](https://samo-iptv-player.vercel.app/).
-
-The repository is connected to Vercel for automatic Web build and deployment validation. Web startup, Flutter bootstrap, required headers, asset integrity, and SPA routes are checked independently from IPTV runtime acceptance.
-
-**[Open the Live Web App](https://samo-iptv-player.vercel.app/)**
-
-## Release metadata
-
-- Latest public GitHub Release: **Not published in this checkpoint**; see the [GitHub Releases page](https://github.com/SamoTech/samo-iptv-player/releases).
-- Release artifacts are generated and validated by the tag-driven workflow, but no public production release is claimed without an authorized release decision and complete artifact/license evidence.
-- Release metadata is maintained in [`docs/evidence/RELEASE_MANIFEST.json`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/RELEASE_MANIFEST.json).
-
-## Downloads
-
-The Web player is available immediately through the verified URL above.
-
-Platform binaries and executable packages are **not linked from this README**. Per the repository distribution policy, binary/executable files should be distributed through the [GitHub Releases page](https://github.com/SamoTech/samo-iptv-player/releases) when an authorized semantic-version release is published and all publication prerequisites pass.
-
-| Platform | Current state |
-|---|---|
-| Android | APK/AAB pipeline prepared; signing, Play publication, and runtime remain external or unverified. |
-| Windows | x64 ZIP pipeline prepared; runtime and signing remain unverified. |
-| Linux | x64 tar.gz pipeline prepared; runtime and packaging distribution remain unverified. |
-| macOS | Runner-architecture ZIP pipeline prepared; unsigned and not notarized. |
-| iOS | Unsigned build-validation artifact only; App Store availability is not claimed. |
-| Web | [Open Web Player](https://samo-iptv-player.vercel.app/). Web shell and deployment validation available; IPTV runtime remains separately bounded. |
-
-## Platform status
-
-| Platform | Build | Artifact | Runtime | Signing | Distribution |
-|---|---|---|---|---|---|
-| Android | `BUILD_AVAILABLE` | `RELEASE_ARTIFACT_AVAILABLE` in CI | `NOT_VERIFIED`; no runnable Android target in the environment | `BLOCKED_EXTERNAL` | GitHub Release prepared; Play credentials unavailable |
-| Web | `BUILD_AVAILABLE` | `RELEASE_ARTIFACT_AVAILABLE` in CI | `VERIFIED` for Web deployment/bootstrap only; IPTV playback not verified | `NOT_APPLICABLE` | Vercel Web deployment |
-| Windows | `BUILD_AVAILABLE` | `RELEASE_ARTIFACT_AVAILABLE` in CI | `NOT_VERIFIED` | `BLOCKED_EXTERNAL` | GitHub Release prepared |
-| Linux | `BUILD_AVAILABLE` | `RELEASE_ARTIFACT_AVAILABLE` in CI | `NOT_VERIFIED` for release artifact; bounded synthetic Linux runtime exists historically | `BLOCKED_EXTERNAL` | GitHub Release prepared |
-| macOS | `BUILD_AVAILABLE` | `RELEASE_ARTIFACT_AVAILABLE` in CI | `NOT_VERIFIED` | `UNSIGNED`; notarization unavailable | GitHub Release prepared |
-| iOS | `BUILD_AVAILABLE` | `UNSIGNED` validation artifact in CI | `NOT_VERIFIED` | `BLOCKED_EXTERNAL` — Apple signing/distribution credentials | No App Store claim |
-
-`BUILD_AVAILABLE`, `RELEASE_ARTIFACT_AVAILABLE`, and Web deployment verification do not mean `RUNTIME_VERIFIED`, `DEVICE_VERIFIED`, or `IPTV_PLAYBACK_VERIFIED`.
 
 ## What it is
 
@@ -79,34 +35,45 @@ Historical evidence includes controlled Web HLS decoded frames and bounded Linux
 
 Wave 8 ended with **`NOT_COMPLETE — STOP_CONDITION_INVOKED`** because the environment lacked `/dev/kvm` or a runnable Android target, an authorized IPTV provider/source, and physical/approved observable audio.
 
-Phase 9 does not override those runtime limitations; it makes the project buildable, distributable, downloadable, discoverable, and Web-accessible while preserving the distinction:
+Phase 9 does not override those runtime limitations. The distinction remains:
 
 **BUILD ≠ ARTIFACT ≠ RELEASE ≠ RUNTIME ≠ DEVICE ≠ IPTV ACCEPTANCE**
+
+## Platform status
+
+| Platform | Build | Runtime | Signing | Distribution |
+|---|---|---|---|---|
+| Android | `BUILD_AVAILABLE` | `NOT_VERIFIED`; no runnable Android target in the environment | `BLOCKED_EXTERNAL` | Not published |
+| Web | `BUILD_AVAILABLE` | `NOT_VERIFIED` for IPTV playback | `NOT_APPLICABLE` | Not published |
+| Windows | `BUILD_AVAILABLE` | `NOT_VERIFIED` | `BLOCKED_EXTERNAL` | Not published |
+| Linux | `BUILD_AVAILABLE` | `NOT_VERIFIED` for release artifact; bounded synthetic Linux runtime exists historically | `BLOCKED_EXTERNAL` | Not published |
+| macOS | `BUILD_AVAILABLE` | `NOT_VERIFIED` | `UNSIGNED`; notarization unavailable | Not published |
+| iOS | `BUILD_AVAILABLE` | `NOT_VERIFIED` | `BLOCKED_EXTERNAL` — Apple signing/distribution credentials | Not published |
+
+`BUILD_AVAILABLE` does not mean `RUNTIME_VERIFIED`, `DEVICE_VERIFIED`, or `IPTV_PLAYBACK_VERIFIED`.
 
 ## Security and privacy
 
 Provider usernames, passwords, tokens, MAC identities, cookies, authorization headers, signed URLs, and resolved stream URLs are sensitive.
 
-The project avoids credentials in source and test fixtures, sanitizes diagnostics, rejects credential-bearing stream URLs, and does not collect IPTV credentials through visitor or download visibility.
+The project avoids credentials in source and test fixtures, sanitizes diagnostics, rejects credential-bearing stream URLs, and does not collect IPTV credentials through visitor or user-tracking systems.
 
-Visitor visibility is project-level and anonymous through the documented badge source; it is not a provider or user-tracking system.
+Visitor visibility is project-level and anonymous through the documented badge source.
 
 Before publication, the release pipeline runs formatting, analysis, tests, secret scanning, dependency review, CodeQL workflow analysis, artifact validation, checksums, and license/evidence checks.
 
-Native media binary license provenance remains an explicit release prerequisite in [`THIRD_PARTY_NOTICES.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/THIRD_PARTY_NOTICES.md).
+Native media binary license provenance remains an explicit release prerequisite.
 
 ## Documentation
 
 | Topic | Document |
 |---|---|
-| Phase 9 release evidence | [`docs/evidence/phase9-release.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/phase9-release.md) |
 | Platform release matrix | [`docs/evidence/release-platform-matrix.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/release-platform-matrix.md) |
-| Release artifacts and manifest | [`docs/evidence/release-artifacts.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/release-artifacts.md) and [`docs/evidence/RELEASE_MANIFEST.json`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/RELEASE_MANIFEST.json) |
+| Release artifacts | [`docs/evidence/release-artifacts.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/release-artifacts.md) |
 | Badge and visitor sources | [`docs/evidence/release-badges.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/release-badges.md) |
-| Release workflow | [`docs/RELEASE_PIPELINE.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/RELEASE_PIPELINE.md) and [`.github/workflows/flutter-release.yml`](https://github.com/SamoTech/samo-iptv-player/blob/main/.github/workflows/flutter-release.yml) |
+| Release workflow | [`docs/RELEASE_PIPELINE.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/RELEASE_PIPELINE.md) |
 | Feature parity | [`docs/FLUTTER_FEATURE_PARITY_MATRIX.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/FLUTTER_FEATURE_PARITY_MATRIX.md) |
 | Playback backend decision | [`docs/PLAYBACK_BACKEND_DECISION.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/PLAYBACK_BACKEND_DECISION.md) |
-| Evidence manifest | [`docs/evidence/EVIDENCE_MANIFEST.json`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/evidence/EVIDENCE_MANIFEST.json) |
 | Migration Todo | [`docs/FLUTTER_MIGRATION_TODO.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/docs/FLUTTER_MIGRATION_TODO.md) |
 | Changelog | [`CHANGELOG.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/CHANGELOG.md) |
 | Third-party notices | [`THIRD_PARTY_NOTICES.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/THIRD_PARTY_NOTICES.md) |
@@ -129,4 +96,4 @@ Real-provider IPTV playback, Android runtime, physical audio, signing, notarizat
 
 This project is distributed under the [MIT License](https://github.com/SamoTech/samo-iptv-player/blob/main/LICENSE).
 
-Third-party notices and native media licensing limitations are recorded in [`THIRD_PARTY_NOTICES.md`](https://github.com/SamoTech/samo-iptv-player/blob/main/THIRD_PARTY_NOTICES.md).
+Third-party notices and native media licensing limitations are recorded in `THIRD_PARTY_NOTICES.md`.
