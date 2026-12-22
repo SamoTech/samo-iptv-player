@@ -129,7 +129,7 @@ void main() {
       providerId: 'provider-1',
       username: 'fixture-user',
       status: 'Active',
-      expiresAt: DateTime.utc(2026, 8, 25),
+      expiresAt: DateTime.now().toUtc().add(const Duration(days: 1)),
       isTrial: true,
     );
     expect(account.username, 'fixture-user');
