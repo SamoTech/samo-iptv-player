@@ -48,7 +48,7 @@ void main() {
       final account = AccountInfo(
         providerId: 'provider-1',
         status: 'Active',
-        expiresAt: now.add(const Duration(days: 1)),
+        expiresAt: DateTime.now().toUtc().add(const Duration(days: 1)),
         expirationTimezone: 'UTC',
         isTrial: true,
         activeConnections: 1,
