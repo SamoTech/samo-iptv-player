@@ -1,0 +1,32 @@
+name: Verify generated release metadata
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/flutter-release.yml'
+      - '.github/workflows/verify-release-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  metadata:
+    name: Verify release metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release JSON and documentation
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          manifest = json.loads(Path('docs/evidence/RELEASE_MANIFEST.json').read_text())
+          assert isinstance(manifest, dict) and manifest
+          text = Path('README.md').read_text()
+          assert manifest['repository'] == 'SamoTech/samo-iptv-player'
+          assert re.fullmatch('[0-9a-f]{40}', manifest['commit'])
+          if os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch':
+              assert manifest['tag'] and manifest['release_url']
+              assert manifest['release_url'].startswith('https://github.com/SamoTech/samo-iptv-player/releases/')
+          assert text.strip() and '<<<<<<< ' not in text and '>>>>>>> ' not in text
+          PY
