@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'docs/evidence/RELEASE_MANIFEST.json'
+      - 'README.md'
       - '.github/workflows/flutter-release.yml'
       - '.github/workflows/verify-release-metadata.yml'
 permissions:
@@ -25,8 +27,18 @@ jobs:
           text = Path('README.md').read_text()
           assert manifest['repository'] == 'SamoTech/samo-iptv-player'
           assert re.fullmatch('[0-9a-f]{40}', manifest['commit'])
-          if os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch':
-              assert manifest['tag'] and manifest['release_url']
-              assert manifest['release_url'].startswith('https://github.com/SamoTech/samo-iptv-player/releases/')
+          published = manifest['release_status'] == 'PUBLISHED'
+          if os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch' or os.getenv('GITHUB_HEAD_REF','').startswith('generated/'):
+              assert published
+          if published:
+              tag = manifest['tag']
+              assert re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+', tag)
+              assert tag == 'v' + manifest['version']
+              url = f'https://github.com/SamoTech/samo-iptv-player/releases/tag/{tag}'
+              assert manifest['release_url'] == url
+              assert f'[{tag}]({url})' in text
+          else:
+              assert manifest['release_status'] == 'NOT_PUBLISHED'
+              assert manifest['tag'] is None and manifest['release_url'] is None
           assert text.strip() and '<<<<<<< ' not in text and '>>>>>>> ' not in text
           PY
