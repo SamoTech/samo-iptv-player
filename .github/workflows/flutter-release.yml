@@ -146,6 +146,9 @@ jobs:
             samo-iptv-player-*.tar.gz
 
   metadata:
+    permissions:
+      contents: write
+      pull-requests: write
     name: Update release metadata
     if: needs.prepare.outputs.publish == 'true'
     needs: [prepare, publish]
@@ -181,6 +184,7 @@ jobs:
             --release-date "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
       - name: Commit metadata only when release metadata changed
         env:
+          GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.prepare.outputs.release_tag }}
         run: |
           set -Eeuo pipefail
@@ -191,5 +195,47 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md docs/evidence/RELEASE_MANIFEST.json
-          git commit -m "docs(release): publish ${RELEASE_TAG} metadata [skip ci]"
-          git push origin main
+          git commit -m "docs(release): publish ${RELEASE_TAG} metadata"
+          if [[ "${{ vars.GENERATED_PR_MODE == 'enabled' }}" == true ]]; then
+            set -euo pipefail
+            base=main
+            [[ "$base" == main || "$base" == develop ]] || exit 2
+            head=$(git rev-parse HEAD)
+            parent=$(git rev-parse HEAD^)
+            branch="generated/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            [[ "$(git rev-list --parents -n1 HEAD)" == "$head $parent" ]] || exit 3
+            remote=$(git ls-remote --exit-code origin "refs/heads/$base" | cut -f1)
+            [[ "$remote" == "$parent" ]] || { echo "Base advanced. Regenerate on the new head."; exit 4; }
+            git diff --name-only --no-renames -z "$parent" "$head" > "$RUNNER_TEMP/generated-paths"
+            [[ -s "$RUNNER_TEMP/generated-paths" ]] || exit 0
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                README.md|docs/evidence/RELEASE_MANIFEST.json) ;;
+                *) echo "Unexpected generated file"; exit 5 ;;
+              esac
+              case "$file" in *.sh|*.py|*.yml|*.yaml|*.js|*.ts) exit 6 ;; esac
+              mode=$(git ls-tree "$head" -- "$file" | cut -d' ' -f1)
+              [[ "$mode" == 100644 ]] || exit 7
+            done < "$RUNNER_TEMP/generated-paths"
+            git push origin "$head:refs/heads/$branch"
+            # A 502 can follow successful creation. Never repeat the POST.
+            if ! pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number); then
+              pr=''
+              for delay in 2 5 10; do
+                sleep "$delay"
+                if ! matches=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$base" -f head="$GITHUB_REPOSITORY_OWNER:$branch"); then
+                  continue
+                fi
+                pr=$(jq -r --arg h "$head" --arg p "$parent" --arg b "$base" --arg r "$GITHUB_REPOSITORY" --arg f "$branch" '
+                  [.[] | select(.head.sha==$h and .head.ref==$f and .base.sha==$p and .base.ref==$b and
+                    .head.repo.full_name==$r and .base.repo.full_name==$r and .state=="open" and .draft==false)]
+                  | if length==1 then .[0].number else empty end' <<<"$matches")
+                [[ "$pr" =~ ^[1-9][0-9]*$ ]] && break
+              done
+            fi
+            [[ "$pr" =~ ^[1-9][0-9]*$ ]] || { echo "No unique matching pull request"; exit 10; }
+            echo "Generated PR #$pr"
+            echo "Review PR #$pr before merging release metadata." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git push origin main
+          fi
