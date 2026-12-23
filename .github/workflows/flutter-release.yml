@@ -149,8 +149,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      checks: read
-      statuses: read
     name: Update release metadata
     if: needs.prepare.outputs.publish == 'true'
     needs: [prepare, publish]
@@ -217,37 +215,27 @@ jobs:
               esac
               case "$file" in *.sh|*.py|*.yml|*.yaml|*.js|*.ts) exit 6 ;; esac
               mode=$(git ls-tree "$head" -- "$file" | cut -d' ' -f1)
-              [[ -z "$mode" || "$mode" == 100644 ]] || exit 7
+              [[ "$mode" == 100644 ]] || exit 7
             done < "$RUNNER_TEMP/generated-paths"
             git push origin "$head:refs/heads/$branch"
-            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number)
-            [[ "$pr" =~ ^[0-9]+$ ]]
+            # A 502 can follow successful creation. Never repeat the POST.
+            if ! pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$base" -f head="$branch" -f title="Generated update from run $GITHUB_RUN_ID" -f body="Source $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number); then
+              pr=''
+              for delay in 2 5 10; do
+                sleep "$delay"
+                if ! matches=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base="$base" -f head="$GITHUB_REPOSITORY_OWNER:$branch"); then
+                  continue
+                fi
+                pr=$(jq -r --arg h "$head" --arg p "$parent" --arg b "$base" --arg r "$GITHUB_REPOSITORY" --arg f "$branch" '
+                  [.[] | select(.head.sha==$h and .head.ref==$f and .base.sha==$p and .base.ref==$b and
+                    .head.repo.full_name==$r and .base.repo.full_name==$r and .state=="open" and .draft==false)]
+                  | if length==1 then .[0].number else empty end' <<<"$matches")
+                [[ "$pr" =~ ^[1-9][0-9]*$ ]] && break
+              done
+            fi
+            [[ "$pr" =~ ^[1-9][0-9]*$ ]] || { echo "No unique matching pull request"; exit 10; }
             echo "Generated PR #$pr"
-            # A mergeable PR alone does not prove that CI passed.
-            # Never approve, bypass branch rules, or merge an untested revision.
-            repo="repos/$GITHUB_REPOSITORY"
-            for delay in 5 10 15 20 30 40 60 60; do
-              sleep "$delay"
-              current=$(gh api "$repo/pulls/$pr")
-              jq -e --arg h "$head" --arg b "$base" --arg p "$parent" '
-                .head.sha==$h and .base.ref==$b and .base.sha==$p and
-                .head.repo.id==.base.repo.id and .state=="open" and .draft==false
-              ' <<<"$current" >/dev/null || exit 8
-              jq -e '.mergeable==true and .mergeable_state=="clean"' <<<"$current" >/dev/null || continue
-              gh api "$repo/commits/$head/check-runs?per_page=100" | jq -e --arg h "$head" '
-                .total_count>0 and .total_count==(.check_runs|length) and
-                any(.check_runs[]; .app.slug=="github-actions") and
-                all(.check_runs[]; .head_sha==$h and .status=="completed" and .conclusion=="success")
-              ' >/dev/null || continue
-              gh api "$repo/commits/$head/status?per_page=100" | jq -e --arg h "$head" '
-                .sha==$h and .total_count==(.statuses|length) and
-                (.total_count==0 or (.state=="success" and all(.statuses[]; .state=="success")))
-              ' >/dev/null || continue
-              gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=merge --jq .merged | grep -qx true
-              exit 0
-            done
-            echo "Checks incomplete. Leaving PR #$pr for review."
-            exit 9
+            echo "Review PR #$pr before merging release metadata." >> "$GITHUB_STEP_SUMMARY"
           else
             git push origin main
           fi
